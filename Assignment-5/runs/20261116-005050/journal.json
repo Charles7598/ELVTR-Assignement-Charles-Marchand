@@ -1,0 +1,770 @@
+{
+  "iterations": [
+    {
+      "iteration": 1,
+      "files": 290,
+      "definitions": 1043,
+      "gaps": {
+        "army-roster": {
+          "status": "gap",
+          "missing": [
+            "UArmyComponent::UArmyComponent",
+            "UArmyComponent::Prune",
+            "UArmyComponent::AddMember",
+            "UArmyComponent::RemoveMember",
+            "UArmyComponent::Clear",
+            "UArmyComponent::IsMember",
+            "UArmyComponent::GetMembers",
+            "UArmyComponent::GetNumMembers",
+            "UArmyComponent::FindArmy"
+          ]
+        },
+        "raise-spell": {
+          "status": "gap",
+          "missing": [
+            "UDTSpellEffect_Raise::GetRaiseCost",
+            "UDTSpellEffect_Raise::GetCostLine",
+            "UDTSpellEffect_Raise::GetResourceCost",
+            "UDTSpellEffect_Raise::CanTake",
+            "UDTSpellEffect_Raise::Execute"
+          ]
+        },
+        "raise-body": {
+          "status": "gap",
+          "missing": [
+            "ADTEnemyCharacter::BeginRaise",
+            "ADTEnemyCharacter::TickRaise",
+            "ADTEnemyCharacter::FinishRaise"
+          ]
+        },
+        "reap": {
+          "status": "met",
+          "missing": []
+        },
+        "cast-pushback": {
+          "status": "met",
+          "missing": []
+        },
+        "hunger": {
+          "status": "met",
+          "missing": []
+        },
+        "swap": {
+          "status": "met",
+          "missing": []
+        },
+        "frenzy": {
+          "status": "met",
+          "missing": []
+        },
+        "rot": {
+          "status": "met",
+          "missing": []
+        },
+        "power-of-below": {
+          "status": "met",
+          "missing": []
+        },
+        "run-end": {
+          "status": "no-contract",
+          "missing": []
+        },
+        "talismans": {
+          "status": "no-contract",
+          "missing": []
+        },
+        "tier-picker": {
+          "status": "no-contract",
+          "missing": []
+        },
+        "command-groups": {
+          "status": "no-contract",
+          "missing": []
+        },
+        "elite-capture": {
+          "status": "no-contract",
+          "missing": []
+        }
+      },
+      "ranking": [
+        {
+          "id": "army-roster",
+          "score": 87,
+          "terms": {
+            "in_demo": 30,
+            "core_loop": 25,
+            "unblocks": 40,
+            "judged": 10,
+            "per_function": -18
+          },
+          "status": "gap",
+          "writable": true,
+          "missing": [
+            "UArmyComponent::UArmyComponent",
+            "UArmyComponent::Prune",
+            "UArmyComponent::AddMember",
+            "UArmyComponent::RemoveMember",
+            "UArmyComponent::Clear",
+            "UArmyComponent::IsMember",
+            "UArmyComponent::GetMembers",
+            "UArmyComponent::GetNumMembers",
+            "UArmyComponent::FindArmy"
+          ]
+        },
+        {
+          "id": "raise-body",
+          "score": 79,
+          "terms": {
+            "in_demo": 30,
+            "core_loop": 25,
+            "unblocks": 20,
+            "judged": 10,
+            "per_function": -6
+          },
+          "status": "gap",
+          "writable": true,
+          "missing": [
+            "ADTEnemyCharacter::BeginRaise",
+            "ADTEnemyCharacter::TickRaise",
+            "ADTEnemyCharacter::FinishRaise"
+          ]
+        },
+        {
+          "id": "talismans",
+          "score": 30,
+          "terms": {
+            "in_demo": 30
+          },
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        },
+        {
+          "id": "tier-picker",
+          "score": 30,
+          "terms": {
+            "in_demo": 30
+          },
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        },
+        {
+          "id": "raise-spell",
+          "score": -35,
+          "terms": {
+            "in_demo": 30,
+            "core_loop": 25,
+            "unblocks": 10,
+            "judged": 10,
+            "per_function": -10,
+            "waiting": -100
+          },
+          "status": "gap",
+          "writable": false,
+          "missing": [
+            "UDTSpellEffect_Raise::GetRaiseCost",
+            "UDTSpellEffect_Raise::GetCostLine",
+            "UDTSpellEffect_Raise::GetResourceCost",
+            "UDTSpellEffect_Raise::CanTake",
+            "UDTSpellEffect_Raise::Execute"
+          ]
+        },
+        {
+          "id": "run-end",
+          "score": -70,
+          "terms": {
+            "in_demo": 30,
+            "waiting": -100
+          },
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        },
+        {
+          "id": "command-groups",
+          "score": -100,
+          "terms": {
+            "waiting": -100
+          },
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        },
+        {
+          "id": "elite-capture",
+          "score": -100,
+          "terms": {
+            "waiting": -100
+          },
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        }
+      ],
+      "chosen": "army-roster",
+      "steps": [
+        "01_army-roster_write"
+      ],
+      "build": "ok"
+    },
+    {
+      "iteration": 2,
+      "files": 290,
+      "definitions": 1043,
+      "gaps": {
+        "army-roster": {
+          "status": "met",
+          "missing": []
+        },
+        "raise-spell": {
+          "status": "gap",
+          "missing": [
+            "UDTSpellEffect_Raise::GetRaiseCost",
+            "UDTSpellEffect_Raise::GetCostLine",
+            "UDTSpellEffect_Raise::GetResourceCost",
+            "UDTSpellEffect_Raise::CanTake",
+            "UDTSpellEffect_Raise::Execute"
+          ]
+        },
+        "raise-body": {
+          "status": "gap",
+          "missing": [
+            "ADTEnemyCharacter::BeginRaise",
+            "ADTEnemyCharacter::TickRaise",
+            "ADTEnemyCharacter::FinishRaise"
+          ]
+        },
+        "reap": {
+          "status": "met",
+          "missing": []
+        },
+        "cast-pushback": {
+          "status": "met",
+          "missing": []
+        },
+        "hunger": {
+          "status": "met",
+          "missing": []
+        },
+        "swap": {
+          "status": "met",
+          "missing": []
+        },
+        "frenzy": {
+          "status": "met",
+          "missing": []
+        },
+        "rot": {
+          "status": "met",
+          "missing": []
+        },
+        "power-of-below": {
+          "status": "met",
+          "missing": []
+        },
+        "run-end": {
+          "status": "no-contract",
+          "missing": []
+        },
+        "talismans": {
+          "status": "no-contract",
+          "missing": []
+        },
+        "tier-picker": {
+          "status": "no-contract",
+          "missing": []
+        },
+        "command-groups": {
+          "status": "no-contract",
+          "missing": []
+        },
+        "elite-capture": {
+          "status": "no-contract",
+          "missing": []
+        }
+      },
+      "ranking": [
+        {
+          "id": "raise-body",
+          "score": 79,
+          "terms": {
+            "in_demo": 30,
+            "core_loop": 25,
+            "unblocks": 20,
+            "judged": 10,
+            "per_function": -6
+          },
+          "status": "gap",
+          "writable": true,
+          "missing": [
+            "ADTEnemyCharacter::BeginRaise",
+            "ADTEnemyCharacter::TickRaise",
+            "ADTEnemyCharacter::FinishRaise"
+          ]
+        },
+        {
+          "id": "run-end",
+          "score": 30,
+          "terms": {
+            "in_demo": 30
+          },
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        },
+        {
+          "id": "talismans",
+          "score": 30,
+          "terms": {
+            "in_demo": 30
+          },
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        },
+        {
+          "id": "tier-picker",
+          "score": 30,
+          "terms": {
+            "in_demo": 30
+          },
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        },
+        {
+          "id": "command-groups",
+          "score": 0,
+          "terms": {},
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        },
+        {
+          "id": "raise-spell",
+          "score": -35,
+          "terms": {
+            "in_demo": 30,
+            "core_loop": 25,
+            "unblocks": 10,
+            "judged": 10,
+            "per_function": -10,
+            "waiting": -100
+          },
+          "status": "gap",
+          "writable": false,
+          "missing": [
+            "UDTSpellEffect_Raise::GetRaiseCost",
+            "UDTSpellEffect_Raise::GetCostLine",
+            "UDTSpellEffect_Raise::GetResourceCost",
+            "UDTSpellEffect_Raise::CanTake",
+            "UDTSpellEffect_Raise::Execute"
+          ]
+        },
+        {
+          "id": "elite-capture",
+          "score": -100,
+          "terms": {
+            "waiting": -100
+          },
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        }
+      ],
+      "chosen": "raise-body",
+      "steps": [
+        "03_raise-body_write"
+      ],
+      "build": "ok"
+    },
+    {
+      "iteration": 3,
+      "files": 290,
+      "definitions": 1043,
+      "gaps": {
+        "army-roster": {
+          "status": "met",
+          "missing": []
+        },
+        "raise-spell": {
+          "status": "gap",
+          "missing": [
+            "UDTSpellEffect_Raise::GetRaiseCost",
+            "UDTSpellEffect_Raise::GetCostLine",
+            "UDTSpellEffect_Raise::GetResourceCost",
+            "UDTSpellEffect_Raise::CanTake",
+            "UDTSpellEffect_Raise::Execute"
+          ]
+        },
+        "raise-body": {
+          "status": "met",
+          "missing": []
+        },
+        "reap": {
+          "status": "met",
+          "missing": []
+        },
+        "cast-pushback": {
+          "status": "met",
+          "missing": []
+        },
+        "hunger": {
+          "status": "met",
+          "missing": []
+        },
+        "swap": {
+          "status": "met",
+          "missing": []
+        },
+        "frenzy": {
+          "status": "met",
+          "missing": []
+        },
+        "rot": {
+          "status": "met",
+          "missing": []
+        },
+        "power-of-below": {
+          "status": "met",
+          "missing": []
+        },
+        "run-end": {
+          "status": "no-contract",
+          "missing": []
+        },
+        "talismans": {
+          "status": "no-contract",
+          "missing": []
+        },
+        "tier-picker": {
+          "status": "no-contract",
+          "missing": []
+        },
+        "command-groups": {
+          "status": "no-contract",
+          "missing": []
+        },
+        "elite-capture": {
+          "status": "no-contract",
+          "missing": []
+        }
+      },
+      "ranking": [
+        {
+          "id": "raise-spell",
+          "score": 65,
+          "terms": {
+            "in_demo": 30,
+            "core_loop": 25,
+            "unblocks": 10,
+            "judged": 10,
+            "per_function": -10
+          },
+          "status": "gap",
+          "writable": true,
+          "missing": [
+            "UDTSpellEffect_Raise::GetRaiseCost",
+            "UDTSpellEffect_Raise::GetCostLine",
+            "UDTSpellEffect_Raise::GetResourceCost",
+            "UDTSpellEffect_Raise::CanTake",
+            "UDTSpellEffect_Raise::Execute"
+          ]
+        },
+        {
+          "id": "run-end",
+          "score": 30,
+          "terms": {
+            "in_demo": 30
+          },
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        },
+        {
+          "id": "talismans",
+          "score": 30,
+          "terms": {
+            "in_demo": 30
+          },
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        },
+        {
+          "id": "tier-picker",
+          "score": 30,
+          "terms": {
+            "in_demo": 30
+          },
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        },
+        {
+          "id": "command-groups",
+          "score": 0,
+          "terms": {},
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        },
+        {
+          "id": "elite-capture",
+          "score": -100,
+          "terms": {
+            "waiting": -100
+          },
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        }
+      ],
+      "chosen": "raise-spell",
+      "steps": [
+        "05_raise-spell_write"
+      ],
+      "build": "ok"
+    },
+    {
+      "iteration": 4,
+      "files": 290,
+      "definitions": 1043,
+      "gaps": {
+        "army-roster": {
+          "status": "met",
+          "missing": []
+        },
+        "raise-spell": {
+          "status": "met",
+          "missing": []
+        },
+        "raise-body": {
+          "status": "met",
+          "missing": []
+        },
+        "reap": {
+          "status": "met",
+          "missing": []
+        },
+        "cast-pushback": {
+          "status": "met",
+          "missing": []
+        },
+        "hunger": {
+          "status": "met",
+          "missing": []
+        },
+        "swap": {
+          "status": "met",
+          "missing": []
+        },
+        "frenzy": {
+          "status": "met",
+          "missing": []
+        },
+        "rot": {
+          "status": "met",
+          "missing": []
+        },
+        "power-of-below": {
+          "status": "met",
+          "missing": []
+        },
+        "run-end": {
+          "status": "no-contract",
+          "missing": []
+        },
+        "talismans": {
+          "status": "no-contract",
+          "missing": []
+        },
+        "tier-picker": {
+          "status": "no-contract",
+          "missing": []
+        },
+        "command-groups": {
+          "status": "no-contract",
+          "missing": []
+        },
+        "elite-capture": {
+          "status": "no-contract",
+          "missing": []
+        }
+      },
+      "ranking": [
+        {
+          "id": "run-end",
+          "score": 30,
+          "terms": {
+            "in_demo": 30
+          },
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        },
+        {
+          "id": "talismans",
+          "score": 30,
+          "terms": {
+            "in_demo": 30
+          },
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        },
+        {
+          "id": "tier-picker",
+          "score": 30,
+          "terms": {
+            "in_demo": 30
+          },
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        },
+        {
+          "id": "command-groups",
+          "score": 0,
+          "terms": {},
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        },
+        {
+          "id": "elite-capture",
+          "score": 0,
+          "terms": {},
+          "status": "no-contract",
+          "writable": false,
+          "missing": []
+        }
+      ],
+      "tests": {
+        "filters": [
+          "DarkTouch.Army",
+          "GameSystems.Army"
+        ],
+        "passed": 12,
+        "failed": 0,
+        "ok": true
+      }
+    }
+  ],
+  "result": {
+    "status": "DONE",
+    "written": [
+      "army-roster",
+      "raise-body",
+      "raise-spell"
+    ],
+    "tests": {
+      "filters": [
+        "DarkTouch.Army",
+        "GameSystems.Army"
+      ],
+      "passed": 12,
+      "failed": 0,
+      "ok": true
+    },
+    "left_for_the_designer": [
+      {
+        "id": "run-end",
+        "status": "no-contract",
+        "score": 30
+      },
+      {
+        "id": "talismans",
+        "status": "no-contract",
+        "score": 30
+      },
+      {
+        "id": "tier-picker",
+        "status": "no-contract",
+        "score": 30
+      },
+      {
+        "id": "command-groups",
+        "status": "no-contract",
+        "score": 0
+      },
+      {
+        "id": "elite-capture",
+        "status": "no-contract",
+        "score": 0
+      }
+    ]
+  },
+  "gdd": {
+    "sections": 19,
+    "missing_sections": [],
+    "not_covered": [
+      "1. Overview",
+      "2. Story and world",
+      "4. Resources",
+      "8. Soldier types",
+      "13. Controls and camera",
+      "14. Art direction",
+      "15. Audio and music",
+      "16. User interface",
+      "17. AI architecture",
+      "18. Technical strategy",
+      "19. Production plan and costs"
+    ]
+  },
+  "run": {
+    "id": "20261116-005050",
+    "started": "2026-11-16T00:50:51",
+    "ended": "2026-11-16T00:55:22",
+    "model": "opus",
+    "cost_usd": 1.3381
+  },
+  "asked_for": {
+    "army-roster": [],
+    "raise-body": [
+      "UE5 Project/Source/DarkTouch/Gameplay/DTRankStyle.h",
+      "UE5 Project/Plugins/GameSystems/Source/Army/Public/ArmyComponent.h",
+      "UE5 Project/Source/DarkTouch/Gameplay/DTEnemyDefinition.h",
+      "UE5 Project/Source/DarkTouch/Gameplay/DTEnemyAIController.h"
+    ],
+    "raise-spell": []
+  },
+  "final": {
+    ".claude/agents/gameplay-programmer.md": "28bfaca92e10160d",
+    "Agentic Documentation/GDD-full.md": "be6af7fb0fe2eb6c",
+    "Agentic Documentation/canon.md": "4cae2787b8f352e0",
+    "UE5 Project/Plugins/GameSystems/Source/Army/Private/ArmyComponent.cpp": "60b06f7a43cc3a39",
+    "UE5 Project/Plugins/GameSystems/Source/Army/Public/ArmyComponent.h": "babac1c3c8a7c9a3",
+    "UE5 Project/Plugins/GameSystems/Source/Army/README.md": "12e1cc41b7e77338",
+    "UE5 Project/Plugins/GameSystems/Source/Casting/Private/CastingComponent.cpp": "d9e1327dbebf136d",
+    "UE5 Project/Plugins/GameSystems/Source/Casting/Public/CastingComponent.h": "8a88d1468ca80383",
+    "UE5 Project/Plugins/GameSystems/Source/Casting/Public/SpellDefinition.h": "3a5cf73e78286fd7",
+    "UE5 Project/Plugins/GameSystems/Source/Casting/Public/SpellEffect.h": "55c563804a0adc0d",
+    "UE5 Project/Plugins/GameSystems/Source/Health/Public/HealthComponent.h": "61ac833214f14158",
+    "UE5 Project/Plugins/GameSystems/Source/Resources/Public/ResourcePoolComponent.h": "7e770681e198ae61",
+    "UE5 Project/Plugins/GameSystems/Source/StatGrades/Public/StatGradesComponent.h": "f6e6cedec832c9a6",
+    "UE5 Project/Plugins/GameSystems/Source/UIKit/Public/OverheadBarComponent.h": "55fb1c6fb4163904",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTCombatLibrary.h": "c44a7a29f10755c1",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTEnemyCharacter.cpp": "a7a0ddaf5293cc1f",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTEnemyCharacter.h": "61795d24afc3c882",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTGameplayTags.h": "b7a00d6e63f5ff5c",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTPlayerCombatComponent.h": "49e1c8ffa7f9c2ed",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect.h": "5bd8d1afe8d56c07",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Corpse.cpp": "db43f8050f885fe6",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Corpse.h": "0b5f868ec7118d55",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Frenzy.cpp": "f0ac37c6c089c6d7",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Frenzy.h": "0906d70faac19f41",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Hunger.cpp": "be69daeaa48729cc",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Hunger.h": "ac3d3dd3a2ea7668",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_PowerOfBelow.cpp": "dbd07dc617bda989",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_PowerOfBelow.h": "3ce18dd53aa6407a",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Rot.cpp": "c7a6c7056004abbf",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Rot.h": "61e725727308a5a0",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Swap.cpp": "62654bf50dea827a",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Swap.h": "1f7052a704854076",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTRankStyle.h": "0fb38846ec083d0e",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTEnemyDefinition.h": "5d70651d5cda02a6",
+    "UE5 Project/Source/DarkTouch/Gameplay/DTEnemyAIController.h": "e05c14e427f82db4"
+  }
+}

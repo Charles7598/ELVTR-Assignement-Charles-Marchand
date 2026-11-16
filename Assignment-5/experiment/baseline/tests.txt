@@ -1,0 +1,59 @@
+Tests: 2 passed, 10 failed, 0 not run.
+FAIL DarkTouch.Army.CorpseShowsNameRankAndGrades
+     Expected 'Asset S S B costs 85' to be 85, but it was 0.
+     Expected 'The Raise price' to be true.
+     Expected 'Max HP 500 x 1.25 x 1.5' to be 937, but it was 500.
+     Expected 'Full health' to be 937, but it was 0.
+     Expected 'Damage 40 x 1.25 x 1.5' to be 75.000000, but it was 40.000000 and outside tolerance 0.000100.
+     Expected 'Speed 640 x 0.75 x 1.5' to be 720.000000, but it was 640.000000 and outside tolerance 0.000100.
+FAIL DarkTouch.Army.FrenzyBuffsTheSoldiersFor10s
+     Expected 'A soldier' to be not null.
+FAIL DarkTouch.Army.HungerEatsASoldierToHeal
+     Expected 'The soldier stands' to be true.
+FAIL DarkTouch.Army.RaiseTurnsACorpseIntoASoldier
+     Expected 'Reason: the Spirit cap is too low' to be true.
+     Expected 'The refusal names the cost' to be true.
+     Expected 'Reason: not enough Spirit' to be true.
+     Expected 'A Shadow costs 50' to be 50, but it was 0.
+     Expected '60 Spirit: a Shadow can be raised' to be true.
+     Expected '50 Spirit spent' to be 10, but it was 60.
+     Expected 'It joined the army' to be true.
+     Expected 'It levitates' to be true.
+     Expected 'A rising body is no corpse to take' to be false.
+     Expected 'Alive' to be false.
+     Expected 'A soldier of the player' to be true.
+     Expected 'Its mist is the light soldier mist' to be true.
+     Expected 'Not hostile to the player' to be false.
+     Expected 'Hostile to the General's side' to be true.
+     Expected 'Fallen: still in the army' to be true.
+     Expected 'Revive: 60 % of 50' to be 30, but it was 0.
+FAIL DarkTouch.Army.ReapEatsACorpse
+     Expected 'The soldier stands' to be true.
+FAIL DarkTouch.Army.SoldiersFightAndFollow
+     Expected 'The soldier goes for the enemy (within 20 m)' to be true.
+     Expected 'The enemy goes for the nearest: the soldier' to be true.
+     Expected 'Beyond 30 m: it comes back' to be true.
+FAIL DarkTouch.Army.SwapTradesPlacesWithTheAimedSoldier
+     Expected 'The soldier stands' to be true.
+FAIL GameSystems.Army.DestroyedMemberFreesItsPlace
+     Expected 'Its place is free' to be true.
+FAIL GameSystems.Army.HoldsAtMostMaxMembers
+     Expected 'Member 1 joins' to be true.
+     Expected 'Member 2 joins' to be true.
+     Expected 'Member 3 joins' to be true.
+     Expected 'Member 4 joins' to be true.
+     Expected 'Member 5 joins' to be true.
+     Expected 'Member 6 joins' to be true.
+     Expected 'Member 7 joins' to be true.
+     Expected 'Member 8 joins' to be true.
+     Expected 'Member 9 joins' to be true.
+     Expected 'Member 10 joins' to be true.
+     Expected '10 of 10: full' to be true.
+     Expected 'Still 10' to be 10, but it was 0.
+     Expected 'No free place' to be 0, but it was 10.
+FAIL GameSystems.Army.RemovingFreesAPlace
+     Expected 'A joins' to be true.
+     Expected 'A is a member' to be true.
+     Expected 'A removed' to be true.
+     Expected 'B now fits' to be true.
+     Expected 'Only B is left' to be true.

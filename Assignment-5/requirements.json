@@ -1,0 +1,148 @@
+{
+  "about": "The GDD features the agent checks the code against. Each feature names its GDD section, the canon keywords that hold its numbers, and its code contract: the header the designer and the Gameplay Programmer agreed on, the functions that must have a real body, and the existing automation tests that judge it (the agent never sees their source). A feature with no contract is still scored, but the agent may not write it: in this project a new system starts with a design the designer validates (CLAUDE.md).",
+  "gdd": "Agentic Documentation/GDD-full.md",
+  "canon": "Agentic Documentation/canon.md",
+  "agent_file": ".claude/agents/gameplay-programmer.md",
+  "scan_roots": ["UE5 Project/Source/DarkTouch", "UE5 Project/Plugins/GameSystems/Source"],
+  "test_script": ".claude/scripts/run-tests.ps1",
+  "build_script": ".claude/scripts/build.ps1",
+  "features": [
+    {
+      "id": "army-roster",
+      "title": "Army roster: 10 places, one place per soldier, a dismissed or destroyed soldier frees its place",
+      "gdd_section": "7. The army",
+      "canon_keywords": ["army slots", "Dismissing", "slot"],
+      "in_demo": true,
+      "core_loop": true,
+      "depends_on": [],
+      "contract": {
+        "file": "UE5 Project/Plugins/GameSystems/Source/Army/Private/ArmyComponent.cpp",
+        "headers": ["UE5 Project/Plugins/GameSystems/Source/Army/Public/ArmyComponent.h"],
+        "context": ["UE5 Project/Plugins/GameSystems/Source/Army/README.md"],
+        "functions": ["UArmyComponent::UArmyComponent", "UArmyComponent::Prune", "UArmyComponent::AddMember", "UArmyComponent::RemoveMember", "UArmyComponent::Clear", "UArmyComponent::IsMember", "UArmyComponent::GetMembers", "UArmyComponent::GetNumMembers", "UArmyComponent::FindArmy"],
+        "judges": "GameSystems.Army"
+      }
+    },
+    {
+      "id": "raise-spell",
+      "title": "Raise: Spirit cost by rank and grades, revive for 60 %, refusals (army full, not enough Spirit, Spirit cap too low), then the corpse joins the army",
+      "gdd_section": "6. Necromancy: Raise and Reap",
+      "canon_keywords": ["Raise", "Spirit", "revive", "Revive"],
+      "in_demo": true,
+      "core_loop": true,
+      "depends_on": ["army-roster", "raise-body"],
+      "contract": {
+        "file": "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Corpse.cpp",
+        "headers": ["UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Corpse.h"],
+        "context": [
+          "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect.h",
+          "UE5 Project/Plugins/GameSystems/Source/Casting/Public/SpellEffect.h",
+          "UE5 Project/Plugins/GameSystems/Source/Casting/Public/SpellDefinition.h",
+          "UE5 Project/Source/DarkTouch/Gameplay/DTEnemyCharacter.h",
+          "UE5 Project/Plugins/GameSystems/Source/Army/Public/ArmyComponent.h",
+          "UE5 Project/Plugins/GameSystems/Source/Resources/Public/ResourcePoolComponent.h",
+          "UE5 Project/Plugins/GameSystems/Source/StatGrades/Public/StatGradesComponent.h",
+          "UE5 Project/Source/DarkTouch/Gameplay/DTGameplayTags.h",
+          "UE5 Project/Source/DarkTouch/Gameplay/DTPlayerCombatComponent.h"
+        ],
+        "functions": ["UDTSpellEffect_Raise::GetRaiseCost", "UDTSpellEffect_Raise::GetCostLine", "UDTSpellEffect_Raise::GetResourceCost", "UDTSpellEffect_Raise::CanTake", "UDTSpellEffect_Raise::Execute"],
+        "judges": "DarkTouch.Army"
+      }
+    },
+    {
+      "id": "raise-body",
+      "title": "Raise look and result: the body rises slowly, levitates 2 s in the summon aura, drops to the ground and stands up as a soldier of its commander at full health",
+      "gdd_section": "6. Necromancy: Raise and Reap",
+      "canon_keywords": ["Raise look", "raised soldier", "summon"],
+      "in_demo": true,
+      "core_loop": true,
+      "depends_on": [],
+      "contract": {
+        "file": "UE5 Project/Source/DarkTouch/Gameplay/DTEnemyCharacter.cpp",
+        "headers": ["UE5 Project/Source/DarkTouch/Gameplay/DTEnemyCharacter.h"],
+        "context": [
+          "UE5 Project/Source/DarkTouch/Gameplay/DTCombatLibrary.h",
+          "UE5 Project/Plugins/GameSystems/Source/Health/Public/HealthComponent.h",
+          "UE5 Project/Plugins/GameSystems/Source/UIKit/Public/OverheadBarComponent.h"
+        ],
+        "functions": ["ADTEnemyCharacter::BeginRaise", "ADTEnemyCharacter::TickRaise", "ADTEnemyCharacter::FinishRaise"],
+        "judges": "DarkTouch.Army"
+      }
+    },
+    {
+      "id": "reap",
+      "title": "Reap: eat a corpse for Spirit (instant) or HP (2 s cast), 10 s buff",
+      "gdd_section": "6. Necromancy: Raise and Reap",
+      "canon_keywords": ["Reap"],
+      "in_demo": true,
+      "core_loop": true,
+      "depends_on": [],
+      "contract": {"file": "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Corpse.cpp", "headers": ["UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Corpse.h"], "context": [], "functions": ["UDTSpellEffect_Reap::Execute"], "judges": "DarkTouch.Army.ReapEatsACorpse"}
+    },
+    {
+      "id": "cast-pushback",
+      "title": "Casting: a hit pushes the cast back, then a short lockout",
+      "gdd_section": "3. Combat",
+      "canon_keywords": ["pushback"],
+      "in_demo": true,
+      "core_loop": true,
+      "depends_on": [],
+      "contract": {"file": "UE5 Project/Plugins/GameSystems/Source/Casting/Private/CastingComponent.cpp", "headers": ["UE5 Project/Plugins/GameSystems/Source/Casting/Public/CastingComponent.h"], "context": [], "functions": ["UCastingComponent::NotifyHit"], "judges": "GameSystems.Casting"}
+    },
+    {
+      "id": "hunger",
+      "title": "Hunger: eat one of your soldiers to heal",
+      "gdd_section": "5. Abilities",
+      "canon_keywords": ["Hunger"],
+      "in_demo": true,
+      "core_loop": false,
+      "depends_on": ["army-roster"],
+      "contract": {"file": "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Hunger.cpp", "headers": ["UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Hunger.h"], "context": [], "functions": ["UDTSpellEffect_Hunger::Execute"], "judges": "DarkTouch.Army.HungerEatsASoldierToHeal"}
+    },
+    {
+      "id": "swap",
+      "title": "Swap: trade places with the aimed soldier",
+      "gdd_section": "5. Abilities",
+      "canon_keywords": ["Swap"],
+      "in_demo": true,
+      "core_loop": false,
+      "depends_on": ["army-roster"],
+      "contract": {"file": "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Swap.cpp", "headers": ["UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Swap.h"], "context": [], "functions": ["UDTSpellEffect_Swap::Execute"], "judges": "DarkTouch.Army.SwapTradesPlacesWithTheAimedSoldier"}
+    },
+    {
+      "id": "frenzy",
+      "title": "Frenzy: every soldier rages for 10 s",
+      "gdd_section": "5. Abilities",
+      "canon_keywords": ["Frenzy"],
+      "in_demo": true,
+      "core_loop": false,
+      "depends_on": ["army-roster"],
+      "contract": {"file": "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Frenzy.cpp", "headers": ["UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Frenzy.h"], "context": [], "functions": ["UDTSpellEffect_Frenzy::Execute"], "judges": "DarkTouch.Army.FrenzyBuffsTheSoldiersFor10s"}
+    },
+    {
+      "id": "rot",
+      "title": "Rot: a 10 s curse on several enemies",
+      "gdd_section": "5. Abilities",
+      "canon_keywords": ["Rot"],
+      "in_demo": true,
+      "core_loop": false,
+      "depends_on": [],
+      "contract": {"file": "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Rot.cpp", "headers": ["UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_Rot.h"], "context": [], "functions": ["UDTSpellEffect_Rot::Execute"], "judges": "DarkTouch.Spells"}
+    },
+    {
+      "id": "power-of-below",
+      "title": "Power of Below: 15 s of boosted casting",
+      "gdd_section": "5. Abilities",
+      "canon_keywords": ["Power of Below"],
+      "in_demo": true,
+      "core_loop": false,
+      "depends_on": [],
+      "contract": {"file": "UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_PowerOfBelow.cpp", "headers": ["UE5 Project/Source/DarkTouch/Gameplay/DTSpellEffect_PowerOfBelow.h"], "context": [], "functions": ["UDTSpellEffect_PowerOfBelow::Execute"], "judges": "DarkTouch.Spells.PowerOfBelowBoostsCastingFor15s"}
+    },
+    {"id": "run-end", "title": "Run end: win and lose, every kept soldier ready again", "gdd_section": "11. Run structure", "canon_keywords": ["run ends", "defeat"], "in_demo": true, "core_loop": false, "depends_on": ["army-roster"], "contract": null},
+    {"id": "talismans", "title": "Talismans: stat boosts of one spell, picked before the run", "gdd_section": "12. Progression and gear", "canon_keywords": ["talisman"], "in_demo": true, "core_loop": false, "depends_on": [], "contract": null},
+    {"id": "tier-picker", "title": "Difficulty tier: pick a tier, its rank and grade odds make the encounters", "gdd_section": "9. Names, grades and ranks", "canon_keywords": ["tier"], "in_demo": true, "core_loop": false, "depends_on": [], "contract": null},
+    {"id": "command-groups", "title": "3 command groups and the order bar (Attack, Protect, Move)", "gdd_section": "7. The army", "canon_keywords": ["command groups"], "in_demo": false, "core_loop": false, "depends_on": ["army-roster"], "contract": null},
+    {"id": "elite-capture", "title": "Elites: a raised elite is captured and sent to the collection", "gdd_section": "10. Elites and capture", "canon_keywords": ["elite"], "in_demo": false, "core_loop": false, "depends_on": ["raise-spell"], "contract": null}
+  ]
+}

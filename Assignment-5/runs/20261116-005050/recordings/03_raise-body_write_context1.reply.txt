@@ -1,0 +1,223 @@
+=== BEGIN ADTEnemyCharacter::BeginRaise ===
+void ADTEnemyCharacter::BeginRaise(AActor* InCommander, float Duration, float InRiseHeight)
+{
+	if (!InCommander)
+	{
+		UE_LOG(LogDTEnemy, Warning, TEXT("%s: BeginRaise without a commander, ignored."), *GetName());
+		return;
+	}
+	if (!CanBeTakenAsCorpse())
+	{
+		UE_LOG(LogDTEnemy, Warning, TEXT("%s: BeginRaise on something that is not a corpse free to take, ignored."), *GetName());
+		return;
+	}
+	UWorld* World = GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	// Each raised soldier takes one army slot (a fallen soldier revived keeps the one it has).
+	if (UArmyComponent* Army = UArmyComponent::FindArmy(InCommander))
+	{
+		if (!Army->IsMember(this) && !Army->AddMember(this))
+		{
+			UE_LOG(LogDTEnemy, Warning, TEXT("%s: %s's army is full, the raise is cancelled."), *GetName(), *GetNameSafe(InCommander));
+			return;
+		}
+	}
+	Commander = InCommander;
+
+	// Canon: a raised soldier stands where its body lay (the visible body, which a death throw may have carried away).
+	UCapsuleComponent* Capsule = GetCapsuleComponent();
+	const float HalfHeight = Capsule ? Capsule->GetScaledCapsuleHalfHeight() : 0.f;
+	const FVector BodyLocation = GetCorpseLocation();
+	RaiseLandLocation = UDTCombatLibrary::FindGroundBelow(World, BodyLocation, this) + FVector(0.f, 0.f, HalfHeight);
+
+	SetAimedAsCorpse(false);
+	bBeingRaised = true;
+	RaiseElapsed = 0.f;
+	RaiseDuration = FMath::Max(0.f, Duration);
+	RaiseHeight = FMath::Max(0.f, InRiseHeight);
+	RaiseDropElapsed = -1.f;
+
+	if (AController* MyController = GetController())
+	{
+		MyController->StopMovement();
+	}
+
+	// Bring the capsule under the body without moving the body the player sees: it rises from where it lies.
+	USkeletalMeshComponent* MeshComp = GetMesh();
+	if (MeshComp)
+	{
+		const FTransform BodyWorld = MeshComp->GetComponentTransform();
+		if (MeshComp->IsSimulatingPhysics())
+		{
+			MeshComp->SetSimulatePhysics(false);
+			if (Capsule)
+			{
+				MeshComp->AttachToComponent(Capsule, FAttachmentTransformRules::KeepWorldTransform);
+			}
+		}
+		SetActorLocation(RaiseLandLocation, false, nullptr, ETeleportType::TeleportPhysics);
+		MeshComp->SetWorldTransform(BodyWorld, false, nullptr, ETeleportType::TeleportPhysics);
+	}
+	else
+	{
+		SetActorLocation(RaiseLandLocation, false, nullptr, ETeleportType::TeleportPhysics);
+	}
+
+	// Canon: it rises in the full corpse mist while its material gradually turns to the summon palette.
+	ShowRankAura(/*bSummon*/ true, RaiseDuration);
+
+	UE_LOG(LogDTEnemy, Log, TEXT("%s: raise started by %s (%.2f s, %.0f cm)."), *GetName(), *GetNameSafe(InCommander), RaiseDuration, RaiseHeight);
+
+	if (RaiseDuration <= 0.f)
+	{
+		FinishRaise();
+		return;
+	}
+	GetWorldTimerManager().SetTimer(RaiseTimer, this, &ADTEnemyCharacter::TickRaise, 1.f / 30.f, true);
+}
+=== END ADTEnemyCharacter::BeginRaise ===
+
+=== BEGIN ADTEnemyCharacter::TickRaise ===
+void ADTEnemyCharacter::TickRaise()
+{
+	if (!bBeingRaised)
+	{
+		GetWorldTimerManager().ClearTimer(RaiseTimer);
+		return;
+	}
+	const float Step = GetWorldTimerManager().GetTimerRate(RaiseTimer);
+	RaiseElapsed += Step;
+	// The body rises slowly (eased in and out) to RaiseHeight above where it will stand, and floats there.
+	const float Alpha = GetRaiseProgress();
+	const float Lift = RaiseHeight * FMath::SmoothStep(0.f, 1.f, Alpha);
+	SetActorLocation(RaiseLandLocation + FVector(0.f, 0.f, Lift), false, nullptr, ETeleportType::TeleportPhysics);
+	if (RaiseElapsed >= RaiseDuration)
+	{
+		FinishRaise();
+	}
+}
+=== END ADTEnemyCharacter::TickRaise ===
+
+=== BEGIN ADTEnemyCharacter::FinishRaise ===
+void ADTEnemyCharacter::FinishRaise()
+{
+	GetWorldTimerManager().ClearTimer(RaiseTimer);
+	if (!bBeingRaised)
+	{
+		return;
+	}
+	bBeingRaised = false;
+	RaiseElapsed = RaiseDuration;
+	RaiseDropElapsed = -1.f;
+
+	// The commander is gone mid-raise: the body falls back as a plain corpse.
+	if (!Commander.IsValid())
+	{
+		Commander.Reset();
+		SetActorLocation(RaiseLandLocation, false, nullptr, ETeleportType::TeleportPhysics);
+		HideCorpseAura();
+		ShowCorpseAura();
+		UE_LOG(LogDTEnemy, Warning, TEXT("%s: its commander is gone, the raise failed and the corpse stays."), *GetName());
+		return;
+	}
+
+	// The body stands up: back to the animated body on the capsule.
+	UCapsuleComponent* Capsule = GetCapsuleComponent();
+	if (USkeletalMeshComponent* MeshComp = GetMesh())
+	{
+		MeshComp->SetSimulatePhysics(false);
+		MeshComp->SetCollisionProfileName(TEXT("CharacterMesh"));
+		if (Capsule)
+		{
+			MeshComp->AttachToComponent(Capsule, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+		}
+		MeshComp->SetRelativeTransform(BodyMeshOffset);
+		if (BodyAnimClass)
+		{
+			MeshComp->SetAnimationMode(EAnimationMode::AnimationBlueprint);
+			MeshComp->SetAnimInstanceClass(BodyAnimClass);
+		}
+	}
+	if (Capsule)
+	{
+		Capsule->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+	}
+
+	// Canon: base x grade x rank, at full health.
+	ApplySoldierStats();
+	if (Health)
+	{
+		if (Health->IsDead())
+		{
+			Health->Revive();
+		}
+		else
+		{
+			Health->ResetToMax();
+		}
+		if (OverheadBar)
+		{
+			OverheadBar->SetValues(static_cast<float>(Health->GetHealth()), static_cast<float>(Health->GetMaxHealth()), /*bInstant*/ true);
+			OverheadBar->SetDead(false);
+		}
+	}
+
+	// It drops from where it levitated to the ground under its body (gravity).
+	if (UCharacterMovementComponent* Move = GetCharacterMovement())
+	{
+		Move->SetMovementMode(MOVE_Falling);
+	}
+
+	// The summon aura is fully in; once standing it keeps the light soldier mist (the outline stays).
+	GetWorldTimerManager().ClearTimer(CorpseAuraTimer);
+	CorpseAuraFade = 1.f;
+	if (RankStyle && RankStyle->SummonMistSystem)
+	{
+		if (CorpseMist)
+		{
+			CorpseMist->DestroyComponent();
+			CorpseMist = nullptr;
+		}
+		if (USkeletalMeshComponent* Shown = GetShownMesh())
+		{
+			const FDTRankAuraLook& Look = RankStyle->GetLook(Rank);
+			CorpseMist = NewObject<UNiagaraComponent>(this, NAME_None, RF_Transient);
+			if (CorpseMist)
+			{
+				CorpseMist->SetAsset(RankStyle->SummonMistSystem);
+				CorpseMist->SetupAttachment(Shown);
+				CorpseMist->SetAutoActivate(false);
+				CorpseMist->RegisterComponent();
+				CorpseMist->SetVariableLinearColor(TEXT("AuraColor"), Look.AuraColor);
+				CorpseMist->SetVariableLinearColor(TEXT("EdgeColor"), Look.EdgeColor);
+				CorpseMist->SetVariableFloat(TEXT("Glow"), GetAuraGlow());
+				CorpseMist->SetVariableFloat(TEXT("Fade"), CorpseAuraFade);
+				CorpseMist->Activate(/*bReset*/ true);
+			}
+		}
+	}
+	if (CorpseRim)
+	{
+		CorpseRim->SetScalarParameterValue(TEXT("Fade"), CorpseAuraFade);
+	}
+	if (CorpseMist)
+	{
+		CorpseMist->SetVariableFloat(TEXT("Fade"), CorpseAuraFade);
+	}
+	ApplyAuraGlow();
+
+	// It fights for its commander now.
+	if (ADTEnemyAIController* AI = Cast<ADTEnemyAIController>(GetController()))
+	{
+		AI->SetGenericTeamId(GetGenericTeamId());
+		AI->ResetAI();
+	}
+
+	UE_LOG(LogDTEnemy, Log, TEXT("%s: raised, now a soldier of %s."), *GetName(), *GetNameSafe(Commander.Get()));
+	OnRaised.Broadcast(this);
+}
+=== END ADTEnemyCharacter::FinishRaise ===

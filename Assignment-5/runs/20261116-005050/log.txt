@@ -1,0 +1,44 @@
+GDD: 19 sections; missing sections: none
+
+Iteration 1: scanned 290 files, 1043 functions defined
+     87  army-roster      gap          WRITE {'in_demo': 30, 'core_loop': 25, 'unblocks': 40, 'judged': 10, 'per_function': -18}
+     79  raise-body       gap          WRITE {'in_demo': 30, 'core_loop': 25, 'unblocks': 20, 'judged': 10, 'per_function': -6}
+     30  talismans        no-contract        {'in_demo': 30}
+     30  tier-picker      no-contract        {'in_demo': 30}
+    -35  raise-spell      gap                {'in_demo': 30, 'core_loop': 25, 'unblocks': 10, 'judged': 10, 'per_function': -10, 'waiting': -100}
+    -70  run-end          no-contract        {'in_demo': 30, 'waiting': -100}
+   -100  command-groups   no-contract        {'waiting': -100}
+   -100  elite-capture    no-contract        {'waiting': -100}
+  -> writes army-roster (9 function(s))
+  01_army-roster_write: 9 definition(s) written into ArmyComponent.cpp
+
+Iteration 2: scanned 290 files, 1043 functions defined
+     79  raise-body       gap          WRITE {'in_demo': 30, 'core_loop': 25, 'unblocks': 20, 'judged': 10, 'per_function': -6}
+     30  run-end          no-contract        {'in_demo': 30}
+     30  talismans        no-contract        {'in_demo': 30}
+     30  tier-picker      no-contract        {'in_demo': 30}
+      0  command-groups   no-contract        {}
+    -35  raise-spell      gap                {'in_demo': 30, 'core_loop': 25, 'unblocks': 10, 'judged': 10, 'per_function': -10, 'waiting': -100}
+   -100  elite-capture    no-contract        {'waiting': -100}
+  -> writes raise-body (3 function(s))
+  03_raise-body_write: asks for ['DTRankStyle.h', 'ArmyComponent.h', 'DTEnemyDefinition.h', 'DTEnemyAIController.h'] -> DTRankStyle.h, ArmyComponent.h, DTEnemyDefinition.h, DTEnemyAIController.h
+  03_raise-body_write: 3 definition(s) written into DTEnemyCharacter.cpp
+
+Iteration 3: scanned 290 files, 1043 functions defined
+     65  raise-spell      gap          WRITE {'in_demo': 30, 'core_loop': 25, 'unblocks': 10, 'judged': 10, 'per_function': -10}
+     30  run-end          no-contract        {'in_demo': 30}
+     30  talismans        no-contract        {'in_demo': 30}
+     30  tier-picker      no-contract        {'in_demo': 30}
+      0  command-groups   no-contract        {}
+   -100  elite-capture    no-contract        {'waiting': -100}
+  -> writes raise-spell (5 function(s))
+  05_raise-spell_write: 5 definition(s) written into DTSpellEffect_Corpse.cpp
+
+Iteration 4: scanned 290 files, 1043 functions defined
+     30  run-end          no-contract        {'in_demo': 30}
+     30  talismans        no-contract        {'in_demo': 30}
+     30  tier-picker      no-contract        {'in_demo': 30}
+      0  command-groups   no-contract        {}
+      0  elite-capture    no-contract        {}
+  tests DarkTouch.Army+GameSystems.Army: 12 passed, 0 failed
+  every feature the agent may write is met and its tests pass: done

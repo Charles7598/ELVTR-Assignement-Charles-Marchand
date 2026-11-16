@@ -1,0 +1,163 @@
+=== BEGIN helpers ===
+/** True when Corpse is a fallen soldier of Caster's own army (a revive, not a new raise). */
+static bool IsOwnFallenSoldier(const AActor* Caster, const ADTEnemyCharacter* Corpse)
+{
+	return Caster && Corpse && Corpse->IsSoldier() && Corpse->GetCommander() == Caster;
+}
+
+/** True when raising Corpse needs a free army place: it does not already hold one (a revive keeps its own). */
+static bool NeedsArmyPlace(const UArmyComponent* Army, const ADTEnemyCharacter* Corpse)
+{
+	return !(Army && Corpse && Army->IsMember(Corpse));
+}
+=== END helpers ===
+
+=== BEGIN UDTSpellEffect_Raise::GetRaiseCost ===
+int32 UDTSpellEffect_Raise::GetRaiseCost(const AActor* Caster, const ADTEnemyCharacter* Corpse) const
+{
+	if (!Corpse)
+	{
+		return 0;
+	}
+
+	// By rank, then each S grade adds the step and each B grade takes it off (never below 0).
+	int32 RaiseCost = Cost.Get(Corpse->Rank);
+	if (const UStatGradesComponent* Grades = Corpse->GetGrades())
+	{
+		const int32 NumS = Grades->CountGrade(EStatGrade::S);
+		const int32 NumB = Grades->CountGrade(EStatGrade::B);
+		RaiseCost += GradeCostStep * (NumS - NumB);
+	}
+	RaiseCost = FMath::Max(0, RaiseCost);
+
+	// A fallen soldier of the caster's own army comes back for RevivePercent of it, rounded down.
+	if (IsOwnFallenSoldier(Caster, Corpse))
+	{
+		const int64 Percent = FMath::Clamp(RevivePercent, 0, 100);
+		RaiseCost = static_cast<int32>((static_cast<int64>(RaiseCost) * Percent) / 100);
+	}
+	return RaiseCost;
+}
+=== END UDTSpellEffect_Raise::GetRaiseCost ===
+
+=== BEGIN UDTSpellEffect_Raise::GetCostLine ===
+FText UDTSpellEffect_Raise::GetCostLine(const AActor* Caster, const ADTEnemyCharacter* Corpse) const
+{
+	if (!Corpse)
+	{
+		return FText::GetEmpty();
+	}
+	FFormatNamedArguments Args;
+	Args.Add(TEXT("Cost"), FText::AsNumber(GetRaiseCost(Caster, Corpse)));
+	return FText::Format(CostLineText, Args);
+}
+=== END UDTSpellEffect_Raise::GetCostLine ===
+
+=== BEGIN UDTSpellEffect_Raise::GetResourceCost ===
+int32 UDTSpellEffect_Raise::GetResourceCost(const AActor* Caster, const USpellDefinition* Spell) const
+{
+	const ADTEnemyCharacter* Corpse = GetLockedCorpse(Caster);
+	if (!Corpse)
+	{
+		// The locked corpse is gone (reaped, raised meanwhile): the spell cannot be paid, so it does not fire.
+		return MAX_int32;
+	}
+	return GetRaiseCost(Caster, Corpse);
+}
+=== END UDTSpellEffect_Raise::GetResourceCost ===
+
+=== BEGIN UDTSpellEffect_Raise::CanTake ===
+bool UDTSpellEffect_Raise::CanTake(const AActor* Caster, const ADTEnemyCharacter* Corpse, FGameplayTag& OutReason, FText& OutMessage) const
+{
+	if (!Super::CanTake(Caster, Corpse, OutReason, OutMessage))
+	{
+		return false;
+	}
+	if (!Caster || !Corpse)
+	{
+		OutReason = DTGameplayTags::Fail_NoCorpse;
+		OutMessage = NoCorpseText;
+		return false;
+	}
+
+	// Army: a new soldier needs a free place; a revived one keeps its own.
+	const UArmyComponent* Army = UArmyComponent::FindArmy(Caster);
+	if (Army && NeedsArmyPlace(Army, Corpse) && Army->IsFull())
+	{
+		FFormatNamedArguments Args;
+		Args.Add(TEXT("Max"), FText::AsNumber(Army->MaxMembers));
+		OutReason = DTGameplayTags::Fail_ArmyFull;
+		OutMessage = FText::Format(ArmyFullText, Args);
+		return false;
+	}
+
+	// Spirit: the cap first (it can never be afforded yet), then what is held now.
+	const int32 RaiseCost = GetRaiseCost(Caster, Corpse);
+	const UResourcePoolComponent* Spirit = UResourcePoolComponent::FindPool(Caster, DTGameplayTags::Resource_Spirit);
+	const int32 Held = Spirit ? Spirit->GetValue() : 0;
+	const FText RankText = UEnum::GetDisplayValueAsText(Corpse->Rank);
+
+	if (Spirit && RaiseCost > Spirit->GetMaxValue())
+	{
+		FFormatNamedArguments Args;
+		Args.Add(TEXT("Rank"), RankText);
+		Args.Add(TEXT("Cost"), FText::AsNumber(RaiseCost));
+		Args.Add(TEXT("Max"), FText::AsNumber(Spirit->GetMaxValue()));
+		OutReason = DTGameplayTags::Fail_SpiritMaxTooLow;
+		OutMessage = FText::Format(SpiritMaxTooLowText, Args);
+		return false;
+	}
+	if (RaiseCost > Held)
+	{
+		FFormatNamedArguments Args;
+		Args.Add(TEXT("Rank"), RankText);
+		Args.Add(TEXT("Cost"), FText::AsNumber(RaiseCost));
+		Args.Add(TEXT("Spirit"), FText::AsNumber(Held));
+		OutReason = DTGameplayTags::Fail_NotEnoughSpirit;
+		OutMessage = FText::Format(NotEnoughSpiritText, Args);
+		return false;
+	}
+	return true;
+}
+=== END UDTSpellEffect_Raise::CanTake ===
+
+=== BEGIN UDTSpellEffect_Raise::Execute ===
+void UDTSpellEffect_Raise::Execute(const FSpellExecutionContext& Context) const
+{
+	AActor* Caster = Context.Caster;
+	ADTEnemyCharacter* Corpse = GetLockedCorpse(Caster);
+	if (!Caster || !Corpse)
+	{
+		UE_LOG(LogDTCorpseSpell, Warning, TEXT("Raise fired with no corpse to raise (it was taken meanwhile)."));
+		return;
+	}
+
+	// The Spirit is paid by the caster's cost payer (GetResourceCost); here the corpse joins the army.
+	UArmyComponent* Army = UArmyComponent::FindArmy(Caster);
+	if (Army && NeedsArmyPlace(Army, Corpse))
+	{
+		if (!Army->AddMember(Corpse))
+		{
+			UE_LOG(LogDTCorpseSpell, Warning, TEXT("Raise fired but %s could not join the army (full)."), *GetNameSafe(Corpse));
+			return;
+		}
+	}
+	else if (!Army)
+	{
+		UE_LOG(LogDTCorpseSpell, Warning, TEXT("Raise: %s has no army component; %s rises without joining one."), *GetNameSafe(Caster), *GetNameSafe(Corpse));
+	}
+
+	// Effects where the body lies, before it starts to rise.
+	const FVector Where = Corpse->GetCorpseLocation();
+	SpawnSystemAt(Caster, RiseSystem.Get(), Where, FRotator::ZeroRotator);
+	PlayRandomSoundAt(Caster, RiseSounds, Where, CastVolume);
+	PlayCastSoundOnFire(Context, Where);
+
+	Corpse->BeginRaise(Caster, LevitateTime, RiseHeight);
+
+	if (UDTPlayerCombatComponent* Combat = Caster->FindComponentByClass<UDTPlayerCombatComponent>())
+	{
+		Combat->SetSpellTarget(nullptr);
+	}
+}
+=== END UDTSpellEffect_Raise::Execute ===
