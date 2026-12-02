@@ -4,6 +4,10 @@ Every answer the designer gives in the review inbox, newest first. Written by th
 
 | Date | ID | Question | Answer | Routed to |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 | W2-PROD-05 | Devoir 7 : les effets visibles dès la première fois, le bouton Play, plus de texte de debug — nouveau zip à remettre sur itch.io | Validé | Gameplay Programmer (rien à faire : warm-up des effets, bouton Play et HUD validés ; lien jouable définitif) |
+| 2026-12-02 | W2-GP-62 | Le look des variantes en jeu (première version) | Validé | Gameplay Programmer (rien à faire : première version validée ; polish des looks plus tard) |
+| 2026-12-02 | W2-UI-17 | Écran Builds (vue barre) : équiper les variantes, première version | Validé | UI Designer, Gameplay Programmer (rien à faire : vue barre validée ; vue arbre W2-UI-16 en attente du concept) |
+| 2026-12-02 | W2-UI-14 | Écran principal « Smoke Throne » : version 3D et version 2D | Validé | UI Designer, Gameplay Programmer (rien à faire : menu principal validé) |
 | 2026-12-01 | W2-PROD-06 | Devoir 7 : créer le dépôt public du pipeline et le pousser ? | Utiliser le dépôt des devoirs, sous Assignment 7 : https://github.com/Charles7598/ELVTR-Assignement-Charles-Marchand (export poussé, commit 3435d46) | Producer (lien du dépôt dans les textes du rendu) |
 | 2026-12-01 | W2-PROD-04 | Devoir 7 : la carte des contrôles et le zip du jeu, à tester comme un inconnu | Validé : 1 min 20 du clic sur Download au héros (50 s de téléchargement, le reste dézipper et jouer) ; page itch.io en ligne | Producer (lien jouable du rendu : il manque l'URL de la page) |
 | 2026-12-01 | W2-PROD-03 | Devoir 7 : valider le plan de l'audit et le script vidéo, et donner tes abonnements | Validé ; Claude Pro, ChatGPT sans abonnement (30 images concept en gratuit), ElevenLabs sans abonnement (2 000 crédits utilisés), Meshy abonnement Pro ; 20 h par semaine sur le projet | Producer (audit : chapitres 5 à 11 et coûts réels ; usage.py à lancer sur pc-fixe) |

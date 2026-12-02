@@ -30,8 +30,9 @@ visible à l'écran, et on l'annule après.
 **Plan 1 — l'équipe (30 s).** Dans Claude Code ou l'Explorateur, montre le dossier `.claude/agents` (la liste
 des agents), puis `CLAUDE.md`. Dis la voix off de la scène 2 de `video-script.md`.
 
-**Plan 2 — la décision humaine (20 s).** Dans le navigateur, ouvre l'inbox, montre l'item **W2-GD-06** (tes
-variantes). Dis : « I only answer on this page; this answer became the rules the agents build from. »
+**Plan 2 — la décision humaine (20 s).** Dans le navigateur, ouvre l'inbox, clique le filtre **« Répondu »** en
+haut (la page ne montre que « À traiter » par défaut), puis Ctrl+F `W2-GD-06` : montre cet item (tes variantes,
+dont la « Lance du bourreau » = Executioner's Lance). Dis : « I only answer on this page; this answer became the rules the agents build from. »
 
 **Plan 3 — l'agent génère (1 min 30, le cœur).** Dans Claude Code, tape exactement :
 
@@ -56,6 +57,17 @@ Voix off : scène 5.
 
 **Plan 5 — la fin (20 s).** Montre `Tools/Python` (la liste des scripts `make_*`), puis la première page de
 l'audit (`Assignment-7/audit/pipeline-audit.pdf`). Voix off : scène 6. **Arrête l'enregistrement.**
+
+## Sans voix : les sous-titres
+
+Pas de voix off ni de micro nécessaires. Les explications sont dans `video-subtitles.en.srt` (14 sous-titres en
+anglais, calés sur les durées ci-dessus : 0:00 équipe, 0:30 décision, 0:50 génération, 2:20 jeu, 3:05 fin).
+- Dans OBS, coupe le micro (icône haut-parleur barrée sur « Mic/Aux ») pour ne pas enregistrer de bruit.
+- Après l'upload sur YouTube : **Sous-titres** → **Ajouter une langue** (anglais) → **Ajouter** → **Importer un
+  fichier** → « Avec minutage » → choisis `video-subtitles.en.srt` → **Publier**.
+- Si les temps ne tombent pas juste : donne-moi l'heure de début de chaque étape dans ta vidéo (ex. « décision à
+  0:41, génération à 1:02 ») et je recale le fichier ; ou fais glisser les blocs dans l'éditeur de sous-titres de
+  YouTube.
 
 ## C. Après
 
