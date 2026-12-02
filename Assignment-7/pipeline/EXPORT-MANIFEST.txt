@@ -1,0 +1,5 @@
+﻿Exported from the Dark Touch repository on 2026-12-01 22:11 by .claude/scripts/export-pipeline.ps1
+645 files, 11.6 MB. Paths below are in the Dark Touch repository.
+
+Left out (licensed assets, binaries, audio, machine-local files, over 50 MB):
+  UE5 Project/Tools/Python/__pycache__/dt_anim_lib.cpython-311.pyc  (0,0 MB)

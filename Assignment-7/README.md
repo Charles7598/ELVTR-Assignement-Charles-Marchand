@@ -1,67 +1,72 @@
-# Dark Touch — the AI development pipeline
-
-**Play the game:** https://logoshelio.itch.io/dark-touch (Windows, download, unzip, run; about 1 min 20 s from the
-click to playing).
-**Watch the pipeline run:** https://youtu.be/e6pQw-A5Ya0
+# Assignment 7 — Complete AI Dev Pipeline: *Dark Touch*
 
 *Dark Touch* is a dark-fantasy action roguelike in Unreal Engine 5.8. One designer, no hand-written code: every
 gameplay rule is C++ written by a crew of Claude Code agents, every number lives in a data asset, and every design
-decision goes through one review page. This repository is that pipeline. The game's own assets (meshes,
-animations, textures, sounds, levels) stay in a private repository: several of them are under licences that forbid
-republishing the files.
+decision goes through one review page. This folder is the pipeline, the proof that it runs, and its audit.
 
-## The flow in one picture
+| Deliverable | Link |
+| --- | --- |
+| **Playable build** | https://logoshelio.itch.io/dark-touch — Windows 10/11: download, unzip, run `DarkTouch.exe` (1 min 20 s from the click to playing, measured) |
+| **Video of the pipeline running** | https://youtu.be/e6pQw-A5Ya0 — English subtitles in [`video/`](video/) |
+| **Pipeline source code** | [`pipeline/`](pipeline/) (this folder) |
+| **Integration Breakdown & Automated Flow** | [`submission-texts.md`](submission-texts.md) |
+| **Pipeline audit & cost analysis** | [`audit/pipeline-audit.pdf`](audit/pipeline-audit.pdf) — 22 pages |
+
+## What the video shows
+
+The designer asks the agent to unlock one spell variant (*Executioner's Lance*) at level 1 instead of 10. The agent
+edits `make_variants.py`, Unreal runs headless and rewrites the data asset `DA_Variants`, the 18 Variants tests pass,
+and the Builds screen shows the change in play. No one opens the data asset or wires anything by hand.
+
+## The flow
 
 ```text
-  designer's decision (review/index.html)  ──>  canon.md (every validated rule and number)
-                                                     │
-          ┌──────────────────────────────────────────┼──────────────────────────────────────────┐
-          v                                          v                                          v
-  1. C++ (types and rules)              2. headless Unreal Python                  3. live editor through MCP
-  UE5 Project/Source/DarkTouch/         UE5 Project/Tools/Python/make_*.py          Blueprint subclasses, compile,
-  Plugins/GameSystems/Source/<Module>/  run_ue_python.ps1 -> UnrealEditor-Cmd       save, Play-In-Editor, read the log
-  + an automation test per rule         writes .uasset files, PY_FAIL fails the run
-          └──────────────────────────────────────────┼──────────────────────────────────────────┘
-                                                     v
-                 GATE (.claude/hooks/verify.ps1, every time an agent stops): build, crash reports, editor log;
-                 automation tests (213); 3 failed tries -> the agent must report the exact error, never hide it
-                                                     v
-                         a "validation" item on the review page -> the designer plays it
+  designer's decision (review page)  ──>  canon.md (every validated rule and number)
+                                               │
+       ┌───────────────────────────────────────┼───────────────────────────────────────┐
+       v                                       v                                       v
+ 1. C++ (types and rules)          2. headless Unreal Python              3. live editor through MCP
+ Source/DarkTouch/,                Tools/Python/make_*.py                 Blueprint subclasses, compile,
+ Plugins/GameSystems/<Module>/     run_ue_python.ps1 -> UnrealEditor-Cmd  save, Play-In-Editor, read the log
+ + an automation test per rule     writes .uasset files, PY_FAIL fails
+       └───────────────────────────────────────┼───────────────────────────────────────┘
+                                               v
+     GATE (.claude/hooks/verify.ps1, every time an agent stops): build, crash reports, editor log;
+     213 automation tests; after 3 failed tries the agent must report the exact error, never hide it
+                                               v
+                    a "validation" item on the review page -> the designer plays it
 ```
 
-A worked example, the 26 spell variants: the designer fills the variant list on the review page (W2-GD-05/06) →
-the rules go into `Agentic Documentation/canon.md` → the `Variants` module of the plugin defines the data types
-(`UVariantCatalog`) → the agent writes `UE5 Project/Tools/Python/make_variants.py` → Unreal runs it with no window
-and saves `DA_Variants` → the Builds screen and the spells read it in play → `DarkTouch.Variants.*` tests pass →
-the designer validates in play (W2-GP-61, W2-GP-62).
-
-## What is where
+## What is in this folder
 
 | Path | What it is |
 | --- | --- |
-| `CLAUDE.md` | The rule book every agent reads first: C++ first, numbers in data, the verify loop, the 3-tries rule |
-| `.claude/agents/` | 14 agent definitions (role, model, rules); the 15th, the Review Desk, is `review/review-desk.agent.md` |
-| `.claude/hooks/` | `verify.ps1` (the gate), `coordinator.sh` (syncs the designer's three machines), `test-verify.ps1` |
-| `.claude/scripts/` | `build.ps1`, `launch-editor.ps1`, `close-editor.ps1`, `run-tests.ps1`, `package.ps1`, `export-pipeline.ps1` |
-| `review/` | The single inbox page (`index.html` + `inbox.js`), every decision (`decisions.md`), the sound tracker (`sons.csv`), prompts, proposals and mockups |
-| `Agentic Documentation/` | The shared memory: `canon.md`, `open-questions.md`, `art-direction.md`, the GDD |
-| `UE5 Project/Source/DarkTouch/` | The game module: all gameplay C++ and its tests |
-| `UE5 Project/Plugins/GameSystems/` | 17 reusable runtime and editor modules (Casting, Army, Variants, EffectWarmUp, UIKit…), each with a README; never references the game |
-| `UE5 Project/Tools/Python/` | 113 editor scripts, 63 of which create or import assets headless |
-| `Assignment-3` … `Assignment-7` | The course deliverables built on this pipeline: the agent crew, a content pipeline with a critic loop, a goal-oriented coding agent, a style-guide agent, and this assignment's audit and cost analysis |
-| `EXPORT-MANIFEST.txt` | What this export left out, and why |
+| `submission-texts.md` | Target engine, Integration Breakdown, Automated Flow Description |
+| `audit/` | The audit (PDF and Markdown), the raw token data, and the tools that measured it: `tools/usage.py` (token spend from Claude Code's transcripts), `tools/measure-warmup.ps1` (effect warm-up in a packaged build), `tools/md2html.py` (the PDF) |
+| `video/` | English subtitles of the video (`.srt`) |
+| `playable-build/` | The itch.io cover and `make_cover.ps1`, which generates it from the game's own menu art |
+| `pipeline/CLAUDE.md` | The rule book every agent reads first: C++ first, numbers in data, the verify loop, the 3-tries rule |
+| `pipeline/.claude/agents/` | 14 agent definitions (role, model, rules); the 15th, the Review Desk, is `pipeline/review/review-desk.agent.md` |
+| `pipeline/.claude/hooks/` | `verify.ps1` (the gate), `coordinator.sh` (syncs the designer's three machines), `test-verify.ps1` |
+| `pipeline/.claude/scripts/` | `build.ps1`, `launch-editor.ps1`, `close-editor.ps1`, `run-tests.ps1`, `package.ps1` (the itch.io build), `export-pipeline.ps1` (this folder) |
+| `pipeline/review/` | The single review page (`index.html` + `inbox.js`), every decision (`decisions.md`), the sound tracker (`sons.csv`), the image prompts |
+| `pipeline/Agentic Documentation/` | The agents' shared memory: `canon.md`, `open-questions.md`, `art-direction.md`, the GDD |
+| `pipeline/UE5 Project/Source/DarkTouch/` | The game module: all gameplay C++ and its tests |
+| `pipeline/UE5 Project/Plugins/GameSystems/` | 17 reusable modules (Casting, Army, Variants, EffectWarmUp, UIKit…), each with a README; never references the game |
+| `pipeline/UE5 Project/Tools/Python/` | 113 editor scripts, 63 of which create or import assets headless (`make_variants.py` is the one in the video) |
+| `pipeline/EXPORT-MANIFEST.txt` | What this export left out, and why |
 
-## Running it
+Paths in the documents (`.claude/…`, `review/…`, `UE5 Project/…`) are relative to `pipeline/`.
 
-You need Claude Code, Unreal Engine 5.8 and Windows. The pipeline expects the full Unreal project (with its
-`Content/` folder), which is not public, so this repository is meant to be read and reused, not run as is. The
-generic parts run anywhere:
-- `UE5 Project/Plugins/GameSystems/` drops into any UE 5.8 project;
-- `.claude/hooks/verify.ps1` and the scripts work on any UE5 project (they find the `.uproject` themselves);
-- `review/index.html` + `review/review-desk.agent.md` are a reusable review inbox for any project;
-- `Assignment-4` to `Assignment-6` each have a `--self-test` and a `--replay` that run with Python alone, no key.
+## What is not here, on purpose
 
-## Cost
+The game's assets (meshes, animations, textures, sounds, levels) stay in a private repository: several are under
+licences that forbid republishing the files (Mixamo). The review page's mockup images are left out to keep the
+folder small; the page and every decision are here. The export checks every file for keys, e-mail addresses and
+local user paths before it is published.
 
-The audit with the measured token spend is in `Assignment-7/audit/pipeline-audit.md`, and the script that measures
-it is `Assignment-7/audit/tools/usage.py`.
+## Earlier assignments
+
+The course pipelines that the audit measures are at the root of this repository: `Assignement #3` (the agent crew),
+`Assignment#4.zip` (content pipeline with a critic loop), `Assignment-5` (goal-oriented coding agent) and
+`Assignment-6.zip` (style-guide agent).

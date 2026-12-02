@@ -1,3 +1,0 @@
-Tests: 11 passed, 1 failed, 0 not run.
-FAIL DarkTouch.Army.RaiseTurnsACorpseIntoASoldier
-     Expected 'Its mist is the light soldier mist' to be true.
