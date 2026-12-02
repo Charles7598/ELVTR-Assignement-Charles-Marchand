@@ -2,7 +2,7 @@
 
 **Play the game:** https://logoshelio.itch.io/dark-touch (Windows, download, unzip, run; about 1 min 20 s from the
 click to playing).
-**Watch the pipeline run:** `<video link>`
+**Watch the pipeline run:** https://youtu.be/e6pQw-A5Ya0
 
 *Dark Touch* is a dark-fantasy action roguelike in Unreal Engine 5.8. One designer, no hand-written code: every
 gameplay rule is C++ written by a crew of Claude Code agents, every number lives in a data asset, and every design

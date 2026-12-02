@@ -1,7 +1,7 @@
 # Assignment 7 — texts ready to paste
 
-Draft, 2026-12-01. Links marked `<…>` are filled once the designer has chosen where they live
-(inbox W2-PROD-01 and W2-PROD-02). Every number below was read from the repository on 2026-12-01.
+Final, 2026-12-02. All links are filled in.
+Every number below was read from the repository on 2026-12-01.
 
 ---
 
@@ -15,7 +15,7 @@ https://github.com/Charles7598/ELVTR-Assignement-Charles-Marchand/tree/main/Assi
 
 ## Video
 
-`<video URL>` — the pipeline turns a design decision into a data asset, a Builds screen entry and a
+https://youtu.be/e6pQw-A5Ya0 — the pipeline turns a design decision into a data asset, a Builds screen entry and a
 changed spell in play, without anyone opening the editor by hand.
 
 ---

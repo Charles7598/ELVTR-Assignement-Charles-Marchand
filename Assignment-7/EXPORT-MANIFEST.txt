@@ -1,4 +1,4 @@
-﻿Exported from the Dark Touch repository on 2026-12-01 21:43 by .claude/scripts/export-pipeline.ps1
+﻿Exported from the Dark Touch repository on 2026-12-01 22:04 by .claude/scripts/export-pipeline.ps1
 1424 files, 84.5 MB.
 
 Left out (licensed assets, binaries, audio, machine-local files, over 50 MB):

@@ -34,7 +34,7 @@ that grow harder.
 
 **How it was made:** every gameplay rule is C++ written by a crew of AI agents (Claude Code), every number lives
 in a data asset, and the designer makes every decision on a single review page. The pipeline and its audit:
-`<GitHub link>`. The video of the pipeline running: `<video link>`.
+https://github.com/Charles7598/ELVTR-Assignement-Charles-Marchand/tree/main/Assignment-7. The video of the pipeline running: https://youtu.be/e6pQw-A5Ya0.
 
 **If Windows warns you:** the game is not signed, so Windows SmartScreen may show "Windows protected your PC".
 Click **More info**, then **Run anyway**.

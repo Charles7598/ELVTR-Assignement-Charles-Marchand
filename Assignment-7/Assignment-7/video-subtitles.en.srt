@@ -1,69 +1,78 @@
 1
-00:00:00,000 --> 00:00:07,000
+00:00:00,000 --> 00:00:04,000
 Dark Touch — a dark-fantasy roguelike in Unreal Engine 5.8.
 Every gameplay rule is C++ written by AI agents.
 
 2
-00:00:07,000 --> 00:00:16,000
+00:00:04,000 --> 00:00:11,000
 The crew: 15 Claude Code agents, one markdown file each
 (gameplay, UI, animation, sound, level design, reviewers…).
 
 3
-00:00:16,000 --> 00:00:30,000
+00:00:11,000 --> 00:00:24,000
 CLAUDE.md is the rule book they all read first:
-C++ first, every number in a data asset, nothing handed over until it builds and passes its tests.
+C++ first, every number in a data asset.
 
 4
-00:00:30,000 --> 00:00:40,000
+00:00:24,000 --> 00:00:37,000
+Nothing is handed over until it builds, runs and passes its tests.
+After 3 failed tries, the agent must report the exact error, never hide it.
+
+5
+00:00:37,000 --> 00:00:50,000
 The designer decides everything on one review page:
 185 items so far, each choice written into the game's canon.
 
-5
-00:00:40,000 --> 00:00:50,000
-Item W2-GD-06: the designer chose the spell variants.
-The agents build the game data from this answer.
-
 6
-00:00:50,000 --> 00:01:05,000
+00:00:50,000 --> 00:01:02,000
+Item W2-GD-06: the designer chose the spell variants,
+including the "Executioner's Lance". The agents build the game data from this answer.
+
+7
+00:01:02,000 --> 00:01:20,000
 Now the pipeline runs. Request to the agent:
 unlock "Executioner's Lance" at level 1 instead of 10.
 
-7
-00:01:05,000 --> 00:01:25,000
+8
+00:01:20,000 --> 00:01:45,000
 The agent edits make_variants.py — a Python script
 written against Unreal's own API. One number changes: 10 → 1.
 
-8
-00:01:25,000 --> 00:01:50,000
+9
+00:01:45,000 --> 00:02:20,000
 Unreal runs headless (no window, no clicks)
 and writes the data asset DA_Variants straight into the project.
 
-9
-00:01:50,000 --> 00:02:05,000
+10
+00:02:20,000 --> 00:02:40,000
 DA_Variants.uasset has just been rewritten.
 The engine type-checks every field: nothing to reformat by hand.
 
-10
-00:02:05,000 --> 00:02:20,000
-Automation tests judge the result: all green.
-A hook re-checks build, crashes and log every time an agent stops.
-
 11
-00:02:20,000 --> 00:02:40,000
+00:02:40,000 --> 00:03:05,000
+Automation tests judge the result: 18 Variants tests, all green.
+
+12
+00:03:05,000 --> 00:03:27,000
+A hook re-checks the build, crash reports and the editor log
+every time an agent stops, and sends it back if anything failed.
+
+13
+00:03:27,000 --> 00:03:50,000
 In the engine: Play, main menu.
 No one opened the data asset or wired anything by hand.
 
-12
-00:02:40,000 --> 00:03:05,000
+14
+00:03:50,000 --> 00:04:16,000
 Builds screen: Executioner's Lance is now available at level 1,
 with its "new" badge — the generated data works in the scene.
 
-13
-00:03:05,000 --> 00:03:20,000
+15
+00:04:16,000 --> 00:04:35,000
 The same chain builds the test rooms, imports the sounds made from the agents' prompts,
 and retargets the animations: 63 asset-making scripts.
 
-14
-00:03:20,000 --> 00:03:40,000
+16
+00:04:35,000 --> 00:04:51,000
 Full audit and cost analysis in the repository.
 Play the game: logoshelio.itch.io/dark-touch
