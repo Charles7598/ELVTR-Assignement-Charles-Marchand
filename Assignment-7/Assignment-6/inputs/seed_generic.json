@@ -1,0 +1,9 @@
+{
+ "_note": "CONTROL INPUT, written by hand on purpose without the style guide, like a generic dark-fantasy writer would. It is not generated. It proves the Evaluator finds violations and the Refiner fixes them on its own.",
+ "items": [
+  {"id": "tooltip_nova", "text": "Death Nova (40 mana, 1.75 s cast): your necromancer unleashes a wave of green necrotic energy that sparkles and chimes as it bursts outward from the staff."},
+  {"id": "tooltip_bolt", "text": "Death Bolt: a crackling bolt of shadow magic that deals heavy damage and builds rage. Roll to dodge enemy counters."},
+  {"id": "beast_guard", "text": "Guards of the Iron Legion serve the Lich King Malzahar, who bound their souls in the war against the Pale Court. They wear gleaming orange plate armour and drop armour pieces when slain. A level 3 Guard is worth raising.", "example_name": "Bob"},
+  {"id": "tip_shop", "text": "Spend the gold coins you loot on new armour at the merchant in Celardor before each run."}
+ ]
+}

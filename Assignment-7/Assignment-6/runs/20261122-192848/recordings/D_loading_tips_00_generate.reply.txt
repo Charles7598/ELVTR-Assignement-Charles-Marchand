@@ -1,0 +1,14 @@
+```json
+{"items": [
+  {"id": "tip_01", "text": "Casting is a commitment: most spells cannot be cast while moving. Splinters and Hunger are among the few you can cast on the move."},
+  {"id": "tip_02", "text": "Taking a hit does not break your cast. It pushes it back by 1.5 seconds. Only a stun can interrupt you."},
+  {"id": "tip_03", "text": "There is no dodge. When a foe winds up a heavy attack, like the Blademaster's parry, stop your cast and step away."},
+  {"id": "tip_04", "text": "Every corpse is a choice. Raise it with the arm to grow your army, or Reap it to fuel yourself."},
+  {"id": "tip_05", "text": "After pressing Reap, left click to Reap for Spirit instantly. Right click to Reap for HP, a 2-second cast that heals 20% of your max HP."},
+  {"id": "tip_06", "text": "Spirit never returns on its own. You gain 50 on entering each section and 5 with every Reap, so spend it on the corpses worth raising."},
+  {"id": "tip_07", "text": "Souls cap at 6, and any Souls above the cap are lost. When you reach the cap, cast Unholy Impale or Raw Nova, each for 3 Souls."},
+  {"id": "tip_08", "text": "Your HP does not regenerate. Heal with Hunger, which costs a soldier, or by reaping a corpse for HP."},
+  {"id": "tip_09", "text": "A fallen soldier can be revived for 60% of its raise cost. If you leave the section before reviving it, it is lost, and there is no going back."},
+  {"id": "tip_10", "text": "Your raised soldiers join your collection only if you win the run. If you die, they are lost, but your Chosen always return home."}
+]}
+```

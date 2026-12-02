@@ -1,0 +1,76 @@
+{
+ "items": [
+  {
+   "id": "deathbolt",
+   "name": "Deathbolt",
+   "cast": "1.5 s cast",
+   "text": "Hurl a cyan bolt of dark magic from your cursed arm toward the crosshair's impact point. Grants 1 Soul."
+  },
+  {
+   "id": "unholy_impale",
+   "name": "Unholy Impale",
+   "cast": "2 s cast",
+   "text": "During the cast, a spear forms in the air to the right of the crosshair, above your casting arm. It flies with Deathbolt's trail, sinks half its length into what it hits, stays there for 10 s, then shrinks away. Spends 3 Souls and deals heavy single-target damage."
+  },
+  {
+   "id": "splinters",
+   "name": "Splinters",
+   "cast": "Instant, 2 charges, 5 s recharge each",
+   "text": "Your cyan arm bursts shards of cut stone, tombstone fragments, each wrapped in its cyan effect, from almost one point at your torso; they fan out along the 30° cone, the leftmost along its left edge and the rightmost along its right edge, none crossing to the other side. The cone is 40 m long, starts from a flat base about twice your width, and hits every enemy inside it. Grants 1 Soul. Your other hits have a 10% chance to grant a free charge and double the damage of your next Splinters, and that proc grants 2 Souls instead. Castable while moving."
+  },
+  {
+   "id": "raw_nova",
+   "name": "Raw Nova",
+   "cast": "2 s cast",
+   "text": "Choose a circle on the ground that follows your aim, with a thick cyan-turquoise outline and dark-magic runes inside, and detonate it with your arm. Spends 3 Souls and damages every enemy inside."
+  },
+  {
+   "id": "grasp",
+   "name": "Grasp",
+   "cast": "Castable while moving",
+   "text": "Place a circle on the ground, as with Raw Nova. Your cursed arm, translucent and trailing wisps, with long clawed fingers, calls ghostly hands out of it: 3 pairs of arms around each enemy inside, dark bodies with glowing outlines, scaled to the size of the mob, holding it in place."
+  },
+  {
+   "id": "swap",
+   "name": "Swap",
+   "cast": "Instant, 15 s cooldown",
+   "text": "Aim at one of your raised soldiers: a cyan thread runs from your cursed arm to it over a rune, and you both sink into dark smoke with cyan edges. 0.4 s after the cast you trade places in a flash, with a ring of sparks at each arrival point and a shadow afterimage where each of you stood. Range 30 m."
+  },
+  {
+   "id": "frenzy",
+   "name": "Frenzy",
+   "cast": "Instant, castable while moving, 60 s cooldown",
+   "text": "You let out a shout and your cursed cyan arm flares as a cyan wave leaves your feet; each standing soldier lights up when it reaches it, its aura doubling, with a transparent red rune circle under its feet. For 10 s, every soldier's swings deal +30 % damage and come 30 % faster."
+  },
+  {
+   "id": "hunger",
+   "name": "Hunger",
+   "cast": "Instant, 10 s cooldown",
+   "text": "Aim at one of your own soldiers: your cursed arm throws a detailed cyan jaw of fangs that snaps shut on it, and its smoke, in its rank's aura colours, flies in 3 wisps to you and is absorbed in your chest, healing you by its remaining HP. Healing is capped at 30% of your max HP for a Shadow, 40% for an Asset, 50% for an Ace and 60% for a General. The soldier falls as a corpse and can be revived for 60% of its raise cost, so every soldier you eat becomes a new decision: revive it or reap it. Chosen cannot be eaten. Castable while moving."
+  },
+  {
+   "id": "rot",
+   "name": "Rot",
+   "cast": "Instant",
+   "text": "Aim at an enemy: a thin thread from your cursed arm curses it instantly, with a strong spike of smoke at the first strike, and cyan veins, drawn as branching cracks with a bright cyan core and a deep-shadow outline, grow over its whole body in 1 s and flash at each tick while dark smoke peels off. The curse deals 12 damage every 1 s for 10 s, range 40 m. It can be on several enemies at once, and recasting on a cursed enemy refreshes it to 10 s without stacking. Grants no Souls. Castable while moving."
+  },
+  {
+   "id": "power_of_below",
+   "name": "Power of Below",
+   "cast": "120 s cooldown",
+   "text": "You throw your head back in a shout, arms open, and call on the dark below for 15 s: your cursed arm's cyan aura spreads as flames of smoke over your whole body, a thin cyan ring marks the ground, and stones lift from below. The global cooldown drops to 0.75 s, cast times are halved (Deathbolt 0.75 s), Splinters charges recharge in 3 s instead of 5, and your Soul spenders, Unholy Impale and Raw Nova, become instant, so you can cast them while moving."
+  },
+  {
+   "id": "raise",
+   "name": "Raise",
+   "cast": "2 s cast, range 8 m, 20-180 Spirit",
+   "text": "Stand within 8 m of a corpse and your translucent cyan arm, with its wisps and long clawed fingers, grabs it: the body rises slowly in smoke swirling toward the sky, levitates for 2 s while its material changes and the summon aura appears, then drops and stands as a soldier of your army, keeping a light mist. Every corpse is a decision: raise it, or reap it for power. It takes one army slot, and each soldier has a random name, hidden grades and a visible rank, so keep hunting for the perfect one. The Spirit cost depends on its rank and grades: Shadow 50, Asset 75, Ace 110, General 150, +10 per S grade and -10 per B grade."
+  },
+  {
+   "id": "reap",
+   "name": "Reap",
+   "cast": "0.5 s global cooldown. Left click: instant. Right click: 2 s cast",
+   "text": "Your translucent, clawed spectral arm consumes a corpse to give you and your army a 10 s buff. Every corpse is a decision: raise it into a soldier, or reap it for power. By default, the buff heals every soldier for 1% of its HP per second. Left click restores 5 Spirit instantly: a mini explosion of Spirit bursts on the corpse and is sucked into you. Right click heals you for 20% of your max HP after a 2 s cast, and you must stand close and still: the arm's bite eats the corpse, which bleeds at each bite and gently bursts at the end in blood and cyan-turquoise magic. Grants no Souls."
+  }
+ ]
+}

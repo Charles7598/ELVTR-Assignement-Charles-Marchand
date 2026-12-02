@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body style="margin:0">
+<title>Dark Touch Cast Bar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Barlow+Semi+Condensed:wght@500;600&family=Marcellus+SC&display=swap">
+<style>
+/* Layout: one column brief, four mockup cards in a 2x2 grid, then the questions.
+   Single dark look on purpose: it matches the game HUD it presents. */
+:root {
+  color-scheme: dark;
+  --ink: #0B0E11; --panel: #12171B; --line: #2B343A; --text: #E8E2D2; --muted: #8E979C;
+  --cyan: #3FE0D0; --cyan-deep: #0E5D57; --gold: #C9A24A; --push: #F09A3E; --stop: #D9452F;
+  --f-display: "Marcellus SC", Georgia, serif; --f-body: "Alegreya Sans", "Segoe UI", Arial, sans-serif; --f-num: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+}
+body { background: var(--ink); color: var(--text); font-family: var(--f-body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 36px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 32px; }
+h1 { font: 400 clamp(30px, 5vw, 48px)/1.1 var(--f-display); margin: 0; letter-spacing: .02em; text-wrap: balance; }
+.eyebrow { font: 600 13px var(--f-num); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; }
+.lead { font-size: 18px; line-height: 1.55; max-width: 68ch; margin: 12px 0 0; color: var(--text); }
+.rules { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.rules span { font: 500 15px var(--f-num); border: 1px solid var(--line); border-radius: 3px; padding: 4px 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rules b { color: var(--cyan); font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 16px; }
+.card { display: grid; gap: 8px; align-content: start; padding: 20px 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; text-decoration: none; color: var(--text); min-width: 0; }
+.card:hover, .card:focus-visible { border-color: var(--cyan); outline: none; }
+.card .k { font: 600 13px var(--f-num); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.card h2 { font: 400 28px var(--f-display); margin: 0; }
+.card p { margin: 0; font-size: 16px; line-height: 1.5; }
+.card .go { font: 600 14px var(--f-num); letter-spacing: .08em; color: var(--cyan); text-transform: uppercase; margin-top: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 15px; color: var(--muted); }
+.legend i { display: inline-block; width: 14px; height: 6px; margin-right: 6px; vertical-align: 2px; }
+h3 { font: 400 22px var(--f-display); margin: 0 0 10px; color: var(--gold); }
+ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; max-width: 75ch; }
+ol li { font-size: 17px; line-height: 1.5; }
+.small { font-size: 15px; color: var(--muted); line-height: 1.5; max-width: 75ch; margin: 0; }
+</style>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Semaine 1 · UI · Tour 1</p>
+    <h1>Barre d'incantation : 4 intentions</h1>
+    <p class="lead"><a href="b-valide.html"><b>Version validée (B + éclats de D, sans ligne GCD) : voir la maquette</b></a></p>
+    <p class="lead">Quatre maquettes 1920x1080 de la barre de cast, chacune avec une intention différente. Chaque page joue en boucle un Deathbolt avec recul, une interruption, une annulation et un cast réussi ; les boutons permettent de figer chaque état ou de jouer soi-même.</p>
+    <div class="rules"><span>Deathbolt <b>1.75 s</b></span><span>GCD <b>1 s</b></span><span>Coup reçu : recul <b>1.5 s</b></span><span>Seul un <b>étourdissement</b> interrompt</span><span>Bouger <b>annule</b> le cast</span></div>
+  </header>
+  <div class="legend" aria-label="Code couleur commun">
+    <span><i style="background:var(--cyan)"></i>magie du joueur (cyan du bras)</span>
+    <span><i style="background:var(--push)"></i>recul : un coup ennemi (ambre, palette ennemie)</span>
+    <span><i style="background:var(--stop)"></i>interrompu (rouge-orangé)</span>
+    <span><i style="background:#6A6F73"></i>annulé (gris)</span>
+  </div>
+  <div class="grid">
+    <a class="card" href="a-fil.html"><span class="k">A · Minimal et immersif</span><h2>Le Fil</h2><p>Un fil fin sans cadre juste sous le réticule, là où l'œil vise déjà. Rien d'autre à l'écran pendant le cast.</p><span class="go">Voir la maquette</span></a>
+    <a class="card" href="b-cadre.html"><span class="k">B · Densité MMO classique</span><h2>Le Cadre</h2><p>Barre encadrée d'or sombre au-dessus de la barre d'action : icône, nom, « 0.6 / 1.75 ». La plus lisible et la plus précise.</p><span class="go">Voir la maquette</span></a>
+    <a class="card" href="c-bras.html"><span class="k">C · Diégétique</span><h2>Le Bras</h2><p>Un anneau ancré à la main du bras de magie noire se referme ; la main s'illumine avec lui. Le GCD est un cercle intérieur.</p><span class="go">Voir la maquette</span></a>
+    <a class="card" href="d-sceau.html"><span class="k">D · Audacieux et stylisé</span><h2>Le Sceau</h2><p>Bouton, ligne GCD et barre de cast fondus en un bloc anguleux. Chaque état a un geste : éclats, entaille, chevron.</p><span class="go">Voir la maquette</span></a>
+  </div>
+  <section>
+    <h3>Questions pour le designer</h3>
+    <ol>
+      <li>Laquelle garder, ou quel mélange ? (Recommandation : B pour la structure, avec le recul en éclats et la ligne GCD de D.)</li>
+      <li>Le recul de 1.5 s sur un cast de 1.75 s : s'arrête-t-il à 0 s (les maquettes le supposent), et y a-t-il une limite au nombre de reculs par cast ? Le GCD démarre-t-il au début du cast (supposé, comme WoW) ?</li>
+      <li>Bouger pendant un cast : même affichage qu'une interruption par étourdissement, ou un état « Annulé » distinct et plus discret, comme dans les maquettes ?</li>
+    </ol>
+  </section>
+  <p class="small">Le décor est un placeholder (salle graybox de la semaine 1, mannequin d'entraînement, silhouette du héros). « Combat chargé » ajoute des ennemis, des invocations et des effets pour tester la lisibilité. Les cases de HP et les autres emplacements de sorts sont des placeholders hors de ce tour. Les touches ne sont pas affichées : l'assignation par défaut n'est pas décidée.</p>
+</div>
+</body>
+</html>

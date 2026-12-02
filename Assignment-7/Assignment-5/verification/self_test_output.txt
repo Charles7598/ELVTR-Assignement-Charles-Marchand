@@ -1,0 +1,29 @@
+ok   scanner finds the 5 member definitions, not the helper in a namespace
+ok   scanner: braces inside strings and comments do not end a body
+ok   scanner: a definition starts at its signature, the comment above stays
+ok   strip: every body becomes a gap stub, the signatures stay
+ok   strip: void functions and constructors get no return, the others return {}
+ok   strip: the helper, the includes, the macro and the comments are untouched
+ok   strip keeps the originals for the comparison
+ok   gap pass: stubs count as missing
+ok   gap pass: no contract and broken contract are told apart
+ok   gap pass: the original code is met
+ok   score: the feature others wait for comes first
+ok   score: a feature waiting for another is not writable yet
+ok   score: features with no contract are scored but never written
+ok   score: every point is explained by a term
+ok   writer: a well-formed reply parses, helpers apart
+ok   writer: every stub is replaced, the helper is added once
+ok   writer: a missing block or a wrong definition is reported
+ok   build errors are sorted by feature
+ok   test report: failures and their messages
+ok   loop: writes base, re-scans, writes user, then the tests judge: DONE
+ok   loop: features with no contract are left for the designer
+ok   loop: a build error goes back to the model with the error, then passes
+ok   loop: 3 failed repairs on the same feature stop the run for the designer
+ok   loop: a failing test goes to the feature it judges, with its messages, then passes
+ok   the model never sees a test's source
+ok   context: a file the model asks for is found in the scan and sent with the same task
+ok   repair: a model that says its code is not the cause leaves the file as it is
+
+27/27 self-tests passed

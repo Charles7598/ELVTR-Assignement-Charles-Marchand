@@ -1,0 +1,98 @@
+```json
+{
+ "items": [
+  {
+   "id": "guard",
+   "type": "Guard",
+   "people": "Human",
+   "enemy": "The Guard is the human footman of the enemy army, with a sword in his right hand and a round shield on his left forearm, in warm steel and burnt-orange cloth over tan leather. He trades blows steadily and sometimes raises his shield, standing still and turning only slowly behind it, which makes him easy to flank for a player who plants his feet and aims the arm's glowing cyan spells past the shield, each cast a commitment.",
+   "raised": "Every fallen Guard is a decision: Raise him or Reap him to fuel your spells. If you Raise him, the arm's translucent clawed fingers, trailing cyan wisps, grab his corpse, and to the arm's own cello motif the body rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes to slate armour, ashen blue-grey cloth, corpse-pale skin and cyan eyes and veins, and the summon aura appears, all dominated by the strong colour of his rank aura; then he drops and stands as a soldier, keeping a light mist, while his hidden stat grades decide if he is worth keeping. He fights exactly as he did in life, shield raised at times, slow to turn, and in a golden slot he lends the arm his Guard, damage reduction for 1.5 s, drawn from the arm in its cyan-turquoise.",
+   "example_name": "Pierre"
+  },
+  {
+   "id": "mage",
+   "type": "Mage",
+   "people": "Dragonkin",
+   "enemy": "Mages are dragonkin, the only people who can wield magic, with blue-and-white scaled dragon heads and hands, navy and cream robes, and a staff topped with a blue crystal. They keep their distance, fire arcane bolts at whoever threatens them most, and sometimes charge a long spell that deals massive damage and stuns, so the player must stand and answer with the arm, aiming its glowing cyan spells through the crosshair before the charge lands.",
+   "raised": "Every fallen Mage is a decision: Raise it or Reap it to fuel your spells. If you Raise it, the arm's translucent clawed fingers, trailing cyan wisps, grab its corpse, and to the arm's own cello motif the body rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes to slate and ashen blue-grey with corpse-pale scales and cyan eyes and veins, and the summon aura appears, all dominated by the strong colour of its rank aura; then it drops and stands as a soldier, keeping a light mist, while its hidden stat grades decide if it is worth keeping. Death has not changed how it fights: it still picks out the biggest threat, rains arcane bolts on it, and charges its stunning spell, now aimed at the player's foes.",
+   "example_name": "Dimitri"
+  },
+  {
+   "id": "rogue",
+   "type": "Rogue",
+   "people": "Human",
+   "enemy": "Rogues are humans who fight with two sabres, lighter and squishier than Guards but faster and far more dangerous, in tan leather and burnt-orange wraps. After a one-second windup they dash straight through the normal mobs in their way, going for the player and elites first, often before the player can finish a cast with the arm.",
+   "raised": "Every fallen Rogue is a decision: Raise it or Reap it to fuel your spells. If you Raise it, the arm's translucent clawed fingers, trailing cyan wisps, grab its corpse, and to the arm's own cello motif the body rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes to slate body and armour, ashen blue-grey cloth, corpse-pale skin and cyan eyes and veins, and the summon aura appears, all dominated by the strong colour of its rank aura; then it drops and stands as a soldier, keeping a light mist, while its hidden stat grades decide if it is worth keeping. It keeps its speed, its one-second windup and its dash through the ranks, and still hunts the most valuable targets first.",
+   "example_name": "Matteo"
+  },
+  {
+   "id": "tank",
+   "type": "Tank",
+   "people": "Bull warrior",
+   "enemy": "Tanks are bull warriors, a race strongly resistant to magic, whose sheer strength is deadly to humans. Bull-headed and horned, on cloven hooves, they wear heavy spiked grey plate with a torn red cape and tabard, carry a curved tower shield with a red dragon emblem and a sword with glowing red veins, and move slow and very tough, hitting hard while holding the line. They can never be stunned, so the player must plant his feet and keep the arm's glowing cyan spells aimed at them, cast after committed cast.",
+   "raised": "Every fallen Tank is a decision: Raise it or Reap it to fuel your spells. If you Raise it, the arm's translucent clawed fingers, trailing cyan wisps, grab its corpse, and to the arm's own cello motif the body rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes to slate plate, ashen blue-grey cloth, corpse-pale hide and cyan eyes and veins, and the summon aura appears, all dominated by the strong colour of its rank aura; then it drops and stands as a soldier, keeping a light mist, while its hidden stat grades decide if it is worth keeping. It holds the line for the player just as it held it against him, slow, tough and unstunnable, and in a golden slot it lends the arm its Taunt, cast from the arm in its cyan-turquoise: every nearby enemy, Rogues included, turns on it.",
+   "example_name": "Sven"
+  },
+  {
+   "id": "blademaster",
+   "type": "Blademaster",
+   "people": "Human",
+   "enemy": "The Blademaster is an elite human swordsman in dark ornate plate and a closed helm, with a white fur collar, a tattered cloak and a long two-handed greatsword, sturdy, hard-hitting and fairly fast. His gear grants him a little magic, and he has trained it to its full potential. With a visible windup he sometimes parries, sending the damage back and stunning his attacker, a trap for any cast the player commits the arm to at the wrong moment.",
+   "raised": "Every fallen Blademaster is a decision: Raise him or Reap him to fuel your spells. If you Raise him, the arm's translucent clawed fingers, trailing cyan wisps, grab his corpse, and to the arm's own cello motif the body rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes to slate armour, ashen blue-grey cloth and cyan eyes and veins, and the summon aura appears, all dominated by the strong colour of his rank aura; then he drops and stands as a soldier, keeping a light mist, while his hidden stat grades decide if he is worth keeping. His fighting is unchanged, heavy quick strikes and the same telegraphed parry, and in a golden slot he lends the arm his Parry, drawn from the arm in its cyan-turquoise, which sends an attack back at 2x damage.",
+   "example_name": "Friedrich"
+  },
+  {
+   "id": "berserker",
+   "type": "Berserker",
+   "people": "Bull warrior",
+   "enemy": "Berserkers are bull warriors gone into frenzy: massive black bull-headed brutes with huge horns, glowing red runes, a bull skull at the belt, a torn red loincloth, cloven hooves and a double-bladed axe. Resistant to magic, impossible to stun and brutally strong against humans, they can infuse their gear or bodies with magic but never cast spells. They leap onto their target and tear into the crowd with Whirlwind, a quick spin that strikes everything around them, often before the player can finish a cast with the arm.",
+   "raised": "Every fallen Berserker is a decision: Raise it or Reap it to fuel your spells. If you Raise it, the arm's translucent clawed fingers, trailing cyan wisps, grab its corpse, and to the arm's own cello motif the body rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes to corpse-pale hide, slate gear, ashen blue-grey cloth and cyan eyes and veins, and the summon aura appears, all dominated by the strong colour of its rank aura; then it drops and stands as a soldier, keeping a light mist, while its hidden stat grades decide if it is worth keeping. It fights for the player with the same frenzy, leaping into enemy ranks and spinning through them, and still cannot be stunned.",
+   "example_name": "Olaf"
+  }
+ ],
+ "changes": [
+  {"item": "guard", "rule": "CHR-10", "what": "Placeholder replaced by \"Pierre\"; the CSV was not readable here, so the name must be checked against data/mob-names.csv"},
+  {"item": "mage", "rule": "CHR-10", "what": "Placeholder replaced by \"Dimitri\"; not checked against data/mob-names.csv, must be confirmed"},
+  {"item": "rogue", "rule": "CHR-10", "what": "Placeholder replaced by \"Matteo\"; not checked against data/mob-names.csv, must be confirmed"},
+  {"item": "tank", "rule": "CHR-10", "what": "Placeholder replaced by \"Sven\"; not checked against data/mob-names.csv, must be confirmed"},
+  {"item": "blademaster", "rule": "CHR-10", "what": "Placeholder replaced by \"Friedrich\"; not checked against data/mob-names.csv, must be confirmed"},
+  {"item": "berserker", "rule": "CHR-10", "what": "Placeholder replaced by \"Olaf\"; not checked against data/mob-names.csv, must be confirmed"},
+  {"item": "guard", "rule": "SPL-06", "what": "Raise now has the slow rise in skyward-swirling smoke, the 2 s levitation with material change and summon aura, the drop, the light mist and its own cello motif (same in all six entries)"},
+  {"item": "mage", "rule": "SPL-06", "what": "Full Raise sequence from canon.md:73/104 and GDD-full.md:192"},
+  {"item": "rogue", "rule": "SPL-06", "what": "Full Raise sequence from canon.md:73/104 and GDD-full.md:192"},
+  {"item": "tank", "rule": "SPL-06", "what": "Full Raise sequence from canon.md:73/104 and GDD-full.md:192"},
+  {"item": "blademaster", "rule": "SPL-06", "what": "Full Raise sequence from canon.md:73/104 and GDD-full.md:192"},
+  {"item": "berserker", "rule": "SPL-06", "what": "Full Raise sequence from canon.md:73/104 and GDD-full.md:192"},
+  {"item": "guard", "rule": "CHR-04", "what": "The arm is now in the enemy paragraph and leads the Raise scene (same in all six entries)"},
+  {"item": "mage", "rule": "CHR-04", "what": "Arm added to the enemy paragraph and put at the centre of the Raise"},
+  {"item": "rogue", "rule": "CHR-04", "what": "Arm added to the enemy paragraph and put at the centre of the Raise"},
+  {"item": "tank", "rule": "CHR-04", "what": "Arm added to the enemy paragraph and put at the centre of the Raise"},
+  {"item": "blademaster", "rule": "CHR-04", "what": "Arm added to the enemy paragraph and put at the centre of the Raise"},
+  {"item": "berserker", "rule": "CHR-04", "what": "Arm added to the enemy paragraph and put at the centre of the Raise"},
+  {"item": "guard", "rule": "CHR-03", "what": "Arm described as translucent, with clawed fingers and cyan wisps, grabbing the corpse (same in all six entries)"},
+  {"item": "mage", "rule": "CHR-03", "what": "Arm described as translucent, clawed and wispy"},
+  {"item": "rogue", "rule": "CHR-03", "what": "Arm described as translucent, clawed and wispy"},
+  {"item": "tank", "rule": "CHR-03", "what": "Arm described as translucent, clawed and wispy"},
+  {"item": "blademaster", "rule": "CHR-03", "what": "Arm described as translucent, clawed and wispy"},
+  {"item": "berserker", "rule": "CHR-03", "what": "Arm described as translucent, clawed and wispy"},
+  {"item": "guard", "rule": "CHR-08", "what": "Look set to a sword in the right hand and a round shield on the left forearm"},
+  {"item": "blademaster", "rule": "CHR-08", "what": "Look set to dark ornate plate, closed helm, white fur collar, tattered cloak and long two-handed greatsword"},
+  {"item": "rogue", "rule": "CHR-08", "what": "\"two blades\" made \"two sabres\""},
+  {"item": "rogue", "rule": "PAL-03", "what": "Removed cyan wisps on the blades; cyan now only on eyes and veins"},
+  {"item": "blademaster", "rule": "PAL-03", "what": "Removed cyan light on the greatsword; cyan now only on eyes and veins"},
+  {"item": "berserker", "rule": "PAL-03", "what": "Removed cyan wisps on the axe; cyan now only on eyes and veins"},
+  {"item": "guard", "rule": "PAL-03", "what": "\"cyan light in the seams\" made \"cyan eyes and veins\""},
+  {"item": "tank", "rule": "PAL-03", "what": "\"cyan light from the joints of its armour\" made \"cyan eyes and veins\""},
+  {"item": "mage", "rule": "PAL-03", "what": "\"cyan light stirring where its magic once burned\" made \"corpse-pale scales and cyan eyes and veins\""},
+  {"item": "guard", "rule": "TON-02", "what": "Enemy paragraph now carries skill-based casting (planted feet, aimed spells, a cast is a commitment) and the arm"},
+  {"item": "tank", "rule": "TON-02", "what": "Enemy paragraph now carries planted, committed, aimed casting with the arm"},
+  {"item": "blademaster", "rule": "TON-02", "what": "His parry is now framed as a trap for a cast the player commits to"},
+  {"item": "guard", "rule": "SPL-02", "what": "Borrowed Guard is drawn from the arm in its cyan-turquoise"},
+  {"item": "tank", "rule": "SPL-02", "what": "Borrowed Taunt is cast from the arm in its cyan-turquoise"},
+  {"item": "blademaster", "rule": "SPL-02", "what": "Borrowed Parry is drawn from the arm in its cyan-turquoise"},
+  {"item": "guard", "rule": "SET-04", "what": "Removed \"a cast the player cannot make while moving\" from the Guard ability"},
+  {"item": "tank", "rule": "SET-04", "what": "Removed \"a cast the player cannot make while moving\" from Taunt"},
+  {"item": "blademaster", "rule": "SET-04", "what": "Removed \"a cast the player cannot make while moving\" from Parry"}
+ ]
+}
+```

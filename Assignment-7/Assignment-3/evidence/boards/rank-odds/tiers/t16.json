@@ -1,0 +1,13 @@
+{
+  "ace": 32,
+  "asset": 45,
+  "enemiesMax": 12,
+  "enemiesMin": 10,
+  "general": 3,
+  "gradeA": 60,
+  "gradeB": 19,
+  "gradeS": 21,
+  "shadow": 20,
+  "tier": 16,
+  "updatedAt": "2026-10-26T02:50:00Z"
+}

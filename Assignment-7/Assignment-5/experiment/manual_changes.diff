@@ -1,0 +1,14 @@
+diff --git a/UE5 Project/Source/DarkTouch/Gameplay/DTEnemyCharacter.cpp b/UE5 Project/Source/DarkTouch/Gameplay/DTEnemyCharacter.cpp
+index f962105..d349bb5 100644
+--- a/UE5 Project/Source/DarkTouch/Gameplay/DTEnemyCharacter.cpp	
++++ b/UE5 Project/Source/DarkTouch/Gameplay/DTEnemyCharacter.cpp	
+@@ -1040,6 +1040,9 @@ void ADTEnemyCharacter::FinishRaise()
+ 			MeshComp->SetAnimInstanceClass(BodyAnimClass);
+ 		}
+ 	}
++	// Manual change after the Assignment 5 agent run: the visible AccuRIG body copies the animated one again (a new
++	// anim instance on the body rebuilds the visible body's retarget instance without its retargeter: A-pose).
++	ApplyVisualMesh();
+ 	if (Capsule)
+ 	{
+ 		Capsule->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);

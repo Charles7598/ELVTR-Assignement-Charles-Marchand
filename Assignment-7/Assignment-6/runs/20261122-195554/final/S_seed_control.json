@@ -1,0 +1,21 @@
+{
+ "items": [
+  {
+   "id": "tooltip_nova",
+   "text": "Raw Nova (2 s cast, costs 3 Souls): your spectral arm marks a circle on the ground that follows your aim. Its thick cyan-turquoise outline is filled with dark-magic runes, and when the cast completes it strikes every enemy inside. You cannot move while casting, so the cast is a commitment: a hit pushes it back 1.5 s, and only a stun breaks it."
+  },
+  {
+   "id": "tooltip_bolt",
+   "text": "Deathbolt (1.5 s cast): the clawed hand of your cyan arm hurls a bolt toward the crosshair. A hit gives 1 Soul to fuel your spenders; a miss gives none. There is no dodge: when an enemy winds up, stop the cast and move away."
+  },
+  {
+   "id": "beast_guard",
+   "text": "Guard: a sword-and-shield footman, sword in the right hand and round shield on the left forearm, with a burnt orange tabard over warm steel armour. Sometimes he raises his shield and turns slowly. When a Guard falls, his corpse is a decision: Raise him with the arm into a soldier, or Reap him for power. Each Guard has a random name, a visible rank (Shadow, Asset, Ace or General) and hidden grades for Vitality, Attack and Speed, so a General is worth the Spirit his raise costs. In a golden army slot, he gives you Guard: damage reduction for 1.5 s.",
+   "example_name": "Godric"
+  },
+  {
+   "id": "tip_shop",
+   "text": "In Cel'ardor, gold is only a colour and a metal. Your only gear is talismans, never armour. Before each run, equip 2 talismans at the base. Talismans are found in hidden chests or dropped by foes, and each one boosts one specific spell. Then fill your army: bring up to 3 Chosen from the collection, and Raise the rest on the battlefield with your cursed arm, spending Spirit."
+  }
+ ]
+}

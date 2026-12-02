@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Dark Touch UI mockups - shared style (the "skin" kept apart from layouts)
+   Layout concept: a 1920x1080 game frame scaled to the page, the mockup
+   controls and notes below it. Every colour is a token here, so a reskin
+   changes this block only.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+  /* Player magic (canon: the arm and summons are cyan #3FE0D0) */
+  --cyan: #3FE0D0;
+  --cyan-hi: #C8FFF8;
+  --cyan-deep: #0E5D57;
+  /* Gold of the mask and trims (main character concept) */
+  --gold: #C9A24A;
+  --gold-dim: #6E5728;
+  /* Hostile events: warm, from the enemy palette (burnt orange #C8641E) */
+  --push: #F09A3E;          /* pushback: amber, "a hit shoved me back" */
+  --push-deep: #C8641E;
+  --stop: #D9452F;          /* interrupted by a stun: red-orange */
+  --ash: #6A6F73;           /* cancelled / dead bar */
+  /* Neutrals biased toward the summon slate */
+  --ink: #0B0E11;
+  --panel: #12171B;
+  --panel-2: #1A2126;
+  --line: #2B343A;
+  --text: #E8E2D2;          /* ivory */
+  --muted: #8E979C;
+  --f-display: "Marcellus SC", "Cinzel", Georgia, serif;
+  --f-bold: "Cinzel", "Marcellus SC", Georgia, serif;
+  --f-num: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+  --f-body: "Alegreya Sans", "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ink); color: var(--text); font-family: var(--f-body); }
+body { padding-block: 20px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--cyan); }
+
+/* ---------- page chrome (not part of the game UI) ---------- */
+.page { max-width: 1500px; margin: 0 auto; display: grid; gap: 18px; }
+.top { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: baseline; justify-content: space-between; }
+.top h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(22px, 3vw, 34px); margin: 0; letter-spacing: .02em; text-wrap: balance; }
+.top h1 small { display: block; font-family: var(--f-body); font-size: 15px; color: var(--muted); letter-spacing: 0; margin-top: 4px; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav a { font-size: 13px; text-decoration: none; padding: 5px 10px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); }
+.nav a[aria-current="page"] { color: var(--ink); background: var(--cyan); border-color: var(--cyan); }
+
+.stage-wrap { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.frame { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; font-family: var(--f-body); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.controls .grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-right: 10px; border-right: 1px solid var(--line); }
+.controls .grp:last-child { border-right: 0; }
+.controls .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-right: 2px; }
+.controls button { font: 500 14px var(--f-body); color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; padding: 6px 11px; cursor: pointer; }
+.controls button:hover { border-color: var(--cyan); }
+.controls button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.controls button[aria-pressed="true"] { background: var(--cyan-deep); border-color: var(--cyan); }
+.controls kbd { font: 12px var(--f-num); color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 0 4px; margin-left: 4px; }
+.readout { font: 14px var(--f-num); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px 28px; }
+.notes section { min-width: 0; }
+.notes h2 { font-family: var(--f-display); font-weight: 400; font-size: 19px; margin: 0 0 6px; color: var(--gold); letter-spacing: .03em; }
+.notes p, .notes li { font-size: 16px; line-height: 1.5; color: var(--text); max-width: 68ch; }
+.notes p { margin: 0 0 8px; }
+.notes ul { margin: 0; padding-left: 18px; }
+.notes b { color: var(--cyan); font-weight: 600; }
+.notes .tag { display: inline-block; font: 600 12px var(--f-num); letter-spacing: .08em; text-transform: uppercase; padding: 1px 6px; border-radius: 2px; margin-right: 6px; vertical-align: 1px; }
+.tag.c { background: var(--cyan-deep); color: var(--cyan-hi); }
+.tag.p { background: #4a2a10; color: var(--push); }
+.tag.i { background: #4a1712; color: #ff8a74; }
+.tag.s { background: #1d3b38; color: var(--cyan-hi); }
+.tag.x { background: #2a2e31; color: #c9cdd0; }
+.tag.g { background: #3a3020; color: var(--gold); }
+
+/* ---------- placeholder scene: Week 1 graybox room with a dummy ---------- */
+.scene { position: absolute; inset: 0; background: linear-gradient(#1c2226 0%, #232a2f 38%, #2a3237 52%, #20272b 100%); }
+.scene .wall { position: absolute; left: 0; right: 0; top: 0; height: 520px; background:
+  repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, transparent 2px 240px),
+  linear-gradient(#20272c, #2c353a); }
+.scene .wall::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #384248; }
+.scene .floor { position: absolute; left: -900px; right: -900px; top: 520px; height: 1400px; transform-origin: 50% 0; transform: perspective(700px) rotateX(62deg); background:
+  repeating-linear-gradient(90deg, rgba(160,175,180,.13) 0 3px, transparent 3px 160px),
+  repeating-linear-gradient(0deg, rgba(160,175,180,.13) 0 3px, transparent 3px 160px),
+  linear-gradient(#3a4348, #2b3237); }
+.scene .shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, transparent 40%, rgba(0,0,0,.55) 100%); pointer-events: none; }
+.dummy { position: absolute; left: 1130px; top: 380px; width: 90px; height: 190px; }
+.dummy .post { position: absolute; left: 41px; top: 40px; width: 9px; height: 150px; background: #6b4a2c; }
+.dummy .body { position: absolute; left: 22px; top: 52px; width: 46px; height: 74px; background: #8A5A34; border-radius: 10px 10px 6px 6px; box-shadow: inset -8px 0 0 rgba(0,0,0,.2); }
+.dummy .bar { position: absolute; left: 0; top: 66px; width: 90px; height: 9px; background: #6b4a2c; }
+.dummy .head { position: absolute; left: 27px; top: 14px; width: 36px; height: 40px; background: #C9A27A; border-radius: 50%; box-shadow: inset -6px 0 0 rgba(0,0,0,.18); }
+.dummy .shadow { position: absolute; left: 10px; top: 182px; width: 70px; height: 14px; background: rgba(0,0,0,.35); border-radius: 50%; }
+.reticle { position: absolute; left: 1175px; top: 468px; width: 0; height: 0; }
+.reticle::before { content: ""; position: absolute; left: -16px; top: -16px; width: 28px; height: 28px; border: 2px solid rgba(232,226,210,.75); border-radius: 50%; }
+.reticle::after { content: ""; position: absolute; left: -4px; top: -4px; width: 4px; height: 4px; background: var(--text); border-radius: 50%; }
+.player { position: absolute; left: 820px; top: 560px; width: 300px; height: 470px; overflow: visible; }
+.player .arm { transition: opacity .1s; }
+.busy { position: absolute; inset: 0; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.frame.is-busy .busy { opacity: 1; }
+.busy .mob { position: absolute; width: 46px; height: 100px; border-radius: 22px 22px 8px 8px; }
+.busy .mob.e { background: linear-gradient(#C8641E 0 55%, #9A9590 55%); }
+.busy .mob.s { background: linear-gradient(#5E6670 0 55%, #3E4650 55%); box-shadow: 0 0 22px rgba(63,224,208,.55); }
+.busy .fx { position: absolute; border-radius: 50%; filter: blur(2px); }
+
+/* placeholders for widgets that are not part of this round */
+.ph { position: absolute; border: 1px dashed rgba(232,226,210,.25); border-radius: 3px; color: rgba(232,226,210,.35); font: 13px var(--f-num); letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; }
+
+/* ---------- reusable widget: ability slot with the GCD swipe ---------- */
+.slot { position: relative; width: 72px; height: 72px; border-radius: 6px; background: #0d1215; overflow: hidden; }
+.slot .icon { position: absolute; inset: 4px; border-radius: 4px; background: radial-gradient(circle at 50% 60%, #1b5c58 0%, #0b2023 60%, #050b0d 100%); overflow: hidden; }
+.slot .icon::before { content: ""; position: absolute; left: 18%; top: 14%; width: 64%; height: 72%; background: linear-gradient(160deg, var(--cyan-hi), var(--cyan) 45%, #0f7f76); clip-path: polygon(55% 0, 22% 52%, 46% 52%, 30% 100%, 80% 40%, 54% 40%, 72% 0); filter: drop-shadow(0 0 6px var(--cyan)); }
+.slot .swipe { position: absolute; inset: 4px; border-radius: 4px; --g: 0; background: conic-gradient(transparent calc((1 - var(--g)) * 1turn), rgba(4,8,10,.72) 0); }
+.slot .hand { position: absolute; left: 50%; top: 50%; width: 2px; height: 46px; margin-left: -1px; margin-top: -46px; transform-origin: 50% 100%; background: linear-gradient(transparent, var(--cyan-hi)); opacity: 0; }
+.slot .key { position: absolute; right: 6px; top: 3px; font: 600 15px var(--f-num); color: var(--text); text-shadow: 0 1px 2px #000, 0 0 4px #000; }
+.slot .ring { position: absolute; inset: 0; border-radius: 6px; border: 2px solid var(--line); pointer-events: none; }
+.slot.is-casting .ring { border-color: var(--cyan); box-shadow: inset 0 0 12px rgba(63,224,208,.6); }
+.slot.is-empty .icon { background: #0f1417; }
+.slot.is-empty .icon::before { display: none; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

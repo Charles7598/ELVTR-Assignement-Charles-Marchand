@@ -1,0 +1,23 @@
+  <div class="controls" role="group" aria-label="Commandes de la maquette">
+    <div class="grp"><span class="lbl">Démo</span>
+      <button type="button" id="btnAuto" data-mode="auto" aria-pressed="true">Lecture auto</button>
+      <button type="button" id="btnSlow" data-mode="slow" aria-pressed="false">Ralenti x0.25</button>
+    </div>
+    <div class="grp"><span class="lbl">Figer un état</span>
+      <button type="button" data-freeze="casting">Incantation</button>
+      <button type="button" data-freeze="pushback">Recul</button>
+      <button type="button" data-freeze="pushback2">2 reculs (plancher 0 s)</button>
+      <button type="button" data-freeze="queued">Sort en file</button>
+      <button type="button" data-freeze="interrupted">Interrompu</button>
+      <button type="button" data-freeze="success">Réussi</button>
+      <button type="button" data-freeze="cancelled">Annulé</button>
+    </div>
+    <div class="grp"><span class="lbl">Jouer</span>
+      <button type="button" data-act="cast">Deathbolt<kbd>3</kbd></button>
+      <button type="button" data-act="hit">Coup reçu<kbd>H</kbd></button>
+      <button type="button" data-act="stun">Étourdi<kbd>S</kbd></button>
+      <button type="button" data-act="move">Bouger / sauter<kbd>Z</kbd></button>
+    </div>
+    <div class="grp"><button type="button" id="btnBusy" aria-pressed="false">Combat chargé</button></div>
+    <span class="readout" id="readout"></span>
+  </div>

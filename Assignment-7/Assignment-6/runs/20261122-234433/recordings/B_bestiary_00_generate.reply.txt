@@ -1,0 +1,28 @@
+```json
+{"items": [
+  {"id": "guard", "type": "Guard", "people": "Human",
+   "enemy": "A human footman with sword and shield, the steady backbone of the line. Living Guards wear warm steel plates over tan leather, with burnt-orange and ivory cloth. From time to time a Guard plants its feet and raises its shield, standing still and turning slowly to keep the blow in front of it.",
+   "raised": "Raised, the Guard keeps its sword, shield and footman's silhouette, but its colours drain to slate, ashen blue-grey and corpse pale, lit with cyan like the arm. Its rank aura dominates the rest. It fights as it did in life, raising its shield to hold its ground, and from a golden slot it lends the player Guard: damage reduction for 1.5 s.",
+   "example_name": "Henrik"},
+  {"id": "mage", "type": "Mage", "people": "Dragonkin",
+   "enemy": "A dragonkin, one of the born wielders of magic, casting from the back of the line in a robe of burnt orange and ivory. It fires arcane bolts at whatever it judges its biggest threat. Now and then it holds a long charged spell that deals massive damage and stuns, and that cast is worth interrupting.",
+   "raised": "Raised, the robe and the caster's shape stay, but the warm cloth turns slate and corpse pale, with cold cyan light in the hands. Its rank aura dominates the rest. It still picks the biggest threat, fires arcane bolts at it, and saves its long stunning spell for the worst of the fight.",
+   "example_name": "Lucien"},
+  {"id": "rogue", "type": "Rogue", "people": "Human",
+   "enemy": "A human with two blades, fast and deadly but squishier than a Guard, in light tan leather and burnt-orange cloth. A Rogue goes after the player and elites first. It telegraphs its attack with a 1 s windup, then dashes straight through normal mobs to reach its mark.",
+   "raised": "Raised, the Rogue keeps its lean, dual-blade silhouette in slate and ashen blue-grey, its blades edged with cyan. Its rank aura dominates the rest. It still winds up for 1 s and dashes through the crowd, now hunting the enemy's elites first.",
+   "example_name": "Dario"},
+  {"id": "tank", "type": "Tank", "people": "Bull warrior",
+   "enemy": "A bull warrior in heavy armour under a burnt-orange cape. It is slow, very tough and hits hard. Its race resists magic and cannot be stunned, so it holds the line against spells that would drop a human, and its strength crushes the humans in front of it.",
+   "raised": "Raised, the Tank keeps its massive armoured bull frame, but the steel goes ashen blue-grey and the cape slate, with cyan glowing at the seams. Its rank aura dominates the rest. It still holds the line, unstunnable, and from a golden slot it gives the player Taunt: all nearby enemies focus the Tank, Rogues included.",
+   "example_name": "Bjorn"},
+  {"id": "blademaster", "type": "Blademaster", "people": "Human",
+   "enemy": "An elite human class with a two-handed blade: sturdy, hard-hitting and fairly fast. Its gear grants it a little magic, trained to its full potential. With a visible windup it readies a parry that sends the damage back and stuns the attacker, so watch for the stance before you strike.",
+   "raised": "Raised, the Blademaster keeps its two-handed blade and its proud stance, now in slate and corpse pale, with cyan light running along the gear that holds its magic. Its rank aura dominates the rest. It still parries with the same visible windup, and from a golden slot it gives the player Parry: an attack sent back at 2x damage.",
+   "example_name": "Matthias"},
+  {"id": "berserker", "type": "Berserker", "people": "Bull warrior",
+   "enemy": "A frenzied bull warrior in warm steel and burnt-orange cloth. Like all its race it resists magic and cannot be stunned. It leaps onto its target and tears into anything nearby with Whirlwind, a quick spin that strikes everything around it.",
+   "raised": "Raised, the Berserker keeps its hulking, frenzied silhouette in ashen blue-grey and slate, with cyan glowing at the weapon edges. Its rank aura dominates the rest. It still leaps into the enemy ranks and spins its quick Whirlwind, and it still cannot be stunned.",
+   "example_name": "Tomasz"}
+]}
+```

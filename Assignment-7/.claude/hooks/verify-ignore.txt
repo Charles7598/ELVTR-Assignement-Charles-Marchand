@@ -1,0 +1,19 @@
+# One regular expression per line. Log lines matching one are ignored by verify.ps1.
+# Add only engine noise you have checked is harmless, never an error from your own content.
+# Example:
+# LogDerivedDataCache: Error: .*Zen
+
+# MCP handshake: the client probes "server/discover" before initialize; Epic's MCP plugin
+# answers "unknown method", then the client initializes normally. Logged on every connect.
+LogModelContextProtocol: Error: Call to unknown method "server/discover"$
+
+# After the editor restarts, the client's first call still carries the old editor's session id;
+# the plugin refuses it once and the client reinitializes (designer's go, 2026-11-07).
+LogModelContextProtocol: Error: Unknown session id '[0-9a-f]+' for '[a-z/]+'; client should reinitialize$
+
+# Unreal's own error self-test at engine start (UE::UnifiedErrorTest): two lines at every launch, not ours.
+LogAutomationTest: Error: Condition failed$
+
+# Claude driving Play through the MCP (set_properties during PIE): harmless editor complaints, not game errors.
+LogUtils: Error: The Editor is currently in a play mode\.$
+LevelEditorSubsystem: Error: GetCurrentLevel\. Can't Get the current level because there is no world\.$

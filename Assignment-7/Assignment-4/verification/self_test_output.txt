@@ -1,0 +1,24 @@
+PASS a good sound passes
+PASS a spear from the ground is caught
+PASS a 'too fantasy' word is caught
+PASS a wrong cast time is caught
+PASS a negated word does not count
+PASS a missing sound is caught
+PASS good music passes
+PASS phonk is caught
+PASS a missing cello is caught
+PASS layers out of tempo are caught
+PASS a good section passes
+PASS an unknown type, a banned rank and too many enemies are caught
+PASS a spell not yet known is caught
+PASS a concept prompt naming a studio, without cyan or style, is caught
+PASS a true green is caught
+PASS the hero's olive-green mantle is allowed
+PASS broken JSON is reported
+PASS a rule failure sends it back and the fix is approved
+PASS the failure reaches the generator's revision prompt
+PASS a blocking critic issue sends it back
+PASS a note does not block
+PASS a tone score below the minimum sends it back
+PASS the loop stops after 3 rounds and hands over to the designer
+23/23 self-tests passed

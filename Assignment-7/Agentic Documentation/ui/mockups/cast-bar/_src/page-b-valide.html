@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cast Bar Validée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Barlow+Semi+Condensed:wght@400;500;600&family=Cinzel:wght@600;800&family=Marcellus+SC&display=swap">
+<style>
+/*@INCLUDE shared.css*/
+/* ---------- Validated: B frame + D pushback shards, no GCD line ---------- */
+/* scene: crosshair fixed at the screen centre, dummy under it */
+.scene .reticle { display: none; }
+.dummy { left: 915px; top: 440px; }
+.xhair { position: absolute; left: 944px; top: 524px; width: 32px; height: 32px; pointer-events: none; }
+.xhair::before { content: ""; position: absolute; left: 2px; top: 2px; width: 28px; height: 28px; box-sizing: border-box; border: 2px solid rgba(232,226,210,.75); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.6); }
+.xhair::after { content: ""; position: absolute; left: 14px; top: 14px; width: 4px; height: 4px; background: var(--text); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
+
+/* HP bar v1 */
+.hp { position: absolute; left: 40px; top: 40px; width: 330px; height: 34px; border: 2px solid var(--gold-dim); border-radius: 3px; background: linear-gradient(#0a0e10, #141a1e); box-shadow: 0 0 0 1px #000, 0 4px 14px rgba(0,0,0,.6); overflow: hidden; }
+.hp .trail { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(232,226,210,.8); }
+.hp .fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(#b3243a, #7e1426 55%, #4f0c18); }
+.hp .val { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 600 18px var(--f-num); text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.9); }
+
+/* cast bar: identical to B */
+.cb { position: absolute; left: 660px; top: 800px; width: 600px; height: 44px; display: flex; gap: 6px; opacity: 0; }
+.cb .ic { position: relative; width: 44px; height: 44px; flex: none; border: 2px solid var(--gold-dim); border-radius: 3px; background: #0d1215; overflow: hidden; }
+.cb .ic::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 60%, #1b5c58 0%, #0b2023 60%, #050b0d 100%); }
+.cb .ic::after { content: ""; position: absolute; left: 20%; top: 14%; width: 60%; height: 72%; background: linear-gradient(160deg, var(--cyan-hi), var(--cyan) 45%, #0f7f76); clip-path: polygon(55% 0, 22% 52%, 46% 52%, 30% 100%, 80% 40%, 54% 40%, 72% 0); }
+.cb .bar { position: relative; flex: 1; border: 2px solid var(--gold-dim); border-radius: 3px; background: linear-gradient(#0a0e10, #141a1e); box-shadow: 0 0 0 1px #000, 0 4px 14px rgba(0,0,0,.6); overflow: hidden; transition: border-color .08s; }
+.cb .fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(#5ff0e0, #22b3a6 55%, #138078); }
+.cb .spark { position: absolute; top: -6px; bottom: -6px; width: 14px; margin-left: -7px; background: radial-gradient(ellipse at center, #fff 0%, rgba(200,255,248,.8) 30%, transparent 70%); }
+.cb .flash { position: absolute; inset: 0; background: var(--cyan-hi); opacity: 0; }
+.cb .txt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.9); }
+.cb .name { font: 22px var(--f-display); letter-spacing: .03em; }
+.cb .time { font: 600 20px var(--f-num); font-variant-numeric: tabular-nums; }
+.cb .delta { position: absolute; left: 610px; top: 6px; font: 600 24px var(--f-num); color: var(--push); text-shadow: 0 1px 3px #000; opacity: 0; white-space: nowrap; }
+.cb[data-state="interrupted"] .fill { background: linear-gradient(#e2634c, var(--stop) 55%, #8c2618); }
+.cb[data-state="interrupted"] .bar { border-color: var(--stop); }
+.cb[data-state="cancelled"] .fill { background: linear-gradient(#8a8f93, var(--ash)); }
+.cb[data-state="cancelled"] .name { color: var(--muted); }
+.cb[data-state="interrupted"] .txt, .cb[data-state="cancelled"] .txt { justify-content: center; }
+.cb.is-push .bar { border-color: var(--push); }
+/* D's shards, on a layer over the bar that is NOT clipped */
+.shards { position: absolute; left: 52px; top: 2px; width: 546px; height: 40px; pointer-events: none; }
+.shards .blk { position: absolute; top: 0; height: 40px; background: var(--push); opacity: 0; }
+.shards .sh { position: absolute; top: 0; left: 0; width: 18px; height: 40px; margin-left: -9px; background: linear-gradient(90deg, var(--push) 70%, var(--push-deep)); clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%); opacity: 0; filter: drop-shadow(0 0 6px rgba(240,154,62,.6)); }
+
+/* action bar: 12 slots, Deathbolt in slot 3 (key 3) */
+.abar { position: absolute; left: 50%; top: 862px; transform: translateX(-50%); display: flex; gap: 6px; padding: 8px; background: linear-gradient(#151b1f, #0c1013); border: 2px solid var(--gold-dim); border-radius: 4px; box-shadow: 0 6px 20px rgba(0,0,0,.6); }
+.abar .slot { width: 64px; height: 64px; }
+.abar .slot.is-empty { opacity: .45; }
+.slot .qring { position: absolute; inset: 0; border-radius: 6px; border: 2px solid var(--gold); box-shadow: inset 0 0 10px rgba(201,162,74,.55), 0 0 10px rgba(201,162,74,.45); opacity: 0; pointer-events: none; }
+.slot.is-queued .qring { animation: qpulse .6s ease-in-out infinite alternate; }
+.slot.is-queued .icon { filter: brightness(1.1); }
+@keyframes qpulse { from { opacity: .55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .slot.is-queued .qring { opacity: 1; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <h1>Barre d'incantation · version validée <small>B · Le Cadre, avec les éclats de recul de D, sans ligne GCD. File d'attente, viseur au centre, Deathbolt sur 3.</small></h1>
+    <nav class="nav"><a href="index.html">Les 4</a><a href="b-cadre.html">B · Le Cadre</a><a href="d-sceau.html">D · Le Sceau</a><a href="b-valide.html" aria-current="page">Validée</a></nav>
+  </header>
+  <div class="stage-wrap" id="stageWrap"><div class="frame" id="frame">
+<!--@INCLUDE scene.html-->
+    <div class="hud">
+      <div class="xhair" aria-hidden="true"></div>
+      <div class="hp"><div class="trail" id="hpTrail"></div><div class="fill" id="hpFill"></div><div class="val" id="hpVal">1000 / 1000</div></div>
+      <div class="cb" id="cb" data-state="idle">
+        <div class="ic"></div>
+        <div class="bar">
+          <div class="fill" id="fill"></div>
+          <div class="spark" id="spark"></div>
+          <div class="flash" id="flash"></div>
+          <div class="txt"><span class="name" id="name">Deathbolt</span><span class="time" id="time">0.0 / 1.75</span></div>
+        </div>
+        <div class="shards" id="shards"></div>
+        <div class="delta" id="delta">−1.5 s</div>
+      </div>
+      <div class="abar">
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot" id="slotDb"><div class="icon"></div><div class="swipe"></div><div class="hand"></div><div class="qring"></div><div class="ring"></div><span class="key">3</span></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+      </div>
+    </div>
+  </div></div>
+<!--@INCLUDE controls-valide.html-->
+  <div class="notes">
+    <section>
+      <h2>Ce qui a été validé</h2>
+      <p>La barre encadrée de <b>B</b>, au-dessus de la barre d'action. Le recul de <b>D</b> : la part perdue éclate en éclats ambre, un éclat de recul par coup, sans plafond, la barre s'arrête à 0 s. Pas de ligne GCD sous la barre : le GCD se lit sur le bouton.</p>
+      <p>Spec de construction : <code>Agentic Documentation/ui/cast-bar-spec.md</code>.</p>
+    </section>
+    <section>
+      <h2>Les états</h2>
+      <ul>
+        <li><span class="tag c">Incantation</span>remplissage cyan, étincelle, « 0.6 / 1.75 ».</li>
+        <li><span class="tag p">Recul</span>la barre recule d'un coup, la part perdue clignote ambre puis éclate ; cadre ambre 0.45 s ; « −1.5 s » (ou moins si le plancher à 0 s a coupé).</li>
+        <li><span class="tag i">Interrompu</span>(étourdi) rouge, cadre rouge, « Interrupted » ; 1 s puis fondu.</li>
+        <li><span class="tag x">Annulé</span>(bouger, sauter) gris, cadre inchangé, « Cancelled » discret.</li>
+        <li><span class="tag s">Réussi</span>flash blanc-cyan 0.25 s, fondu 0.3 s.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Le bouton Deathbolt (touche 3)</h2>
+      <p>Balayage du GCD dans le sens horaire, parti au début du cast. Liseré cyan pendant le cast. <b>Sort en file</b> : liseré or qui pulse quand on appuie juste avant la fin du cast ou du GCD ; le sort part tout seul à la fin. La touche affichée vient de l'assignation courante.</p>
+      <p>La fenêtre de file de cette maquette (0.4 s) est une valeur de démo : la vraie vient du composant d'incantation.</p>
+    </section>
+    <section>
+      <h2>Placeholders</h2>
+      <p>Barre de PV (v1, en attendant la manche « cadre HUD » avec Esprit et Âmes), barre d'action de 12 cases (la vraie en aura 18). Les dégâts reçus dans la démo sont fictifs.</p>
+    </section>
+  </div>
+</div>
+<script>
+window.DT_CFG = { queueWindow: 0.4, scen: [[0.3, "cast"], [1.9, "hit"], [2.6, "hit"], [4.1, "cast"], [6.9, "cast"], [7.6, "stun"], [9.4, "cast"], [10.0, "move"], [11.5, "cast"], [14.8, "loop"]] };
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const cb = $("cb"), fill = $("fill"), spark = $("spark"), flash = $("flash"), name = $("name"), time = $("time"), delta = $("delta"), slot = $("slotDb"), layer = $("shards");
+  const W = 546, POOL = 24, BLOCKS = 4;
+  const shards = [], blocks = [];
+  for (let i = 0; i < POOL; i++) { const d = document.createElement("div"); d.className = "sh"; layer.appendChild(d); shards.push(d); }
+  for (let i = 0; i < BLOCKS; i++) { const d = document.createElement("div"); d.className = "blk"; layer.appendChild(d); blocks.push(d); }
+  const rnd = (k) => { const x = Math.sin(k * 12.9898) * 43758.5453; return x - Math.floor(x); };
+  /* HP demo: each hit costs a fake 85 HP; ivory trail holds 0.35 s then drains 0.45 s */
+  const hpFill = $("hpFill"), hpTrail = $("hpTrail"), hpVal = $("hpVal");
+  const seen = new Set(); let hp = 1000, trailFrom = 1000, hitAt = -99;
+  window.DT_RENDER = function (v) {
+    const D = window.DT, casting = v.state === "casting", T = v.castTime;
+    cb.dataset.state = v.state;
+    let op = 0;
+    if (casting) op = 1;
+    else if (v.state === "success") op = 1 - D.clamp((v.sinceEnd - 0.12) / 0.3, 0, 1);
+    else if (v.state !== "idle") op = 1 - D.clamp((v.sinceEnd - 1.0) / 0.35, 0, 1);
+    cb.style.opacity = op;
+    const p = casting ? v.progress : v.endProg;
+    fill.style.width = (p * 100) + "%";
+    spark.style.left = (p * 100) + "%"; spark.style.opacity = casting ? 1 : 0;
+    if (casting) { name.textContent = v.spell; time.textContent = v.elapsed.toFixed(1) + " / " + T.toFixed(2); }
+    else if (v.state === "interrupted") { name.textContent = "Interrupted"; time.textContent = ""; }
+    else if (v.state === "cancelled") { name.textContent = "Cancelled"; time.textContent = ""; }
+    else { name.textContent = v.spell; time.textContent = T.toFixed(2) + " / " + T.toFixed(2); }
+    flash.style.opacity = v.sinceSuccess >= 0 && v.sinceSuccess < 0.25 ? 0.85 * (1 - v.sinceSuccess / 0.25) : 0;
+    /* shards: one burst per logged hit, all independent */
+    let si = 0, bi = 0, last = null;
+    v.log.forEach((h, n) => {
+      const age = v.t - h.at; last = h;
+      if (age < 0 || age > 0.7) return;
+      const x0 = (h.to / T) * W, x1 = (h.from / T) * W, lost = x1 - x0;
+      if (lost < 1) return;
+      if (age < 0.08 && bi < BLOCKS) { const b = blocks[bi++]; b.style.left = x0 + "px"; b.style.width = lost + "px"; b.style.opacity = 1; }
+      if (age >= 0.08) {
+        const N = Math.max(3, Math.min(12, Math.round(lost / 40))), k = (age - 0.08) / 0.62, e = D.ease(k);
+        for (let i = 0; i < N && si < POOL; i++) {
+          const s = shards[si++], u = (i + 0.5) / N - 0.5, seed = h.at * 100 + i;
+          const x = x0 + lost * (i + 0.5) / N + (u * 56 + (rnd(seed) - 0.5) * 12) * e;
+          const y = -(90 + rnd(seed + 7) * 30) * e;
+          const r = (u * 160 + (rnd(seed + 3) - 0.5) * 30) * e;
+          s.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + r.toFixed(1) + "deg) scale(" + (1 - 0.4 * e).toFixed(3) + ")";
+          s.style.opacity = k < 0.15 ? 1 : (1 - (k - 0.15) / 0.85).toFixed(3);
+        }
+      }
+      if (!seen.has(h.at)) { seen.add(h.at); trailFrom = Math.max(hp, trailFrom); hp = hp - 85 < 300 ? 1000 : hp - 85; hitAt = h.at; }
+    });
+    for (; si < POOL; si++) shards[si].style.opacity = 0;
+    for (; bi < BLOCKS; bi++) blocks[bi].style.opacity = 0;
+    const lastAge = last ? v.t - last.at : 99;
+    cb.classList.toggle("is-push", casting && lastAge < 0.45);
+    const lostS = last ? last.from - last.to : 0;
+    const da = last && lostS > 0.001 && lastAge < 0.7 ? 1 - lastAge / 0.7 : 0;
+    delta.textContent = "−" + lostS.toFixed(1) + " s";
+    delta.style.opacity = da; delta.style.transform = "translateY(" + (-(1 - da) * 16) + "px)";
+    /* HP v1 */
+    const ta = v.t - hitAt, trail = hp + (trailFrom - hp) * (1 - D.clamp((ta - 0.35) / 0.45, 0, 1));
+    if (ta > 0.8) trailFrom = hp;
+    hpFill.style.width = (hp / 10) + "%"; hpTrail.style.width = (Math.max(hp, trail) / 10) + "%"; hpVal.textContent = hp + " / 1000";
+    /* Deathbolt button: GCD swipe, cast ring, queued ring */
+    D.swipe(slot, v);
+    slot.classList.toggle("is-queued", !!v.queued);
+  };
+})();
+</script>
+<script>
+/*@INCLUDE engine.js*/
+</script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cast Bar D, Le Sceau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Barlow+Semi+Condensed:wght@400;500;600&family=Cinzel:wght@600;800&family=Marcellus+SC&display=swap">
+<style>
+/*@INCLUDE shared.css*/
+/* ---------- Mockup D: one bold block, button + GCD line + cast bar ---------- */
+.sigil { position: absolute; left: 560px; top: 884px; width: 820px; height: 150px; }
+.sigil .slot { position: absolute; left: 0; top: 30px; width: 100px; height: 100px; border-radius: 0; clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
+.sigil .slot .icon, .sigil .slot .swipe { border-radius: 0; }
+.sigil .slot .ring { border-radius: 0; border-width: 3px; }
+.sigil .slot .hand { height: 64px; margin-top: -64px; }
+.cast { position: absolute; left: 118px; top: 0; width: 660px; height: 150px; opacity: 0; }
+.cast .head { position: absolute; left: 6px; right: 0; top: 0; height: 40px; display: flex; justify-content: space-between; align-items: flex-end; }
+.cast .name { font: 800 30px var(--f-bold); letter-spacing: .16em; text-transform: uppercase; color: var(--text); text-shadow: 0 2px 0 #000, 0 0 14px rgba(63,224,208,.45); }
+.cast .time { font: 600 44px/1 var(--f-num); font-variant-numeric: tabular-nums; color: var(--cyan-hi); text-shadow: 0 2px 0 #000, 0 0 12px rgba(63,224,208,.6); }
+.cast .bar { position: absolute; left: 0; top: 48px; width: 660px; height: 46px; background: #071012; clip-path: polygon(22px 0, 100% 0, calc(100% - 22px) 100%, 0 100%); }
+.cast .bar::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(63,224,208,.08), rgba(63,224,208,.02)); }
+.cast .fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #0d6b63, var(--cyan) 85%, var(--cyan-hi)); }
+.cast .ticks { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(660px / 7 - 2px), rgba(0,0,0,.55) calc(660px / 7 - 2px) calc(660px / 7)); }
+.cast .lostseg { position: absolute; top: 0; bottom: 0; background: var(--push); opacity: 0; }
+.cast .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+.cast .edge { position: absolute; left: -4px; top: 44px; width: 668px; height: 54px; clip-path: polygon(24px 0, 100% 0, calc(100% - 24px) 100%, 0 100%); background: var(--cyan-deep); z-index: -1; }
+.cast .gcdline { position: absolute; left: -10px; top: 104px; width: 660px; height: 7px; background: rgba(232,226,210,.1); clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+.cast .gcdline i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--cyan-hi); }
+.cast .gcdlbl { position: absolute; left: -10px; top: 116px; font: 600 13px var(--f-num); letter-spacing: .16em; color: var(--muted); }
+.cast .slash { position: absolute; left: 280px; top: 30px; width: 8px; height: 86px; background: var(--text); transform: skewX(-28deg); opacity: 0; box-shadow: 0 0 16px var(--stop); }
+.cast .stamp { position: absolute; left: 0; right: 0; top: 52px; text-align: center; font: 800 30px var(--f-bold); letter-spacing: .3em; color: #fff; text-shadow: 0 2px 0 #000, 0 0 16px var(--stop); opacity: 0; }
+.cast .delta { position: absolute; right: -118px; top: 44px; font: 800 44px var(--f-num); color: var(--push); text-shadow: 0 3px 0 #000; opacity: 0; }
+.cast .shard { position: absolute; top: 48px; width: 22px; height: 46px; background: var(--push); clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%); opacity: 0; }
+.cast .chev { position: absolute; left: 640px; top: 40px; width: 60px; height: 62px; background: var(--cyan-hi); clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%); opacity: 0; filter: drop-shadow(0 0 10px var(--cyan)); }
+.cast[data-state="interrupted"] .fill { background: linear-gradient(90deg, #5a1a12, var(--stop)); }
+.cast[data-state="interrupted"] .edge { background: #5a1a12; }
+.cast[data-state="cancelled"] .fill { background: linear-gradient(90deg, #303437, var(--ash)); }
+.cast[data-state="cancelled"] .edge { background: #2a2e31; }
+.cast.is-push .edge { background: var(--push-deep); }
+.pframe { position: absolute; left: 40px; top: 40px; width: 330px; height: 70px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <h1>D · Le Sceau <small>Audacieux et stylisé : bouton, GCD et cast fondus en un seul bloc anguleux qui claque.</small></h1>
+    <nav class="nav"><a href="index.html">Les 4</a><a href="a-fil.html">A · Le Fil</a><a href="b-cadre.html">B · Le Cadre</a><a href="c-bras.html">C · Le Bras</a><a href="d-sceau.html" aria-current="page">D · Le Sceau</a></nav>
+  </header>
+  <div class="stage-wrap" id="stageWrap"><div class="frame" id="frame">
+<!--@INCLUDE scene.html-->
+    <div class="hud">
+      <div class="ph pframe">HP (placeholder)</div>
+      <div class="sigil" id="sigil">
+        <div class="slot" id="slotDb"><div class="icon"></div><div class="swipe"></div><div class="hand"></div><div class="ring"></div></div>
+        <div class="cast" id="cast" data-state="idle">
+          <div class="head"><span class="name" id="name">Deathbolt</span><span class="time" id="time">1.75</span></div>
+          <div class="edge"></div>
+          <div class="bar"><div class="fill" id="fill"></div><div class="lostseg" id="lostseg"></div><div class="ticks"></div><div class="flash" id="flash"></div></div>
+          <div class="shard" id="sh0"></div><div class="shard" id="sh1"></div><div class="shard" id="sh2"></div><div class="shard" id="sh3"></div><div class="shard" id="sh4"></div>
+          <div class="gcdline"><i id="gcdi"></i></div><div class="gcdlbl" id="gcdlbl">GCD</div>
+          <div class="slash" id="slash"></div>
+          <div class="stamp" id="stamp">Interrupted</div>
+          <div class="chev" id="chev"></div>
+          <div class="delta" id="delta">−1.5</div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+<!--@INCLUDE controls.html-->
+  <div class="notes">
+    <section>
+      <h2>Intention</h2>
+      <p>Une identité graphique forte : un bloc anguleux en bas de l'écran où le bouton, la ligne du GCD et la barre de cast ne font qu'un. La barre « sort » du bouton qui l'a lancée. Grand nom en capitales, grand chrono, graduations tous les 0.25 s.</p>
+      <p><span class="tag g">Inspiration</span>les interfaces très graphiques des jeux d'action stylisés (formes inclinées, typographie qui occupe l'espace). L'idée reprise : la forme et la typo font l'identité, chaque événement a un geste visuel net.</p>
+    </section>
+    <section>
+      <h2>Les états</h2>
+      <ul>
+        <li><span class="tag c">Incantation</span>barre inclinée qui se remplit du sombre au cyan blanc, 7 graduations de 0.25 s, gros chrono décroissant.</li>
+        <li><span class="tag p">Recul</span>tout le bloc tremble, la part perdue éclate en éclats ambre qui s'envolent, le liseré passe ambre, « −1.5 » en grand à droite.</li>
+        <li><span class="tag i">Interrompu</span>une entaille blanche tranche la barre, le remplissage vire au rouge et la moitié droite tombe, « INTERRUPTED » estampillé en travers.</li>
+        <li><span class="tag s">Réussi</span>flash blanc sur la barre, un chevron cyan jaillit vers la droite (le bolt part), le bloc se dissout.</li>
+        <li><span class="tag x">Annulé</span>(mouvement) barre grise, « CANCELLED », sans entaille.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Lien avec le GCD</h2>
+      <p>Le plus explicite des quatre : sous la barre, une fine ligne GCD se vide en 1 s, à la même échelle de temps que la barre de cast. On voit qu'elle meurt à 1.0 s alors que le cast continue jusqu'à 1.75 s. Le bouton docké garde aussi son balayage.</p>
+    </section>
+    <section>
+      <h2>Forces et sacrifices</h2>
+      <p><b>Forces :</b> identité unique, chaque état se reconnaît par un geste et pas seulement une couleur (bon pour les daltoniens), le GCD et le cast se lisent ensemble.</p>
+      <p><b>Sacrifices :</b> la plus grande emprise à l'écran, effets bruyants qui peuvent fatiguer sur un sort de remplissage lancé en boucle (Deathbolt est le filler) ; docker la barre au bouton lanceur impose une règle d'agencement pour la future barre de 7 à 18 sorts ; la plus chère à construire (matériaux, animations).</p>
+    </section>
+  </div>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const sigil = $("sigil"), cast = $("cast"), fill = $("fill"), lostseg = $("lostseg"), flash = $("flash"), name = $("name"), time = $("time"),
+    gcdi = $("gcdi"), gcdlbl = $("gcdlbl"), slash = $("slash"), stamp = $("stamp"), chev = $("chev"), delta = $("delta"), slot = $("slotDb");
+  const shards = [0, 1, 2, 3, 4].map((i) => $("sh" + i));
+  const W = 660;
+  window.DT_RENDER = function (v) {
+    const D = window.DT, casting = v.state === "casting";
+    cast.dataset.state = v.state;
+    let op = 0;
+    if (casting) op = 1;
+    else if (v.state === "success") op = 1 - D.clamp((v.sinceEnd - 0.2) / 0.3, 0, 1);
+    else if (v.state !== "idle") op = 1 - D.clamp((v.sinceEnd - 1.0) / 0.35, 0, 1);
+    cast.style.opacity = op;
+    const p = casting ? v.progress : v.endProg;
+    fill.style.width = (p * 100) + "%";
+    name.textContent = v.state === "cancelled" ? "Cancelled" : v.spell;
+    time.textContent = casting ? v.remaining.toFixed(2) : v.state === "success" ? "0.00" : "";
+    /* pushback */
+    const pa = casting && v.sincePush < 0.7 ? 1 - v.sincePush / 0.7 : 0;
+    const shake = pa > 0.45 ? Math.sin(v.t * 85) * 9 * (pa - 0.45) * 2 : 0;
+    sigil.style.transform = "translateX(" + shake.toFixed(1) + "px)";
+    cast.classList.toggle("is-push", pa > 0.3);
+    lostseg.style.left = (v.pushTo * 100) + "%"; lostseg.style.width = ((v.pushFrom - v.pushTo) * 100) + "%";
+    lostseg.style.opacity = pa > 0.6 ? 1 : 0;
+    const k = 1 - pa;
+    shards.forEach((s, i) => {
+      const x = W * (v.pushTo + (v.pushFrom - v.pushTo) * (i + 0.5) / shards.length);
+      s.style.left = x + "px";
+      s.style.opacity = pa > 0 && pa <= 0.6 ? pa / 0.6 : 0;
+      s.style.transform = "translate(" + ((i - 2) * 14 * k) + "px," + (-90 * D.ease(k) - i * 8 * k) + "px) rotate(" + ((i - 2) * 40 * k) + "deg)";
+    });
+    delta.textContent = "−" + ((v.pushFrom - v.pushTo) * v.castTime).toFixed(1);
+    delta.style.opacity = pa; delta.style.transform = "scale(" + (1.3 - 0.3 * D.ease(k)) + ")";
+    /* interrupted */
+    const it = v.state === "interrupted";
+    slash.style.left = (p * W - 20) + "px";
+    slash.style.opacity = it ? 1 - D.clamp((v.sinceEnd - 0.15) / 0.3, 0, 0.6) : 0;
+    stamp.style.opacity = it ? 1 : 0;
+    stamp.style.transform = it ? "scale(" + (1.4 - 0.4 * D.ease(v.sinceEnd / 0.12)) + ") rotate(-4deg)" : "none";
+    fill.style.transform = it ? "translateY(" + (6 * D.ease(v.sinceEnd / 0.2)) + "px) skewY(" + (2 * D.ease(v.sinceEnd / 0.2)) + "deg)" : "none";
+    /* success */
+    const sk = v.state === "success" ? D.clamp(v.sinceEnd / 0.35, 0, 1) : 1;
+    flash.style.opacity = v.state === "success" ? 0.8 * (1 - D.clamp(v.sinceEnd / 0.2, 0, 1)) : 0;
+    chev.style.opacity = v.state === "success" ? 1 - sk : 0;
+    chev.style.transform = "translateX(" + (180 * D.ease(sk)) + "px)";
+    /* GCD line, same time scale as the cast bar (1 s of 1.75 s) */
+    const gw = (v.gcd / v.castTime) * 100;
+    gcdi.style.width = (gw * v.gcdFrac) + "%";
+    gcdlbl.textContent = v.gcdLeft > 0 ? "GCD " + v.gcdLeft.toFixed(1) : "GCD";
+    D.swipe(slot, v);
+  };
+})();
+</script>
+<script>
+/*@INCLUDE engine.js*/
+</script>
+</body>
+</html>

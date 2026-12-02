@@ -1,0 +1,24 @@
+I'm making a dark-fantasy action roguelike called "Dark Touch": the hero is a necromancer whose right arm is pure cyan dark magic, and he commands an army of raised undead soldiers. I need concept art for ONE game UI screen: the SPELL VARIANT TREE, in the mood of Diablo IV's skill tree (dark, ornate, gothic), but original, with no Diablo assets or logos. One image, 16:9, 1920x1080, a full-screen game UI mockup seen straight on.
+
+WHAT THE SCREEN SHOWS
+- A tree that grows from the bottom to the top of the screen, like a dead, twisted tree or a spine of carved bone and dark metal, rooted in a pool of faint cyan mist at the bottom.
+- 4 tiers on the trunk, bottom to top, each with a small engraved label plate: FILLERS, SPENDERS, ARMY, MASTERY.
+- On each tier, round spell nodes (medallions with an icon inside) branch left and right off the trunk:
+  FILLERS: 2 spells. SPENDERS: 2 spells. ARMY: 5 spells. MASTERY: 3 spells. 12 spells in all.
+- From each spell node, 2 or 3 small diamond-shaped "variant" nodes branch further out (one spell in ARMY has none). About 26 diamonds in all.
+- Node states, all visible somewhere in the image:
+  * equipped variant: diamond filled and glowing in its own tint (violet, ember orange, pale green, ice blue, blood red), with the branch glowing too;
+  * available: diamond with a bronze outline, unlit;
+  * locked: diamond dark, cracked or chained, with a tiny level number under it;
+  * one diamond with a small round "NEW" badge, bright, to show a freshly unlocked variant.
+- Top left: the title "BUILDS" in an engraved serif (Cinzel-like) and "Level 9" under it.
+- Top right: a row of 6 small diamond sockets labelled "VARIANT SLOTS 3 / 4": 3 glowing, 1 empty, 2 locked.
+- Right side: a tall ornate tooltip panel for the hovered variant: header band tinted in its colour, its name in serif capitals, the spell's name small under it, two lines of effect text, "Requires level 10", "Click to equip".
+- Bottom right: a small toggle button with two halves, "BAR | TREE", with TREE selected (the screen also exists as an action bar view).
+- Bottom left: "Esc  Back".
+
+STYLE
+- Dark charcoal stone and black background with slow cyan-tinted smoke, carved bronze and old gold (#E0B44A) frames with small diamond ornaments in the corners, aged parchment-coloured text, deep shadows, subtle vignette.
+- Our magic colour is cyan-turquoise (#3FE0D0): the trunk's veins, glowing branch paths and the mist. Gold is for frames and titles only.
+- High-end game UI, sharp and readable at 1080p, clear hierarchy: the tree first, the tooltip second. Stylised, slightly painterly, not photographic.
+- Text in English. No watermark, no characters, no extra text beyond what is listed.

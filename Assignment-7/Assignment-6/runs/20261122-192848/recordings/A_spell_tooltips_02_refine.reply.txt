@@ -1,0 +1,100 @@
+```json
+{
+ "items": [
+  {
+   "id": "deathbolt",
+   "name": "Deathbolt",
+   "cast": "1.5 s cast",
+   "text": "Hurl a cyan-turquoise bolt of dark magic from your translucent spectral arm, its long clawed fingers shedding glowing wisps, toward the point you aim at. Generates 1 Soul. Cannot be cast while moving."
+  },
+  {
+   "id": "unholy_impale",
+   "name": "Unholy Impale",
+   "cast": "2 s cast",
+   "text": "Your arm forms a cyan-turquoise spear in the air to the right of the crosshair, above the casting arm, and hurls it at the target you aim at with Deathbolt's trail, sinking half its length in; it stays 10 s, then shrinks away. Spends 3 Souls. Cannot be cast while moving."
+  },
+  {
+   "id": "splinters",
+   "name": "Splinters",
+   "cast": "Instant, 2 charges (5 s recharge each)",
+   "text": "Your arm bursts tombstone shards of cut stone, wrapped in cyan-turquoise light, from almost one point at your torso. They fan out over a 30° cone 40 m long, the leftmost shard along the left edge and the rightmost along the right, none crossing to the other side. The cone starts from a flat base about twice your width, so every enemy inside is hit, even right next to you, for light damage. Generates 1 Soul. Castable while moving."
+  },
+  {
+   "id": "raw_nova",
+   "name": "Raw Nova",
+   "cast": "2 s cast",
+   "text": "Your arm draws a circle on the ground that follows your aim, with a thick cyan-turquoise outline and dark-magic runes inside, then detonates it, damaging every enemy inside. Spends 3 Souls. Cannot be cast while moving."
+  },
+  {
+   "id": "grasp",
+   "name": "Grasp",
+   "cast": "Castable while moving",
+   "text": "Your cursed arm calls ghostly hands out of a ground circle you choose: 3 pairs of dark arms with glowing cyan outlines grab each enemy inside, dealing low damage and rooting it for 4 s. Castable while moving."
+  },
+  {
+   "id": "swap",
+   "name": "Swap",
+   "cast": "Instant, 15 s cooldown",
+   "text": "Aim at one of your soldiers within 30 m: a thread runs from your cyan arm to it over a rune, then you both sink into dark smoke with cyan edges and trade places in a flash. A ring of sparks marks each arrival, and a shadow afterimage stays where each of you stood. Costs no Spirit."
+  },
+  {
+   "id": "frenzy",
+   "name": "Frenzy",
+   "cast": "Instant, 60 s cooldown",
+   "text": "You let out a shout, and a cyan wave rolls out from your feet; every standing soldier lights up as it reaches him, his aura doubling in volume over a transparent red rune circle at his feet. For 10 s, each soldier deals +30% damage and swings 30% faster. Costs no Spirit; castable while moving."
+  },
+  {
+   "id": "hunger",
+   "name": "Hunger",
+   "cast": "Instant, 10 s cooldown",
+   "text": "Your arm snaps a detailed cyan jaw of fangs shut on one of your own soldiers. Its smoke, in its rank's aura colours, flies in 3 wisps into your chest and heals you for its remaining HP, up to 30% of your max HP for a Shadow, 40% for an Asset, 50% for an Ace and 60% for a General. In the hunt for the perfect soldier, choose which one, with its random name and hidden grades, is worth sacrificing. The soldier falls as a corpse with a faint rank-coloured aura again and can be revived for 60% of its raise cost. Castable while moving; Chosen cannot be eaten."
+  },
+  {
+   "id": "rot",
+   "name": "Rot",
+   "cast": "Instant",
+   "text": "Your arm sends a thin cyan thread to the enemy you point at; there is no burst at the strike, but a strong spike of dark smoke leaps off its body at the first strike (not on a refresh). Cyan-turquoise veins, branching cracks with a bright cyan core and a deep-shadow outline, grow over its whole body in 1 s and flash at each tick while dark smoke peels off: it takes 12 damage every 1 s for 10 s, up to 40 m away. Recasting on a cursed enemy refreshes the curse to 10 s without stacking, and several enemies can be cursed at once. Generates no Souls. Castable while moving."
+  },
+  {
+   "id": "power_of_below",
+   "name": "Power of Below",
+   "cast": "Self, lasts 15 s, 120 s cooldown",
+   "text": "You throw your head back and shout with arms open: cyan flames of smoke from your glowing arm spread over your whole body, a thin cyan ring marks the ground under you, and stones lift from below. For 15 s the global cooldown drops to 0.75 s, cast times are halved, Unholy Impale and Raw Nova become instant, and Splinters charges recharge in 3 s."
+  },
+  {
+   "id": "raise",
+   "name": "Raise",
+   "cast": "Cast time; stand close to the corpse",
+   "text": "Your spectral arm, translucent cyan with long clawed fingers trailing wisps, grips a corpse, which already shows a faint aura in its rank's colour, and lifts it in smoke swirling toward the sky; it levitates for 2 s as the same creature switches from its warm enemy palette to the cold summon palette, the cyan glow lights and its strong rank aura appears, then drops and stands as a soldier in a light mist, taking one army slot. Costs 20 to 180 Spirit by visible rank and hidden grades (Vitality, Attack, Speed): Shadow 50, Asset 75, Ace 110, General 150, +10 per S grade and -10 per B grade. Every corpse, with its random name, is a decision: raise it only if the soldier is worth keeping in the hunt for the perfect one, or reap it for power."
+  },
+  {
+   "id": "reap",
+   "name": "Reap",
+   "cast": "Instant (Spirit) or 2 s cast (HP), no global cooldown",
+   "text": "Your spectral cyan arm consumes a corpse for a 10 s buff. Left click restores 5 Spirit instantly; right click heals you for 20% of your max HP after a 2 s cast, standing close and still. Generates no Souls. Every corpse is a decision: reap it for power, or Raise it into a soldier of your army."
+  }
+ ],
+ "changes": [
+  {"item": "frenzy", "rule": "SPL-11", "what": "Restored the shout, the soldiers' aura doubling in volume and the red rune circle under each soldier."},
+  {"item": "power_of_below", "rule": "SPL-11", "what": "Replaced the vague look with the shout, head thrown back, cyan flames of smoke over the body, thin cyan ring and stones lifted from below."},
+  {"item": "power_of_below", "rule": "SPL-12", "what": "Kept only canon numbers (15 s, 120 s, 0.75 s GCD, cast times halved, Splinters 3 s) and removed the unsupported 'cast them while moving' claim."},
+  {"item": "rot", "rule": "SPL-05", "what": "Added the first-strike smoke spike, cyan branching veins with core and outline growing in 1 s, flash at each tick, peeling dark smoke, and no burst at the strike."},
+  {"item": "swap", "rule": "SPL-10", "what": "Added the rune, the rings of sparks at each arrival and the shadow afterimages."},
+  {"item": "raise", "rule": "SET-07", "what": "Added random names, visible rank and hidden grades in the hunt for the perfect soldier."},
+  {"item": "hunger", "rule": "SET-07", "what": "Added the hunt framing with random names and hidden grades when choosing whom to sacrifice."},
+  {"item": "deathbolt", "rule": "CHR-03", "what": "Showed the arm as translucent, spectral, shedding wisps, with long clawed fingers."},
+  {"item": "raise", "rule": "CHR-03", "what": "Showed the arm as translucent cyan spectral with clawed fingers and wisps gripping the corpse."},
+  {"item": "frenzy", "rule": "TON-03", "what": "Added the Spirit anchor ('costs no Spirit')."},
+  {"item": "hunger", "rule": "TON-03", "what": "Reinforced anchors with the hunt, random names, hidden grades and the corpse aura."},
+  {"item": "raise", "rule": "TON-03", "what": "Reinforced anchors with the spectral arm, Spirit, ranks and the hunt."},
+  {"item": "reap", "rule": "TON-03", "what": "Added the spectral cyan arm, Raise and the army as anchors."},
+  {"item": "swap", "rule": "TON-03", "what": "Added the cyan arm and 'costs no Spirit' as anchors."},
+  {"item": "raise", "rule": "NAM-02", "what": "Said grades are hidden and tied to Vitality, Attack and Speed."},
+  {"item": "hunger", "rule": "PAL-07", "what": "Said the eaten soldier becomes a corpse with a faint rank-coloured aura again."},
+  {"item": "raise", "rule": "PAL-07", "what": "Added the faint corpse aura in the rank colour and the strong summon aura."},
+  {"item": "unholy_impale", "rule": "SPL-03", "what": "Added 'above the casting arm' and Deathbolt's trail."},
+  {"item": "splinters", "rule": "SPL-04", "what": "Added the flat base about twice the player's width and the shards that never cross to the other side."},
+  {"item": "raise", "rule": "PAL-04", "what": "Made explicit that the same creature switches from the enemy palette to the summon palette with the cyan glow."}
+ ]
+}
+```

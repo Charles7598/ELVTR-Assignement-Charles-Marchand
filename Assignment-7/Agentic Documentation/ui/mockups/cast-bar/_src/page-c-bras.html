@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cast Bar C, Le Bras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Barlow+Semi+Condensed:wght@400;500;600&family=Cinzel:wght@600;800&family=Marcellus+SC&display=swap">
+<style>
+/*@INCLUDE shared.css*/
+/* ---------- Mockup C: a ring around the dark-magic hand (world widget) ---------- */
+.ringw { position: absolute; left: 1010px; top: 540px; width: 160px; height: 160px; overflow: visible; opacity: 0; transform-origin: 80px 80px; }
+.ringw circle { fill: none; }
+.ringw .trk { stroke: rgba(63,224,208,.18); stroke-width: 5; }
+.ringw .prg { stroke: var(--cyan); stroke-width: 6; stroke-linecap: round; filter: drop-shadow(0 0 6px var(--cyan)); }
+.ringw .lost { stroke: var(--push); stroke-width: 10; filter: drop-shadow(0 0 8px var(--push)); }
+.ringw .gcd { stroke: var(--cyan-hi); stroke-width: 2; opacity: .7; }
+.ringw .brk { stroke: var(--stop); stroke-width: 6; stroke-dasharray: 16 11; opacity: 0; }
+.ringw[data-state="cancelled"] .prg { stroke: var(--ash); filter: none; }
+.ringw[data-state="success"] .prg { stroke: var(--cyan-hi); }
+.rlabel { position: absolute; left: 1176px; top: 566px; opacity: 0; text-shadow: 0 1px 3px #000, 0 0 10px rgba(0,0,0,.9); }
+.rlabel .name { font: 18px var(--f-display); letter-spacing: .05em; color: var(--cyan-hi); }
+.rlabel .time { font: 600 26px var(--f-num); font-variant-numeric: tabular-nums; color: var(--text); }
+.rlabel[data-state="interrupted"] .name { color: #ff8a74; }
+.rlabel[data-state="cancelled"] .name { color: #c9cdd0; }
+.rdelta { position: absolute; left: 1150px; top: 520px; font: 600 22px var(--f-num); color: var(--push); text-shadow: 0 1px 3px #000; opacity: 0; }
+.mbar { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); display: flex; gap: 6px; opacity: .9; }
+.mbar .slot { width: 62px; height: 62px; }
+.mbar .slot.is-empty { opacity: .4; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <h1>C · Le Bras <small>Diégétique : le cast vit sur la main du bras de magie noire, un anneau qui se referme.</small></h1>
+    <nav class="nav"><a href="index.html">Les 4</a><a href="a-fil.html">A · Le Fil</a><a href="b-cadre.html">B · Le Cadre</a><a href="c-bras.html" aria-current="page">C · Le Bras</a><a href="d-sceau.html">D · Le Sceau</a></nav>
+  </header>
+  <div class="stage-wrap" id="stageWrap"><div class="frame" id="frame">
+<!--@INCLUDE scene.html-->
+    <div class="hud">
+      <svg class="ringw" id="ringw" viewBox="-80 -80 160 160" data-state="idle">
+        <g transform="rotate(-90)">
+          <circle class="trk" r="58"/>
+          <circle class="prg" id="prg" r="58"/>
+          <circle class="lost" id="lost" r="58"/>
+          <circle class="brk" id="brk" r="58"/>
+          <circle class="gcd" id="gcd" r="47"/>
+        </g>
+      </svg>
+      <div class="rlabel" id="rlabel" data-state="idle"><div class="name" id="name">Deathbolt</div><div class="time" id="time">1.8</div></div>
+      <div class="rdelta" id="delta">−1.5 s</div>
+      <div class="ph" style="left:810px;top:916px;width:300px;height:14px">HP (placeholder)</div>
+      <div class="mbar">
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot" id="slotDb"><div class="icon"></div><div class="swipe"></div><div class="hand"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+      </div>
+    </div>
+  </div></div>
+<!--@INCLUDE controls.html-->
+  <div class="notes">
+    <section>
+      <h2>Intention</h2>
+      <p>Le bras est la signature du jeu, il porte donc le cast. Un anneau en world widget, ancré à la main du bras, se referme pendant l'incantation et la main s'illumine avec lui. Nom et temps restant sont à côté, en petit.</p>
+      <p><span class="tag g">Inspiration</span>les jauges portées par le personnage dans les jeux d'horreur à la troisième personne (la vie affichée sur l'armure). L'idée reprise : l'information est un objet du monde, pas une barre de HUD.</p>
+    </section>
+    <section>
+      <h2>Les états</h2>
+      <ul>
+        <li><span class="tag c">Incantation</span>l'anneau cyan se referme dans le sens horaire autour de la main, la main brille de plus en plus, « Deathbolt » et le temps restant à droite.</li>
+        <li><span class="tag p">Recul</span>l'anneau se rouvre d'un coup ; l'arc perdu flambe en ambre puis s'éteint, le bras vacille, « −1.5 s » au-dessus.</li>
+        <li><span class="tag i">Interrompu</span>l'anneau se brise en segments rouges qui s'écartent et s'effacent, le bras s'éteint presque, « Interrupted ».</li>
+        <li><span class="tag s">Réussi</span>l'anneau se ferme, blanchit et s'élargit en onde pendant que la main flambe : le bolt part de là.</li>
+        <li><span class="tag x">Annulé</span>(mouvement) l'anneau grisonne et s'efface, « Cancelled ».</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Lien avec le GCD</h2>
+      <p>Double lecture : le bouton Deathbolt en bas garde le balayage classique, et un fin cercle intérieur dans l'anneau se vide en 1 s au même rythme. Le joueur voit à la main que le GCD est fini avant le cast.</p>
+    </section>
+    <section>
+      <h2>Forces et sacrifices</h2>
+      <p><b>Forces :</b> l'identité la plus forte, met en valeur le bras (règle de la direction artistique), lecture au centre de l'écran.</p>
+      <p><b>Sacrifices :</b> la main bouge avec l'animation et la caméra, donc l'anneau bouge aussi ; un cercle se lit moins précisément qu'une barre ; à côté de l'anneau d'effet du bras, risque de confusion dans un combat chargé ; widget monde plus coûteux à construire et à animer.</p>
+    </section>
+  </div>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const ringw = $("ringw"), prg = $("prg"), lost = $("lost"), brk = $("brk"), gcd = $("gcd"), rlabel = $("rlabel"), name = $("name"), time = $("time"), delta = $("delta"), slot = $("slotDb");
+  const arm = document.querySelector(".player .arm"), core = document.querySelector(".player .arm-core");
+  const C = 2 * Math.PI * 58, C2 = 2 * Math.PI * 47;
+  window.DT_RENDER = function (v) {
+    const D = window.DT, casting = v.state === "casting";
+    ringw.dataset.state = v.state; rlabel.dataset.state = v.state;
+    let op = 0, sc = 1;
+    if (casting) op = 1;
+    else if (v.state === "success") { const k = D.clamp(v.sinceEnd / 0.4, 0, 1); op = 1 - k; sc = 1 + D.ease(k) * 0.7; }
+    else if (v.state === "interrupted") { const k = D.clamp((v.sinceEnd - 0.15) / 0.9, 0, 1); op = 1 - k; sc = 1 + D.ease(k) * 0.25; }
+    else if (v.state === "cancelled") op = 1 - D.clamp((v.sinceEnd - 0.4) / 0.5, 0, 1);
+    const pa = casting && v.sincePush < 0.6 ? 1 - v.sincePush / 0.6 : 0;
+    const shake = pa > 0.5 ? Math.sin(v.t * 90) * 5 * pa : 0;
+    ringw.style.opacity = op;
+    ringw.style.transform = "translateX(" + shake + "px) scale(" + sc + ")";
+    const p = casting ? v.progress : v.endProg;
+    prg.setAttribute("stroke-dasharray", (C * p).toFixed(1) + " " + C);
+    prg.style.opacity = v.state === "interrupted" ? 0 : 1;
+    brk.style.opacity = v.state === "interrupted" ? 1 : 0;
+    brk.setAttribute("stroke-dasharray", v.state === "interrupted" ? (14 + D.ease(v.sinceEnd) * 8) + " " + (10 + D.ease(v.sinceEnd) * 30) : "16 11");
+    lost.setAttribute("stroke-dasharray", (C * (v.pushFrom - v.pushTo)).toFixed(1) + " " + C);
+    lost.setAttribute("stroke-dashoffset", (-C * v.pushTo).toFixed(1));
+    lost.style.opacity = pa;
+    gcd.setAttribute("stroke-dasharray", (C2 * v.gcdFrac).toFixed(1) + " " + C2);
+    rlabel.style.opacity = op > 0 ? Math.min(1, op * 1.2) : 0;
+    name.textContent = v.state === "interrupted" ? "Interrupted" : v.state === "cancelled" ? "Cancelled" : v.spell;
+    time.textContent = casting ? D.fmt(v.remaining) : "";
+    delta.textContent = "−" + ((v.pushFrom - v.pushTo) * v.castTime).toFixed(1) + " s";
+    delta.style.opacity = pa; delta.style.transform = "translateY(" + (-(1 - pa) * 16) + "px)";
+    /* the arm itself reacts: brighter with progress, flickers on a hit, dims on a stun */
+    let armOp = 1, coreR = 8, coreOp = 0.4;
+    if (casting) { coreR = 7 + 13 * v.progress; coreOp = 0.35 + 0.65 * v.progress; if (pa > 0) armOp = 0.55 + 0.45 * Math.abs(Math.sin(v.t * 40)); }
+    else if (v.state === "success") { const k = D.clamp(v.sinceEnd / 0.3, 0, 1); coreR = 22 * (1 - k) + 8; coreOp = 1 - 0.6 * k; }
+    else if (v.state === "interrupted") armOp = 0.3 + 0.7 * D.clamp((v.sinceEnd - 0.4) / 0.8, 0, 1);
+    arm.style.opacity = armOp; core.setAttribute("r", coreR.toFixed(1)); core.setAttribute("opacity", coreOp.toFixed(2));
+    D.swipe(slot, v);
+  };
+})();
+</script>
+<script>
+/*@INCLUDE engine.js*/
+</script>
+</body>
+</html>

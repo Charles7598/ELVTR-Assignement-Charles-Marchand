@@ -1,0 +1,14 @@
+```json
+{"items": [
+  {"id": "tip_01", "text": "Every corpse is a choice. Raise it to grow your army, or Reap it to fuel what comes next."},
+  {"id": "tip_02", "text": "You cannot cast while moving. Only Splinters, Grasp, Frenzy, Hunger and Rot can be cast on the move."},
+  {"id": "tip_03", "text": "A hit does not break your cast. It pushes the cast back by 1.5 seconds, and only a stun can interrupt it."},
+  {"id": "tip_04", "text": "There is no dodge. When an enemy winds up a heavy blow, stop casting and step away."},
+  {"id": "tip_05", "text": "Souls cap at 6, and any Soul above the cap is lost. When you are full, spend them on Unholy Impale or Raw Nova."},
+  {"id": "tip_06", "text": "Spirit and HP never regenerate on their own. Entering a section grants 50 Spirit, and each Reap for Spirit grants 5."},
+  {"id": "tip_07", "text": "After pressing Reap, left click to Reap for Spirit, which is instant. Right click to Reap for HP, a 2-second cast that heals 20% of your max HP."},
+  {"id": "tip_08", "text": "Raise cost depends on the corpse. Each S grade adds 10 Spirit and each B grade removes 10, so read a soldier's grades before you raise it."},
+  {"id": "tip_09", "text": "A fallen soldier can be revived for 60% of its raise cost by casting Raise on its body. If you leave the section without reviving it, it is lost for the run."},
+  {"id": "tip_10", "text": "Win the run and every soldier you raised joins your collection. Fall, and this run's raised soldiers and captured elites are lost, but your Chosen stay with you."}
+]}
+```

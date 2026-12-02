@@ -1,0 +1,33 @@
+$ python style_agent.py --replay 20261122-190633   (isolated copy)
+replaying run 20261122-190633 with the agent as it was then (version 1)
+A_spell_tooltips: Tooltips for the 12 spells
+  [A_spell_tooltips] round 0: 73.7/100
+  [A_spell_tooltips] round 1: 92.5/100  ACCEPTED
+B_bestiary: Bestiary entries for the 6 roster types
+  [B_bestiary] round 0: 83.5/100
+  [B_bestiary] round 1: 85.4/100
+  [B_bestiary] round 2: 92.2/100
+  [B_bestiary] round 3: 91.0/100  regression, kept round 2
+  [B_bestiary] round 4: 94.9/100
+  [B_bestiary] round 5: 94.8/100  regression, kept round 4
+D_loading_tips: 10 loading-screen tips
+  [D_loading_tips] round 0: 88.6/100
+  [D_loading_tips] round 1: 97.0/100  ACCEPTED
+S_seed_control: Control: a generic draft written without the guide
+  [S_seed_control] round 0: 20.3/100
+  [S_seed_control] round 1: 93.7/100
+  [S_seed_control] round 2: 96.8/100  ACCEPTED
+A_spell_tooltips: ACCEPTED 92.5/100 (live run: ACCEPTED 92.5/100), same scores every round: yes
+B_bestiary: BEST_EFFORT 94.9/100 (live run: BEST_EFFORT 94.9/100), same scores every round: yes
+D_loading_tips: ACCEPTED 97.0/100 (live run: ACCEPTED 97.0/100), same scores every round: yes
+S_seed_control: ACCEPTED 96.8/100 (live run: ACCEPTED 96.8/100), same scores every round: yes
+  A_spell_tooltips.json: identical to the live run
+  A_spell_tooltips.md: identical to the live run
+  B_bestiary.json: identical to the live run
+  B_bestiary.md: identical to the live run
+  D_loading_tips.json: identical to the live run
+  D_loading_tips.md: identical to the live run
+  S_seed_control.json: identical to the live run
+  S_seed_control.md: identical to the live run
+  scorecards.md: identical to the live run
+REPLAY OK

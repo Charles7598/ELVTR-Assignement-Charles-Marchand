@@ -1,0 +1,21 @@
+I can't write a correct fix yet: the property this test checks isn't in anything you sent me.
+
+**What the test wants.** The failing line is "Its mist is the light soldier mist". That means a soldier, once it has landed, should wear a different mist from the strong summon mist it has while levitating. Right now `FinishRaise` keeps the summon aura and only finishes its fade. So the soldier keeps `RankStyle->CorpseMistSystem` at summon strength, and the test fails.
+
+**What's missing.** To switch to the soldier mist, I need to know how "light soldier mist" is defined in the contract. None of the code you sent shows that. It could be any of these:
+- a separate Niagara system on the rank style asset (for example `SoldierMistSystem`)
+- a glow or opacity scale for soldiers (for example `SoldierGlowScale`)
+- a separate look per rank (for example `GetSoldierLook(Rank)`)
+
+If I guess a name, the build either fails or passes the wrong check. The rules say I should ask rather than invent.
+
+**What I need:**
+1. The header of the rank style class (`DTRankStyle.h` or wherever `CorpseMistSystem`, `SummonGlowScale` and `SummonTint` are declared). I need the exact name of the soldier mist property.
+2. The canon line for the soldier's look after it lands. It should say whether the summon tint stays, whether the rim outline stays, and whether the change is instant or a fade.
+3. Whether `ADTEnemyCharacter.h` declares anything for the soldier aura, such as a flag, a `bSoldierAura` field, or a helper like `ShowSoldierAura`. If it does, I'll use it instead of adding logic inside `ShowRankAura`'s callers.
+
+**The planned fix, once I have the names:**
+- `BeginRaise` and `TickRaise` stay as they are. The levitation correctly shows the summon aura fading in over the levitation time.
+- In `FinishRaise`, I replace the "fully show the summon aura" step. The new step removes the summon mist and spawns the light soldier mist on the shown mesh, in the rank's colours, with the soldier strength taken from the data asset.
+
+Send me those pieces and I'll reply with the three blocks in the usual format.

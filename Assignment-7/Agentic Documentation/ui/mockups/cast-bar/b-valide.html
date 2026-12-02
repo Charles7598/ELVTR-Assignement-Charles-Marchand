@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cast Bar Validée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Barlow+Semi+Condensed:wght@400;500;600&family=Cinzel:wght@600;800&family=Marcellus+SC&display=swap">
+<style>
+/* ==========================================================================
+   Dark Touch UI mockups - shared style (the "skin" kept apart from layouts)
+   Layout concept: a 1920x1080 game frame scaled to the page, the mockup
+   controls and notes below it. Every colour is a token here, so a reskin
+   changes this block only.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+  /* Player magic (canon: the arm and summons are cyan #3FE0D0) */
+  --cyan: #3FE0D0;
+  --cyan-hi: #C8FFF8;
+  --cyan-deep: #0E5D57;
+  /* Gold of the mask and trims (main character concept) */
+  --gold: #C9A24A;
+  --gold-dim: #6E5728;
+  /* Hostile events: warm, from the enemy palette (burnt orange #C8641E) */
+  --push: #F09A3E;          /* pushback: amber, "a hit shoved me back" */
+  --push-deep: #C8641E;
+  --stop: #D9452F;          /* interrupted by a stun: red-orange */
+  --ash: #6A6F73;           /* cancelled / dead bar */
+  /* Neutrals biased toward the summon slate */
+  --ink: #0B0E11;
+  --panel: #12171B;
+  --panel-2: #1A2126;
+  --line: #2B343A;
+  --text: #E8E2D2;          /* ivory */
+  --muted: #8E979C;
+  --f-display: "Marcellus SC", "Cinzel", Georgia, serif;
+  --f-bold: "Cinzel", "Marcellus SC", Georgia, serif;
+  --f-num: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+  --f-body: "Alegreya Sans", "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ink); color: var(--text); font-family: var(--f-body); }
+body { padding-block: 20px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--cyan); }
+
+/* ---------- page chrome (not part of the game UI) ---------- */
+.page { max-width: 1500px; margin: 0 auto; display: grid; gap: 18px; }
+.top { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: baseline; justify-content: space-between; }
+.top h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(22px, 3vw, 34px); margin: 0; letter-spacing: .02em; text-wrap: balance; }
+.top h1 small { display: block; font-family: var(--f-body); font-size: 15px; color: var(--muted); letter-spacing: 0; margin-top: 4px; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav a { font-size: 13px; text-decoration: none; padding: 5px 10px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); }
+.nav a[aria-current="page"] { color: var(--ink); background: var(--cyan); border-color: var(--cyan); }
+
+.stage-wrap { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.frame { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; font-family: var(--f-body); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.controls .grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-right: 10px; border-right: 1px solid var(--line); }
+.controls .grp:last-child { border-right: 0; }
+.controls .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-right: 2px; }
+.controls button { font: 500 14px var(--f-body); color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; padding: 6px 11px; cursor: pointer; }
+.controls button:hover { border-color: var(--cyan); }
+.controls button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.controls button[aria-pressed="true"] { background: var(--cyan-deep); border-color: var(--cyan); }
+.controls kbd { font: 12px var(--f-num); color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 0 4px; margin-left: 4px; }
+.readout { font: 14px var(--f-num); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px 28px; }
+.notes section { min-width: 0; }
+.notes h2 { font-family: var(--f-display); font-weight: 400; font-size: 19px; margin: 0 0 6px; color: var(--gold); letter-spacing: .03em; }
+.notes p, .notes li { font-size: 16px; line-height: 1.5; color: var(--text); max-width: 68ch; }
+.notes p { margin: 0 0 8px; }
+.notes ul { margin: 0; padding-left: 18px; }
+.notes b { color: var(--cyan); font-weight: 600; }
+.notes .tag { display: inline-block; font: 600 12px var(--f-num); letter-spacing: .08em; text-transform: uppercase; padding: 1px 6px; border-radius: 2px; margin-right: 6px; vertical-align: 1px; }
+.tag.c { background: var(--cyan-deep); color: var(--cyan-hi); }
+.tag.p { background: #4a2a10; color: var(--push); }
+.tag.i { background: #4a1712; color: #ff8a74; }
+.tag.s { background: #1d3b38; color: var(--cyan-hi); }
+.tag.x { background: #2a2e31; color: #c9cdd0; }
+.tag.g { background: #3a3020; color: var(--gold); }
+
+/* ---------- placeholder scene: Week 1 graybox room with a dummy ---------- */
+.scene { position: absolute; inset: 0; background: linear-gradient(#1c2226 0%, #232a2f 38%, #2a3237 52%, #20272b 100%); }
+.scene .wall { position: absolute; left: 0; right: 0; top: 0; height: 520px; background:
+  repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, transparent 2px 240px),
+  linear-gradient(#20272c, #2c353a); }
+.scene .wall::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #384248; }
+.scene .floor { position: absolute; left: -900px; right: -900px; top: 520px; height: 1400px; transform-origin: 50% 0; transform: perspective(700px) rotateX(62deg); background:
+  repeating-linear-gradient(90deg, rgba(160,175,180,.13) 0 3px, transparent 3px 160px),
+  repeating-linear-gradient(0deg, rgba(160,175,180,.13) 0 3px, transparent 3px 160px),
+  linear-gradient(#3a4348, #2b3237); }
+.scene .shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, transparent 40%, rgba(0,0,0,.55) 100%); pointer-events: none; }
+.dummy { position: absolute; left: 1130px; top: 380px; width: 90px; height: 190px; }
+.dummy .post { position: absolute; left: 41px; top: 40px; width: 9px; height: 150px; background: #6b4a2c; }
+.dummy .body { position: absolute; left: 22px; top: 52px; width: 46px; height: 74px; background: #8A5A34; border-radius: 10px 10px 6px 6px; box-shadow: inset -8px 0 0 rgba(0,0,0,.2); }
+.dummy .bar { position: absolute; left: 0; top: 66px; width: 90px; height: 9px; background: #6b4a2c; }
+.dummy .head { position: absolute; left: 27px; top: 14px; width: 36px; height: 40px; background: #C9A27A; border-radius: 50%; box-shadow: inset -6px 0 0 rgba(0,0,0,.18); }
+.dummy .shadow { position: absolute; left: 10px; top: 182px; width: 70px; height: 14px; background: rgba(0,0,0,.35); border-radius: 50%; }
+.reticle { position: absolute; left: 1175px; top: 468px; width: 0; height: 0; }
+.reticle::before { content: ""; position: absolute; left: -16px; top: -16px; width: 28px; height: 28px; border: 2px solid rgba(232,226,210,.75); border-radius: 50%; }
+.reticle::after { content: ""; position: absolute; left: -4px; top: -4px; width: 4px; height: 4px; background: var(--text); border-radius: 50%; }
+.player { position: absolute; left: 820px; top: 560px; width: 300px; height: 470px; overflow: visible; }
+.player .arm { transition: opacity .1s; }
+.busy { position: absolute; inset: 0; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.frame.is-busy .busy { opacity: 1; }
+.busy .mob { position: absolute; width: 46px; height: 100px; border-radius: 22px 22px 8px 8px; }
+.busy .mob.e { background: linear-gradient(#C8641E 0 55%, #9A9590 55%); }
+.busy .mob.s { background: linear-gradient(#5E6670 0 55%, #3E4650 55%); box-shadow: 0 0 22px rgba(63,224,208,.55); }
+.busy .fx { position: absolute; border-radius: 50%; filter: blur(2px); }
+
+/* placeholders for widgets that are not part of this round */
+.ph { position: absolute; border: 1px dashed rgba(232,226,210,.25); border-radius: 3px; color: rgba(232,226,210,.35); font: 13px var(--f-num); letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; }
+
+/* ---------- reusable widget: ability slot with the GCD swipe ---------- */
+.slot { position: relative; width: 72px; height: 72px; border-radius: 6px; background: #0d1215; overflow: hidden; }
+.slot .icon { position: absolute; inset: 4px; border-radius: 4px; background: radial-gradient(circle at 50% 60%, #1b5c58 0%, #0b2023 60%, #050b0d 100%); overflow: hidden; }
+.slot .icon::before { content: ""; position: absolute; left: 18%; top: 14%; width: 64%; height: 72%; background: linear-gradient(160deg, var(--cyan-hi), var(--cyan) 45%, #0f7f76); clip-path: polygon(55% 0, 22% 52%, 46% 52%, 30% 100%, 80% 40%, 54% 40%, 72% 0); filter: drop-shadow(0 0 6px var(--cyan)); }
+.slot .swipe { position: absolute; inset: 4px; border-radius: 4px; --g: 0; background: conic-gradient(transparent calc((1 - var(--g)) * 1turn), rgba(4,8,10,.72) 0); }
+.slot .hand { position: absolute; left: 50%; top: 50%; width: 2px; height: 46px; margin-left: -1px; margin-top: -46px; transform-origin: 50% 100%; background: linear-gradient(transparent, var(--cyan-hi)); opacity: 0; }
+.slot .key { position: absolute; right: 6px; top: 3px; font: 600 15px var(--f-num); color: var(--text); text-shadow: 0 1px 2px #000, 0 0 4px #000; }
+.slot .ring { position: absolute; inset: 0; border-radius: 6px; border: 2px solid var(--line); pointer-events: none; }
+.slot.is-casting .ring { border-color: var(--cyan); box-shadow: inset 0 0 12px rgba(63,224,208,.6); }
+.slot.is-empty .icon { background: #0f1417; }
+.slot.is-empty .icon::before { display: none; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* ---------- Validated: B frame + D pushback shards, no GCD line ---------- */
+/* scene: crosshair fixed at the screen centre, dummy under it */
+.scene .reticle { display: none; }
+.dummy { left: 915px; top: 440px; }
+.xhair { position: absolute; left: 944px; top: 524px; width: 32px; height: 32px; pointer-events: none; }
+.xhair::before { content: ""; position: absolute; left: 2px; top: 2px; width: 28px; height: 28px; box-sizing: border-box; border: 2px solid rgba(232,226,210,.75); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.6); }
+.xhair::after { content: ""; position: absolute; left: 14px; top: 14px; width: 4px; height: 4px; background: var(--text); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
+
+/* HP bar v1 */
+.hp { position: absolute; left: 40px; top: 40px; width: 330px; height: 34px; border: 2px solid var(--gold-dim); border-radius: 3px; background: linear-gradient(#0a0e10, #141a1e); box-shadow: 0 0 0 1px #000, 0 4px 14px rgba(0,0,0,.6); overflow: hidden; }
+.hp .trail { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(232,226,210,.8); }
+.hp .fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(#b3243a, #7e1426 55%, #4f0c18); }
+.hp .val { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 600 18px var(--f-num); text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.9); }
+
+/* cast bar: identical to B */
+.cb { position: absolute; left: 660px; top: 800px; width: 600px; height: 44px; display: flex; gap: 6px; opacity: 0; }
+.cb .ic { position: relative; width: 44px; height: 44px; flex: none; border: 2px solid var(--gold-dim); border-radius: 3px; background: #0d1215; overflow: hidden; }
+.cb .ic::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 60%, #1b5c58 0%, #0b2023 60%, #050b0d 100%); }
+.cb .ic::after { content: ""; position: absolute; left: 20%; top: 14%; width: 60%; height: 72%; background: linear-gradient(160deg, var(--cyan-hi), var(--cyan) 45%, #0f7f76); clip-path: polygon(55% 0, 22% 52%, 46% 52%, 30% 100%, 80% 40%, 54% 40%, 72% 0); }
+.cb .bar { position: relative; flex: 1; border: 2px solid var(--gold-dim); border-radius: 3px; background: linear-gradient(#0a0e10, #141a1e); box-shadow: 0 0 0 1px #000, 0 4px 14px rgba(0,0,0,.6); overflow: hidden; transition: border-color .08s; }
+.cb .fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(#5ff0e0, #22b3a6 55%, #138078); }
+.cb .spark { position: absolute; top: -6px; bottom: -6px; width: 14px; margin-left: -7px; background: radial-gradient(ellipse at center, #fff 0%, rgba(200,255,248,.8) 30%, transparent 70%); }
+.cb .flash { position: absolute; inset: 0; background: var(--cyan-hi); opacity: 0; }
+.cb .txt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.9); }
+.cb .name { font: 22px var(--f-display); letter-spacing: .03em; }
+.cb .time { font: 600 20px var(--f-num); font-variant-numeric: tabular-nums; }
+.cb .delta { position: absolute; left: 610px; top: 6px; font: 600 24px var(--f-num); color: var(--push); text-shadow: 0 1px 3px #000; opacity: 0; white-space: nowrap; }
+.cb[data-state="interrupted"] .fill { background: linear-gradient(#e2634c, var(--stop) 55%, #8c2618); }
+.cb[data-state="interrupted"] .bar { border-color: var(--stop); }
+.cb[data-state="cancelled"] .fill { background: linear-gradient(#8a8f93, var(--ash)); }
+.cb[data-state="cancelled"] .name { color: var(--muted); }
+.cb[data-state="interrupted"] .txt, .cb[data-state="cancelled"] .txt { justify-content: center; }
+.cb.is-push .bar { border-color: var(--push); }
+/* D's shards, on a layer over the bar that is NOT clipped */
+.shards { position: absolute; left: 52px; top: 2px; width: 546px; height: 40px; pointer-events: none; }
+.shards .blk { position: absolute; top: 0; height: 40px; background: var(--push); opacity: 0; }
+.shards .sh { position: absolute; top: 0; left: 0; width: 18px; height: 40px; margin-left: -9px; background: linear-gradient(90deg, var(--push) 70%, var(--push-deep)); clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%); opacity: 0; filter: drop-shadow(0 0 6px rgba(240,154,62,.6)); }
+
+/* action bar: 12 slots, Deathbolt in slot 3 (key 3) */
+.abar { position: absolute; left: 50%; top: 862px; transform: translateX(-50%); display: flex; gap: 6px; padding: 8px; background: linear-gradient(#151b1f, #0c1013); border: 2px solid var(--gold-dim); border-radius: 4px; box-shadow: 0 6px 20px rgba(0,0,0,.6); }
+.abar .slot { width: 64px; height: 64px; }
+.abar .slot.is-empty { opacity: .45; }
+.slot .qring { position: absolute; inset: 0; border-radius: 6px; border: 2px solid var(--gold); box-shadow: inset 0 0 10px rgba(201,162,74,.55), 0 0 10px rgba(201,162,74,.45); opacity: 0; pointer-events: none; }
+.slot.is-queued .qring { animation: qpulse .6s ease-in-out infinite alternate; }
+.slot.is-queued .icon { filter: brightness(1.1); }
+@keyframes qpulse { from { opacity: .55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .slot.is-queued .qring { opacity: 1; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <h1>Barre d'incantation · version validée <small>B · Le Cadre, avec les éclats de recul de D, sans ligne GCD. File d'attente, viseur au centre, Deathbolt sur 3.</small></h1>
+    <nav class="nav"><a href="index.html">Les 4</a><a href="b-cadre.html">B · Le Cadre</a><a href="d-sceau.html">D · Le Sceau</a><a href="b-valide.html" aria-current="page">Validée</a></nav>
+  </header>
+  <div class="stage-wrap" id="stageWrap"><div class="frame" id="frame">
+    <div class="scene" aria-hidden="true">
+      <div class="wall"></div>
+      <div class="floor"></div>
+      <div class="dummy"><div class="shadow"></div><div class="post"></div><div class="bar"></div><div class="body"></div><div class="head"></div></div>
+      <div class="busy">
+        <div class="mob e" style="left:1010px;top:400px"></div>
+        <div class="mob e" style="left:1290px;top:420px"></div>
+        <div class="mob e" style="left:1420px;top:470px;transform:scale(1.15)"></div>
+        <div class="mob e" style="left:700px;top:450px;transform:scale(1.1)"></div>
+        <div class="mob s" style="left:1060px;top:500px;transform:scale(1.3)"></div>
+        <div class="mob s" style="left:1240px;top:540px;transform:scale(1.4)"></div>
+        <div class="mob s" style="left:620px;top:560px;transform:scale(1.5)"></div>
+        <div class="fx" style="left:1150px;top:430px;width:120px;height:120px;background:radial-gradient(rgba(240,154,62,.8),transparent 70%)"></div>
+        <div class="fx" style="left:980px;top:620px;width:240px;height:110px;background:radial-gradient(rgba(63,224,208,.55),transparent 70%)"></div>
+        <div class="fx" style="left:1330px;top:600px;width:160px;height:160px;background:radial-gradient(rgba(232,220,192,.45),transparent 70%)"></div>
+      </div>
+      <svg class="player" viewBox="0 0 300 470">
+        <defs>
+          <filter id="armGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <ellipse cx="140" cy="452" rx="92" ry="16" fill="rgba(0,0,0,.4)"/>
+        <!-- legs -->
+        <path d="M108 300 L100 446 L128 446 L138 310 Z" fill="#3a2a1e"/>
+        <path d="M150 310 L158 446 L186 446 L176 300 Z" fill="#33251a"/>
+        <!-- torso (leather) -->
+        <path d="M92 150 L190 150 L182 310 L100 310 Z" fill="#4a3424"/>
+        <path d="M100 292 L182 292" stroke="#C9A24A" stroke-width="5"/>
+        <!-- left arm (gloved, screen left) -->
+        <path d="M94 158 L66 250 L74 300 L92 296 L98 246 L112 176 Z" fill="#2c2018"/>
+        <!-- olive mantle, tattered -->
+        <path d="M74 140 Q140 112 210 140 L200 270 L188 252 L178 284 L164 258 L150 290 L136 260 L120 286 L108 254 L94 276 L84 250 Z" fill="#5a5f2e"/>
+        <path d="M84 150 Q140 128 200 150" stroke="#C9A24A" stroke-width="3" fill="none"/>
+        <!-- hood with small golden horns -->
+        <path d="M108 92 Q141 50 174 92 L178 150 Q141 168 104 150 Z" fill="#4c5128"/>
+        <path d="M114 78 L104 52 L124 70 Z" fill="#C9A24A"/>
+        <path d="M168 78 L178 52 L158 70 Z" fill="#C9A24A"/>
+        <!-- the dark-magic arm, cyan, raised toward the aim (screen right) -->
+        <g class="arm" filter="url(#armGlow)">
+          <path d="M196 150 Q236 120 262 70 L276 76 Q258 132 210 176 Z" fill="rgba(63,224,208,.55)" stroke="#3FE0D0" stroke-width="3"/>
+          <path d="M262 70 L270 40 M268 72 L284 44 M274 78 L294 60 M258 72 L252 46" stroke="#C8FFF8" stroke-width="4" stroke-linecap="round"/>
+          <circle class="arm-core" cx="270" cy="60" r="10" fill="#C8FFF8" opacity=".5"/>
+        </g>
+      </svg>
+      <div class="reticle"></div>
+      <div class="shade"></div>
+    </div>
+    <div class="hud">
+      <div class="xhair" aria-hidden="true"></div>
+      <div class="hp"><div class="trail" id="hpTrail"></div><div class="fill" id="hpFill"></div><div class="val" id="hpVal">1000 / 1000</div></div>
+      <div class="cb" id="cb" data-state="idle">
+        <div class="ic"></div>
+        <div class="bar">
+          <div class="fill" id="fill"></div>
+          <div class="spark" id="spark"></div>
+          <div class="flash" id="flash"></div>
+          <div class="txt"><span class="name" id="name">Deathbolt</span><span class="time" id="time">0.0 / 1.75</span></div>
+        </div>
+        <div class="shards" id="shards"></div>
+        <div class="delta" id="delta">−1.5 s</div>
+      </div>
+      <div class="abar">
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot" id="slotDb"><div class="icon"></div><div class="swipe"></div><div class="hand"></div><div class="qring"></div><div class="ring"></div><span class="key">3</span></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="controls" role="group" aria-label="Commandes de la maquette">
+    <div class="grp"><span class="lbl">Démo</span>
+      <button type="button" id="btnAuto" data-mode="auto" aria-pressed="true">Lecture auto</button>
+      <button type="button" id="btnSlow" data-mode="slow" aria-pressed="false">Ralenti x0.25</button>
+    </div>
+    <div class="grp"><span class="lbl">Figer un état</span>
+      <button type="button" data-freeze="casting">Incantation</button>
+      <button type="button" data-freeze="pushback">Recul</button>
+      <button type="button" data-freeze="pushback2">2 reculs (plancher 0 s)</button>
+      <button type="button" data-freeze="queued">Sort en file</button>
+      <button type="button" data-freeze="interrupted">Interrompu</button>
+      <button type="button" data-freeze="success">Réussi</button>
+      <button type="button" data-freeze="cancelled">Annulé</button>
+    </div>
+    <div class="grp"><span class="lbl">Jouer</span>
+      <button type="button" data-act="cast">Deathbolt<kbd>3</kbd></button>
+      <button type="button" data-act="hit">Coup reçu<kbd>H</kbd></button>
+      <button type="button" data-act="stun">Étourdi<kbd>S</kbd></button>
+      <button type="button" data-act="move">Bouger / sauter<kbd>Z</kbd></button>
+    </div>
+    <div class="grp"><button type="button" id="btnBusy" aria-pressed="false">Combat chargé</button></div>
+    <span class="readout" id="readout"></span>
+  </div>
+  <div class="notes">
+    <section>
+      <h2>Ce qui a été validé</h2>
+      <p>La barre encadrée de <b>B</b>, au-dessus de la barre d'action. Le recul de <b>D</b> : la part perdue éclate en éclats ambre, un éclat de recul par coup, sans plafond, la barre s'arrête à 0 s. Pas de ligne GCD sous la barre : le GCD se lit sur le bouton.</p>
+      <p>Spec de construction : <code>Agentic Documentation/ui/cast-bar-spec.md</code>.</p>
+    </section>
+    <section>
+      <h2>Les états</h2>
+      <ul>
+        <li><span class="tag c">Incantation</span>remplissage cyan, étincelle, « 0.6 / 1.75 ».</li>
+        <li><span class="tag p">Recul</span>la barre recule d'un coup, la part perdue clignote ambre puis éclate ; cadre ambre 0.45 s ; « −1.5 s » (ou moins si le plancher à 0 s a coupé).</li>
+        <li><span class="tag i">Interrompu</span>(étourdi) rouge, cadre rouge, « Interrupted » ; 1 s puis fondu.</li>
+        <li><span class="tag x">Annulé</span>(bouger, sauter) gris, cadre inchangé, « Cancelled » discret.</li>
+        <li><span class="tag s">Réussi</span>flash blanc-cyan 0.25 s, fondu 0.3 s.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Le bouton Deathbolt (touche 3)</h2>
+      <p>Balayage du GCD dans le sens horaire, parti au début du cast. Liseré cyan pendant le cast. <b>Sort en file</b> : liseré or qui pulse quand on appuie juste avant la fin du cast ou du GCD ; le sort part tout seul à la fin. La touche affichée vient de l'assignation courante.</p>
+      <p>La fenêtre de file de cette maquette (0.4 s) est une valeur de démo : la vraie vient du composant d'incantation.</p>
+    </section>
+    <section>
+      <h2>Placeholders</h2>
+      <p>Barre de PV (v1, en attendant la manche « cadre HUD » avec Esprit et Âmes), barre d'action de 12 cases (la vraie en aura 18). Les dégâts reçus dans la démo sont fictifs.</p>
+    </section>
+  </div>
+</div>
+<script>
+window.DT_CFG = { queueWindow: 0.4, scen: [[0.3, "cast"], [1.9, "hit"], [2.6, "hit"], [4.1, "cast"], [6.9, "cast"], [7.6, "stun"], [9.4, "cast"], [10.0, "move"], [11.5, "cast"], [14.8, "loop"]] };
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const cb = $("cb"), fill = $("fill"), spark = $("spark"), flash = $("flash"), name = $("name"), time = $("time"), delta = $("delta"), slot = $("slotDb"), layer = $("shards");
+  const W = 546, POOL = 24, BLOCKS = 4;
+  const shards = [], blocks = [];
+  for (let i = 0; i < POOL; i++) { const d = document.createElement("div"); d.className = "sh"; layer.appendChild(d); shards.push(d); }
+  for (let i = 0; i < BLOCKS; i++) { const d = document.createElement("div"); d.className = "blk"; layer.appendChild(d); blocks.push(d); }
+  const rnd = (k) => { const x = Math.sin(k * 12.9898) * 43758.5453; return x - Math.floor(x); };
+  /* HP demo: each hit costs a fake 85 HP; ivory trail holds 0.35 s then drains 0.45 s */
+  const hpFill = $("hpFill"), hpTrail = $("hpTrail"), hpVal = $("hpVal");
+  const seen = new Set(); let hp = 1000, trailFrom = 1000, hitAt = -99;
+  window.DT_RENDER = function (v) {
+    const D = window.DT, casting = v.state === "casting", T = v.castTime;
+    cb.dataset.state = v.state;
+    let op = 0;
+    if (casting) op = 1;
+    else if (v.state === "success") op = 1 - D.clamp((v.sinceEnd - 0.12) / 0.3, 0, 1);
+    else if (v.state !== "idle") op = 1 - D.clamp((v.sinceEnd - 1.0) / 0.35, 0, 1);
+    cb.style.opacity = op;
+    const p = casting ? v.progress : v.endProg;
+    fill.style.width = (p * 100) + "%";
+    spark.style.left = (p * 100) + "%"; spark.style.opacity = casting ? 1 : 0;
+    if (casting) { name.textContent = v.spell; time.textContent = v.elapsed.toFixed(1) + " / " + T.toFixed(2); }
+    else if (v.state === "interrupted") { name.textContent = "Interrupted"; time.textContent = ""; }
+    else if (v.state === "cancelled") { name.textContent = "Cancelled"; time.textContent = ""; }
+    else { name.textContent = v.spell; time.textContent = T.toFixed(2) + " / " + T.toFixed(2); }
+    flash.style.opacity = v.sinceSuccess >= 0 && v.sinceSuccess < 0.25 ? 0.85 * (1 - v.sinceSuccess / 0.25) : 0;
+    /* shards: one burst per logged hit, all independent */
+    let si = 0, bi = 0, last = null;
+    v.log.forEach((h, n) => {
+      const age = v.t - h.at; last = h;
+      if (age < 0 || age > 0.7) return;
+      const x0 = (h.to / T) * W, x1 = (h.from / T) * W, lost = x1 - x0;
+      if (lost < 1) return;
+      if (age < 0.08 && bi < BLOCKS) { const b = blocks[bi++]; b.style.left = x0 + "px"; b.style.width = lost + "px"; b.style.opacity = 1; }
+      if (age >= 0.08) {
+        const N = Math.max(3, Math.min(12, Math.round(lost / 40))), k = (age - 0.08) / 0.62, e = D.ease(k);
+        for (let i = 0; i < N && si < POOL; i++) {
+          const s = shards[si++], u = (i + 0.5) / N - 0.5, seed = h.at * 100 + i;
+          const x = x0 + lost * (i + 0.5) / N + (u * 56 + (rnd(seed) - 0.5) * 12) * e;
+          const y = -(90 + rnd(seed + 7) * 30) * e;
+          const r = (u * 160 + (rnd(seed + 3) - 0.5) * 30) * e;
+          s.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + r.toFixed(1) + "deg) scale(" + (1 - 0.4 * e).toFixed(3) + ")";
+          s.style.opacity = k < 0.15 ? 1 : (1 - (k - 0.15) / 0.85).toFixed(3);
+        }
+      }
+      if (!seen.has(h.at)) { seen.add(h.at); trailFrom = Math.max(hp, trailFrom); hp = hp - 85 < 300 ? 1000 : hp - 85; hitAt = h.at; }
+    });
+    for (; si < POOL; si++) shards[si].style.opacity = 0;
+    for (; bi < BLOCKS; bi++) blocks[bi].style.opacity = 0;
+    const lastAge = last ? v.t - last.at : 99;
+    cb.classList.toggle("is-push", casting && lastAge < 0.45);
+    const lostS = last ? last.from - last.to : 0;
+    const da = last && lostS > 0.001 && lastAge < 0.7 ? 1 - lastAge / 0.7 : 0;
+    delta.textContent = "−" + lostS.toFixed(1) + " s";
+    delta.style.opacity = da; delta.style.transform = "translateY(" + (-(1 - da) * 16) + "px)";
+    /* HP v1 */
+    const ta = v.t - hitAt, trail = hp + (trailFrom - hp) * (1 - D.clamp((ta - 0.35) / 0.45, 0, 1));
+    if (ta > 0.8) trailFrom = hp;
+    hpFill.style.width = (hp / 10) + "%"; hpTrail.style.width = (Math.max(hp, trail) / 10) + "%"; hpVal.textContent = hp + " / 1000";
+    /* Deathbolt button: GCD swipe, cast ring, queued ring */
+    D.swipe(slot, v);
+    slot.classList.toggle("is-queued", !!v.queued);
+  };
+})();
+</script>
+<script>
+/* Cast simulator for the mockups. Rules from canon.md only:
+   Deathbolt 1.75 s cast, 1 s GCD, a hit pushes the cast back 1.5 s,
+   only a stun interrupts, moving cancels a cast (plan.md: "move cancel").
+   Assumptions to confirm with the designer (listed on the page):
+   - the GCD starts when the cast starts (WoW convention);
+   - pushback cannot go below 0 s of progress, and has no limit per cast. */
+(function () {
+  /* queueWindow > 0 turns on the WoW-style spell queue (the validated page only; demo value) */
+  const CFG = Object.assign({ castTime: 1.75, gcd: 1.0, pushback: 1.5, spell: "Deathbolt", endHold: 1.4, queueWindow: 0 }, window.DT_CFG || {});
+  const S = { t: 0, state: "idle", elapsed: 0, gcdStart: -99, push: null, endAt: -99, endProg: 0, pushes: 0, queued: false, log: [] };
+  let speed = 1, auto = true, autoT = 0, autoIdx = 0, last = performance.now();
+  const SCEN = CFG.scen || [[0.3, "cast"], [1.95, "hit"], [5.2, "cast"], [6.2, "stun"], [8.0, "cast"], [8.7, "move"], [10.0, "cast"], [13.6, "loop"]];
+
+  function gcdLeft() { return Math.max(0, CFG.gcd - (S.t - S.gcdStart)); }
+  function end(kind) { S.state = kind; S.endAt = S.t; S.endProg = S.elapsed / CFG.castTime; if (kind === "success") S.lastSuccess = S.t; }
+  const A = {
+    cast() {
+      if (S.state === "casting") { if (CFG.queueWindow && CFG.castTime - S.elapsed <= CFG.queueWindow) S.queued = true; return; }
+      const g = gcdLeft(); if (g > 0) { if (CFG.queueWindow && g <= CFG.queueWindow) S.queued = true; return; }
+      S.queued = false; S.state = "casting"; S.elapsed = 0; S.gcdStart = S.t; S.push = null; S.pushes = 0; S.log = []; },
+    hit() { if (S.state !== "casting") return; const from = S.elapsed; S.elapsed = Math.max(0, from - CFG.pushback); S.push = { at: S.t, from, to: S.elapsed }; S.log.push(S.push); S.pushes++; },
+    stun() { if (S.state === "casting") end("interrupted"); S.queued = false; },
+    move() { if (S.state === "casting") end("cancelled"); S.queued = false; }
+  };
+  const FREEZE = {
+    casting() { S.lastSuccess = -99; S.state = "casting"; S.elapsed = 0.62; S.gcdStart = S.t - 0.62; S.push = null; S.pushes = 0; S.log = []; S.queued = false; },
+    pushback() { S.lastSuccess = -99; S.state = "casting"; S.push = { at: S.t - 0.1, from: 1.62, to: 0.12 }; S.elapsed = 0.22; S.gcdStart = S.t - 5; S.pushes = 1; S.log = [S.push]; S.queued = false; },
+    interrupted() { S.lastSuccess = -99; S.state = "interrupted"; S.endAt = S.t - 0.25; S.endProg = 0.58; S.elapsed = 1.02; S.gcdStart = S.t - 5; S.push = null; S.queued = false; },
+    success() { S.state = "success"; S.endAt = S.t - 0.12; S.lastSuccess = S.t - 0.12; S.endProg = 1; S.elapsed = CFG.castTime; S.gcdStart = S.t - 5; S.push = null; S.queued = false; },
+    cancelled() { S.lastSuccess = -99; S.state = "cancelled"; S.endAt = S.t - 0.25; S.endProg = 0.35; S.elapsed = 0.61; S.gcdStart = S.t - 5; S.push = null; S.queued = false; },
+    queued() { S.lastSuccess = -99; S.state = "casting"; S.elapsed = 1.5; S.gcdStart = S.t - 5; S.push = null; S.pushes = 0; S.log = []; S.queued = true; },
+    pushback2() { S.lastSuccess = -99; S.state = "casting"; S.push = { at: S.t - 0.12, from: 0.95, to: 0 }; S.elapsed = 0.12; S.gcdStart = S.t - 5; S.pushes = 2; S.log = [{ at: S.t - 0.4, from: 1.62, to: 0.12 }, S.push]; }
+  };
+
+  function step(dt) {
+    S.t += dt;
+    if (S.state === "casting") {
+      S.elapsed += dt;
+      if (S.elapsed >= CFG.castTime) { S.elapsed = CFG.castTime; end("success"); }
+    } else if (S.state !== "idle" && S.t - S.endAt > CFG.endHold) { S.state = "idle"; }
+    if (S.queued && S.state !== "casting" && gcdLeft() <= 0) A.cast();
+    if (auto) {
+      autoT += dt;
+      while (autoIdx < SCEN.length && autoT >= SCEN[autoIdx][0]) {
+        const a = SCEN[autoIdx][1];
+        if (a === "loop") { autoT = 0; autoIdx = 0; break; }
+        A[a](); autoIdx++;
+      }
+    }
+  }
+  function view() {
+    const g = gcdLeft();
+    return {
+      state: S.state, spell: CFG.spell, castTime: CFG.castTime, elapsed: S.elapsed,
+      progress: Math.min(1, S.elapsed / CFG.castTime), remaining: Math.max(0, CFG.castTime - S.elapsed),
+      sincePush: S.push ? S.t - S.push.at : Infinity,
+      pushFrom: S.push ? S.push.from / CFG.castTime : 0, pushTo: S.push ? S.push.to / CFG.castTime : 0,
+      pushback: CFG.pushback, pushes: S.pushes, sinceEnd: S.t - S.endAt, endProg: S.endProg,
+      gcdLeft: g, gcdFrac: g / CFG.gcd, gcd: CFG.gcd, t: S.t, queued: S.queued, log: S.log, sinceSuccess: S.t - (S.lastSuccess === undefined ? -99 : S.lastSuccess)
+    };
+  }
+
+  /* helpers shared by the mockups */
+  window.DT = {
+    clamp: (x, a, b) => Math.max(a, Math.min(b, x)),
+    ease: (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3),
+    fmt: (x) => x.toFixed(1),
+    swipe(slotEl, v) {
+      const sw = slotEl.querySelector(".swipe"), hand = slotEl.querySelector(".hand");
+      sw.style.setProperty("--g", v.gcdFrac.toFixed(4));
+      if (hand) { hand.style.opacity = v.gcdFrac > 0 ? 1 : 0; hand.style.transform = "rotate(" + ((1 - v.gcdFrac) * 360).toFixed(1) + "deg)"; }
+      slotEl.classList.toggle("is-casting", v.state === "casting");
+    }
+  };
+
+  const frame = document.getElementById("frame"), wrap = document.getElementById("stageWrap");
+  function fit() { const k = wrap.clientWidth / 1920; frame.style.transform = "scale(" + k + ")"; wrap.style.height = (1080 * k) + "px"; }
+  window.addEventListener("resize", fit); fit();
+
+  const btnAuto = document.getElementById("btnAuto"), btnSlow = document.getElementById("btnSlow"), btnBusy = document.getElementById("btnBusy"), readout = document.getElementById("readout");
+  function setAuto(on) { auto = on; if (on) { autoT = 0; autoIdx = 0; S.state = "idle"; S.queued = false; S.log = []; if (speed === 0) speed = 1; } btnAuto.setAttribute("aria-pressed", String(on)); }
+  btnAuto.addEventListener("click", () => setAuto(!auto || speed === 0));
+  btnSlow.addEventListener("click", () => { const slow = speed !== 0.25; speed = slow ? 0.25 : 1; btnSlow.setAttribute("aria-pressed", String(slow)); });
+  btnBusy.addEventListener("click", () => { const on = !frame.classList.contains("is-busy"); frame.classList.toggle("is-busy", on); btnBusy.setAttribute("aria-pressed", String(on)); });
+  document.querySelectorAll("[data-freeze]").forEach((b) => b.addEventListener("click", () => {
+    setAuto(false); FREEZE[b.dataset.freeze](); speed = 0; btnSlow.setAttribute("aria-pressed", "false");
+  }));
+  function play(a) { setAuto(false); if (speed === 0) speed = 1; A[a](); }
+  document.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", () => play(b.dataset.act)));
+  window.addEventListener("keydown", (e) => {
+    const k = { "1": "cast", "3": "cast", h: "hit", s: "stun", z: "move", w: "move" }[e.key.toLowerCase()];
+    if (k) { play(k); e.preventDefault(); }
+  });
+
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000) * speed; last = now;
+    step(dt);
+    const v = view();
+    if (window.DT_RENDER) window.DT_RENDER(v);
+    readout.textContent = (speed === 0 ? "figé · " : "") + "état : " + v.state + " · GCD " + v.gcdLeft.toFixed(2) + " s";
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

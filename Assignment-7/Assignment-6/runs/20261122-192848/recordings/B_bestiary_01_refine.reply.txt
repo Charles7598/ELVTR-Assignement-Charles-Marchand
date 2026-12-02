@@ -1,0 +1,90 @@
+```json
+{
+ "items": [
+  {
+   "id": "guard",
+   "type": "Guard",
+   "people": "Human",
+   "enemy": "A human footman with a sword in the right hand and a round shield on the left forearm, in warm steel and tan leather under burnt-orange and ivory cloth; even an Ace shows his rank only on his health bar, never on his body. From time to time he raises his shield and plants his feet, turning only slowly to follow you, so his flank is open to anyone fast enough to reach it. You cannot move while you cast, so every spell you aim at him is a commitment.",
+   "raised": "When he falls, your cursed arm decides his fate: aim at his corpse and its widget shows his name, his rank and the stat grades hidden in him, a mix no other Guard shares, then Raise him or Reap him to fuel your spells. Raised, the Guard is grey slate and corpse-pale skin, cyan light leaking through the gaps of his armour, his rank aura dominating that palette, and he fights as he did in life, sometimes lifting his shield to stand still behind it. Placed in a golden slot, he lends you Guard, a short moment of damage reduction.",
+   "example_name": "Konrad"
+  },
+  {
+   "id": "mage",
+   "type": "Mage",
+   "people": "Dragonkin",
+   "enemy": "A dragonkin caster, one of the born wielders of magic, with a blue-and-white scaled dragon head and hands, a navy and cream robe and a staff topped with a blue crystal; he keeps his distance and fires arcane bolts. Now and then he begins a long charged spell that hits for massive damage and stuns whatever it strikes, and since you cannot move while casting, trading casts with him is a commitment. He always turns his magic on whoever he sees as the biggest threat.",
+   "raised": "Aim your cursed arm at his corpse and its widget shows his name, his rank and the stat grades he hid in life, which make him unlike any other Mage; then Raise him or Reap him to fuel your spells. Raised, the Mage keeps casting, but his warm colours are drained to ashen blue-grey and his magic burns with the same cyan as your arm, under a rank aura that dominates his palette. He still throws arcane bolts from the back line and still charges his long stunning spell, now aimed at your enemies' biggest threat.",
+   "example_name": "Corvin"
+  },
+  {
+   "id": "rogue",
+   "type": "Rogue",
+   "people": "Human",
+   "enemy": "A human fighter with two sabres, fast and deadly but less sturdy than a Guard, who skips the common soldiers and goes after you and the elites first. After a one-second windup, she dashes straight through the ranks to reach her target. Start a cast as she winds up and you cannot move until it is done.",
+   "raised": "Over her corpse, the widget your cursed arm opens shows her name, her rank and the stat grades hidden in her, hers alone, and you choose to Raise her or Reap her to fuel your spells. Raised, the Rogue is a slim figure of slate and corpse-pale skin, cyan light running along her twin sabres, her rank aura dominating that palette. She fights as she always did: a brief windup, then a dash through the crowd to strike the most valuable targets she can reach.",
+   "example_name": "Ximena"
+  },
+  {
+   "id": "tank",
+   "type": "Tank",
+   "people": "Bull warrior",
+   "enemy": "A bull warrior, bull head and horns rising through his helm, in heavy spiked grey plate with a torn red cape and tabard, a curved tower shield bearing a red dragon emblem and a sword with glowing red veins, standing on hooves. Slow and enormously tough, he is a crushing threat to any human in reach; his race resists magic strongly, and nothing can stun him. He holds the line, and every cast you aim at him keeps you standing still in front of it.",
+   "raised": "His corpse is a decision: once its widget has shown his name, his rank and the stat grades hidden in him, a mix no other Tank shares, your cursed arm can Raise him or Reap him to fuel your spells. Raised, the Tank is a wall of grey slate and dead pale hide, cyan light glowing at the joints of his armour, his rank aura dominating that palette, holding the line for you just as he held it against you. Placed in a golden slot, he lends you Taunt: every enemy nearby, Rogues included, turns on him.",
+   "example_name": "Bjorn"
+  },
+  {
+   "id": "blademaster",
+   "type": "Blademaster",
+   "people": "Human",
+   "enemy": "An elite human swordsman in dark ornate plate, closed helm, white fur collar and tattered cloak, with a two-handed greatsword: sturdy, hard-hitting and quicker than he looks. His gear gives him a little magic, and he has trained it to its full potential; even a General shows his rank only on his health bar. After a visible windup he parries, sending the damage back and stunning the attacker, and once you start a cast you cannot step out of his reach.",
+   "raised": "Aim your cursed arm at his corpse and its widget shows his name, his rank and the stat grades he hid in life, which make him unlike any other Blademaster; then Raise him or Reap him to fuel your spells. Raised, the Blademaster is slate and corpse-pale, his greatsword edged with cyan, his rank aura dominating that palette, and he keeps the discipline that made him dangerous, including the visible windup before each parry. Placed in a golden slot, he lends you Parry, which sends an attack back at twice its damage.",
+   "example_name": "Lorenzo"
+  },
+  {
+   "id": "berserker",
+   "type": "Berserker",
+   "people": "Bull warrior",
+   "enemy": "A bull warrior driven by frenzy, a massive black bull-headed brute with huge horns, glowing red runes, a bull skull at the belt, a torn red loincloth and hooves, swinging a double-bladed axe; he is resistant to magic and impossible to stun. He leaps onto his target, then spins into Whirlwind, a quick, brutal sweep that cuts everything around him, and a cast you have started will not let you move clear of it. Against humans he is pure devastation.",
+   "raised": "Fallen, he is a decision for your cursed arm: his corpse widget shows his name, his rank and the stat grades hidden in him, a mix no other Berserker shares, and you Raise him or Reap him to fuel your spells. Raised, the Berserker keeps his fury but loses his colour: grey hide, slate armour, cyan light pulsing through him, his rank aura dominating it all. He still leaps into the thick of the fight and still spins his short Whirlwind, now tearing through your enemies' ranks.",
+   "example_name": "Ragnar"
+  }
+ ],
+ "changes": [
+  {"item": "tank", "rule": "SET-04", "what": "Removed 'your spells break against him before they break through'; magic resistance stays lore only."},
+  {"item": "mage", "rule": "CHR-10", "what": "Example name Isolde replaced by Corvin, from mob-names.csv."},
+  {"item": "rogue", "rule": "CHR-10", "what": "Example name Lucia replaced by Ximena, from mob-names.csv."},
+  {"item": "guard", "rule": "TON-02", "what": "Added the Raise-or-Reap corpse choice by the cursed arm and the cast commitment (cannot move while casting)."},
+  {"item": "mage", "rule": "TON-02", "what": "Added the Raise-or-Reap choice through the cursed arm and the cast commitment."},
+  {"item": "rogue", "rule": "TON-02", "what": "Added the Raise-or-Reap choice through the cursed arm and the cast commitment against her windup."},
+  {"item": "tank", "rule": "TON-02", "what": "Added the Raise-or-Reap choice through the cursed arm and the cast commitment."},
+  {"item": "blademaster", "rule": "TON-02", "what": "Added the Raise-or-Reap choice through the cursed arm and the cast commitment."},
+  {"item": "berserker", "rule": "TON-02", "what": "Added the Raise-or-Reap choice through the cursed arm and the cast commitment."},
+  {"item": "guard", "rule": "TON-03", "what": "Added anchors: the Ace rank on the health bar, the cursed arm, Raise/Reap."},
+  {"item": "blademaster", "rule": "TON-03", "what": "Added anchors: the General rank on the health bar, the cursed arm, Raise/Reap."},
+  {"item": "mage", "rule": "TON-03", "what": "Made the enemy text specific with the draconic look and the Raise/Reap choice."},
+  {"item": "rogue", "rule": "TON-03", "what": "Made the text specific with the sabres, the cursed arm and the Raise/Reap choice."},
+  {"item": "tank", "rule": "TON-03", "what": "Made the enemy text specific with the bull-warrior look and hooves."},
+  {"item": "berserker", "rule": "TON-03", "what": "Made the enemy text specific with the bull-warrior look and hooves."},
+  {"item": "guard", "rule": "SET-07", "what": "Added hidden stat grades shown on the corpse widget and his unique mix."},
+  {"item": "mage", "rule": "SET-07", "what": "Added hidden stat grades shown on the corpse widget and his uniqueness."},
+  {"item": "rogue", "rule": "SET-07", "what": "Added hidden stat grades shown on the corpse widget and her uniqueness."},
+  {"item": "tank", "rule": "SET-07", "what": "Added hidden stat grades shown on the corpse widget and his uniqueness."},
+  {"item": "blademaster", "rule": "SET-07", "what": "Added hidden stat grades shown on the corpse widget and his uniqueness."},
+  {"item": "berserker", "rule": "SET-07", "what": "Added hidden stat grades shown on the corpse widget and his uniqueness."},
+  {"item": "guard", "rule": "CHR-08", "what": "Sword in the right hand, round shield on the left forearm."},
+  {"item": "rogue", "rule": "CHR-08", "what": "Blades named as sabres (enemy and raised)."},
+  {"item": "tank", "rule": "CHR-08", "what": "Added bull head and horns, spiked grey plate, torn red cape and tabard, curved tower shield with red dragon emblem, red-veined sword, hooves."},
+  {"item": "blademaster", "rule": "CHR-08", "what": "Added dark ornate plate, closed helm, white fur collar, tattered cloak, two-handed greatsword."},
+  {"item": "mage", "rule": "CHR-08", "what": "Added blue-and-white scaled dragon head and hands, navy and cream robe, blue-crystal staff."},
+  {"item": "berserker", "rule": "CHR-08", "what": "Added black bull-headed brute, huge horns, double-bladed axe, red runes, bull skull at the belt, torn red loincloth, hooves."},
+  {"item": "berserker", "rule": "PAL-03", "what": "'ashen steel' replaced by 'slate armour'."},
+  {"item": "guard", "rule": "PAL-07", "what": "Raised rank aura now dominates the summon palette."},
+  {"item": "mage", "rule": "PAL-07", "what": "Raised rank aura now dominates the summon palette."},
+  {"item": "rogue", "rule": "PAL-07", "what": "Raised rank aura now dominates the summon palette."},
+  {"item": "tank", "rule": "PAL-07", "what": "Raised rank aura now dominates the summon palette."},
+  {"item": "blademaster", "rule": "PAL-07", "what": "Raised rank aura now dominates the summon palette."},
+  {"item": "berserker", "rule": "PAL-07", "what": "Raised rank aura now dominates the summon palette."}
+ ]
+}
+```

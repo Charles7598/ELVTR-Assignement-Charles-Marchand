@@ -1,0 +1,121 @@
+```json
+{
+ "items": [
+  {
+   "id": "deathbolt",
+   "name": "Deathbolt",
+   "cast": "1.5 s cast",
+   "text": "Hurl a cyan-turquoise bolt of dark magic from your spectral arm toward the point you aim at. Generates 1 Soul. Cannot be cast while moving."
+  },
+  {
+   "id": "unholy_impale",
+   "name": "Unholy Impale",
+   "cast": "2 s cast",
+   "text": "Your arm forms a cyan-turquoise spear in the air to the right of the crosshair and hurls it at the target you aim at, sinking half its length in; it stays 10 s, then shrinks away. Spends 3 Souls. Cannot be cast while moving."
+  },
+  {
+   "id": "splinters",
+   "name": "Splinters",
+   "cast": "Instant, 2 charges (5 s recharge each)",
+   "text": "Your arm bursts tombstone shards of cut stone, wrapped in cyan-turquoise light, from almost one point at your torso. They fan out over a 30° cone 40 m long and hit every enemy inside, even right next to you, for light damage. Generates 1 Soul. Castable while moving."
+  },
+  {
+   "id": "raw_nova",
+   "name": "Raw Nova",
+   "cast": "2 s cast",
+   "text": "Your arm draws a circle on the ground that follows your aim, with a thick cyan-turquoise outline and dark-magic runes inside, then detonates it, damaging every enemy inside. Spends 3 Souls. Cannot be cast while moving."
+  },
+  {
+   "id": "grasp",
+   "name": "Grasp",
+   "cast": "Castable while moving",
+   "text": "Your cursed arm calls ghostly hands out of a ground circle you choose: 3 pairs of dark arms with glowing cyan outlines grab each enemy inside, dealing low damage and rooting it for 4 s. Castable while moving."
+  },
+  {
+   "id": "swap",
+   "name": "Swap",
+   "cast": "Instant, 15 s cooldown",
+   "text": "Aim at one of your soldiers within 30 m: a thread runs from your arm to it, then you both sink into dark smoke with cyan edges and trade places in a flash."
+  },
+  {
+   "id": "frenzy",
+   "name": "Frenzy",
+   "cast": "Instant, 60 s cooldown",
+   "text": "At a flick of your arm, a cyan wave rolls out from your feet and every standing soldier lights up over a red rune circle as it reaches him. For 10 s, each soldier deals +30% damage and swings 30% faster. Castable while moving."
+  },
+  {
+   "id": "hunger",
+   "name": "Hunger",
+   "cast": "Instant, 10 s cooldown",
+   "text": "Your arm snaps a detailed cyan jaw of fangs shut on one of your own soldiers. Its smoke, in its rank's aura colours, flies in 3 wisps into your chest and heals you for its remaining HP, up to 30% of your max HP for a Shadow, 40% for an Asset, 50% for an Ace and 60% for a General, so choose which soldier is worth sacrificing. The soldier falls as a corpse and can be revived for 60% of its raise cost. Castable while moving; Chosen cannot be eaten."
+  },
+  {
+   "id": "rot",
+   "name": "Rot",
+   "cast": "Instant",
+   "text": "Your arm sends a cyan thread to the enemy you point at, and branching veins spread over its whole body: it takes 12 damage every 1 s for 10 s, up to 40 m away. Recasting on a cursed enemy refreshes the curse to 10 s without stacking, and several enemies can be cursed at once. Generates no Souls. Castable while moving."
+  },
+  {
+   "id": "power_of_below",
+   "name": "Power of Below",
+   "cast": "Self, lasts 15 s, 120 s cooldown",
+   "text": "Dark power from below surges through your glowing cyan arm. The global cooldown drops to 0.75 s, cast times are halved, Splinters charges recharge in 3 s, and Unholy Impale and Raw Nova become instant, so you can cast them while moving."
+  },
+  {
+   "id": "raise",
+   "name": "Raise",
+   "cast": "Cast time; stand close to the corpse",
+   "text": "Your arm lifts a corpse in smoke swirling toward the sky; it levitates for 2 s as its material changes and the summon aura appears, then drops and stands as a soldier in a light mist, taking one army slot. Costs 20 to 180 Spirit by rank and grades: Shadow 50, Asset 75, Ace 110, General 150, +10 per S grade and -10 per B grade. Every corpse is a decision: raise it only if the soldier is worth keeping, or reap it for power."
+  },
+  {
+   "id": "reap",
+   "name": "Reap",
+   "cast": "Instant (Spirit) or 2 s cast (HP), no global cooldown",
+   "text": "Your arm consumes a corpse for a 10 s buff. Left click restores 5 Spirit instantly; right click heals you for 20% of your max HP after a 2 s cast, standing close and still. Generates no Souls. Every corpse is a decision: reap it for power, or raise it into a soldier."
+  }
+ ],
+ "changes": [
+  {"item": "deathbolt", "rule": "SPL-12", "what": "Cast time corrected from 1.75 s to the canon 1.5 s."},
+  {"item": "deathbolt", "rule": "SPL-02", "what": "The bolt is now cyan-turquoise and leaves the arm toward the aim point."},
+  {"item": "unholy_impale", "rule": "SPL-03", "what": "Replaced the spike driven through the target with the canon spear forming above the arm, right of the crosshair, sinking half its length in, staying 10 s, then shrinking."},
+  {"item": "unholy_impale", "rule": "SET-04", "what": "Removed the unsourced 5% free-cast proc."},
+  {"item": "unholy_impale", "rule": "SPL-02", "what": "The spear comes from the arm and is cyan-turquoise."},
+  {"item": "unholy_impale", "rule": "CHR-04", "what": "Put the arm in focus."},
+  {"item": "splinters", "rule": "SPL-04", "what": "Bone shards replaced by cut-stone tombstone shards bursting from almost one point at the torso and fanning over the 30° cone."},
+  {"item": "splinters", "rule": "SET-04", "what": "Removed the unsourced 10% free-charge and double-damage proc."},
+  {"item": "splinters", "rule": "SPL-02", "what": "Shards are wrapped in cyan-turquoise light and burst from the arm."},
+  {"item": "splinters", "rule": "CHR-04", "what": "Put the arm in focus."},
+  {"item": "splinters", "rule": "TON-03", "what": "Added Dark Touch anchors (arm, cyan-turquoise, tombstone shards) and removed generic proc text."},
+  {"item": "raw_nova", "rule": "SPL-09", "what": "Added the ground circle following the aim, the thick cyan-turquoise outline and the dark-magic runes."},
+  {"item": "raw_nova", "rule": "SPL-02", "what": "The circle is drawn by the arm in cyan-turquoise."},
+  {"item": "raw_nova", "rule": "CHR-04", "what": "Put the arm in focus."},
+  {"item": "raw_nova", "rule": "TON-03", "what": "Added anchors (arm, cyan, runes)."},
+  {"item": "grasp", "rule": "SPL-09", "what": "Added 3 pairs of dark arms with glowing outlines, 4 s root and low damage."},
+  {"item": "grasp", "rule": "CHR-04", "what": "Put the cursed arm in focus."},
+  {"item": "grasp", "rule": "TON-03", "what": "Added anchors (cursed arm, cyan glow, ghostly hands)."},
+  {"item": "swap", "rule": "CHR-04", "what": "The thread now runs from the arm to the soldier."},
+  {"item": "swap", "rule": "TON-03", "what": "Added anchors (arm, cyan-edged smoke, soldiers) and the canon look; replaced TBD cast line with the validated instant, 15 s cooldown, 30 m range."},
+  {"item": "frenzy", "rule": "CHR-04", "what": "Put the arm in focus."},
+  {"item": "frenzy", "rule": "TON-03", "what": "Added anchors (arm, cyan wave, red rune circle) and the canon numbers: +30%, 10 s; replaced TBD cast line with instant, 60 s cooldown."},
+  {"item": "hunger", "rule": "SPL-07", "what": "Replaced grabbing and devouring with the cyan 3D jaw bite and the soldier's smoke flying in 3 wisps into the chest."},
+  {"item": "hunger", "rule": "TON-02", "what": "Added the decision of which soldier is worth sacrificing."},
+  {"item": "hunger", "rule": "SET-07", "what": "Tied the heal to rank and to choosing which soldier to sacrifice."},
+  {"item": "hunger", "rule": "TON-03", "what": "Added anchors (cyan jaw, rank aura colours, Shadow/Asset/Ace/General)."},
+  {"item": "rot", "rule": "SPL-02", "what": "A cyan thread now leaves the arm toward the pointed enemy."},
+  {"item": "rot", "rule": "CHR-04", "what": "Put the arm in focus."},
+  {"item": "rot", "rule": "TON-03", "what": "Added anchors (cyan thread, branching veins) and the canon numbers: 12 per tick, 40 m."},
+  {"item": "power_of_below", "rule": "SPL-12", "what": "Removed the wrong '0.875 s' Deathbolt cast time, which is not in the canon."},
+  {"item": "power_of_below", "rule": "CHR-04", "what": "Put the arm in focus."},
+  {"item": "power_of_below", "rule": "TON-03", "what": "Added anchors (arm glowing cyan, power from below)."},
+  {"item": "raise", "rule": "SPL-06", "what": "Replaced the arm dragging the corpse back with the rise in swirling smoke, the 2 s levitation, the aura and the light mist."},
+  {"item": "raise", "rule": "SET-06", "what": "Framed the corpse as a choice between raising and reaping."},
+  {"item": "raise", "rule": "TON-02", "what": "Added the corpse decision and the soldier worth keeping."},
+  {"item": "raise", "rule": "SET-07", "what": "Added the idea of keeping only soldiers worth keeping."},
+  {"item": "raise", "rule": "TON-03", "what": "Added anchors (swirling smoke, summon aura)."},
+  {"item": "reap", "rule": "SET-04", "what": "Removed the unsourced default buff (heals every soldier for 1% of its HP per second), since the buff is an open variant question."},
+  {"item": "reap", "rule": "SET-06", "what": "Added the choice between reaping and raising a corpse."},
+  {"item": "reap", "rule": "TON-02", "what": "Added the corpse decision and put the arm in focus."},
+  {"item": "reap", "rule": "CHR-04", "what": "The arm now consumes the corpse."}
+ ]
+}
+```

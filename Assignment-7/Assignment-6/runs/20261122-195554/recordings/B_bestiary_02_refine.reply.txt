@@ -1,0 +1,88 @@
+```json
+{
+ "items": [
+  {
+   "id": "guard",
+   "type": "Guard",
+   "people": "Human",
+   "enemy": "A human footman of Cel'ardor, sword in the right hand and round shield on the left forearm, in warm steel and tan leather under a burnt-orange tabard trimmed with ivory cloth. It trades steady blows and punishes a player who stands still to cast, because every cast is a commitment; its rank shows only on its health bar, never on its body. Every so often a Guard raises its shield and stands its ground, turning slowly to keep the shield between itself and the cursed arm's cyan glow.",
+   "raised": "When the cursed arm flares at its strongest, to its own cello motif, and raises the corpse instead of reaping it, the Guard rises slowly in smoke swirling toward the sky and levitates for two seconds while its steel turns slate and ashen blue-grey, its skin corpse-pale, the arm's cyan wakes in its eyes and in the cracks of its armour, and its summon aura appears; then it drops to the ground and stands, keeping a light mist. It fights just as it did in life, sword in hand, shield raised now and then, turning slowly to face the threat; its rank aura, an Asset's purple or a General's deep red, now dominates its palette, while its grades stay hidden. Placed in a golden slot, it lends the player Guard, a brief damage reduction.",
+   "example_name": "Konrad"
+  },
+  {
+   "id": "mage",
+   "type": "Mage",
+   "people": "Dragonkin",
+   "enemy": "A dragonkin caster, of the only people of Cel'ardor able to wield magic: blue-and-white scaled dragon head and hands, a navy-and-cream robe with burnt-orange geometric trims, a staff topped with a blue crystal. Mages hang back from the melee and pelt their biggest threat with arcane bolts; their rank shows only on their health bar, never on their body. Now and then a Mage stops to charge a long spell that deals massive damage and stuns whatever it hits, a stun that can break the cursed arm's cast.",
+   "raised": "When the cursed arm flares at its strongest, to its own cello motif, and raises the corpse instead of reaping it, the Mage rises slowly in smoke swirling toward the sky and levitates for two seconds while its robe fades to ashen blue-grey, its scales to slate and corpse-pale, the arm's cyan wakes in its eyes and veins, and its summon aura appears; then it drops to the ground and stands, keeping a light mist. It still holds back and aims its arcane bolts at the biggest threat, still charges its long stunning spell; its rank aura, a Shadow's pale green or an Ace's black edged in silver, now dominates its palette, while its grades stay hidden. Whatever ability it grants from a golden slot is yet to be decided.",
+   "example_name": "Leandros"
+  },
+  {
+   "id": "rogue",
+   "type": "Rogue",
+   "people": "Human",
+   "enemy": "A human skirmisher of Cel'ardor with dual sabres, faster and deadlier than a Guard but far easier to bring down, its rank shown only on its health bar, never on its body. A Rogue ignores the rank and file and goes straight for the player and the elites, the first to punish a player rooted while the cursed arm casts. After a one-second windup it dashes clean through the normal mobs in its way.",
+   "raised": "When the cursed arm flares at its strongest, to its own cello motif, and raises the corpse instead of reaping it, the Rogue rises slowly in smoke swirling toward the sky and levitates for two seconds while its leathers turn ashen blue-grey, its skin corpse-pale, the arm's cyan wakes in its eyes and veins, and its summon aura appears; then it drops to the ground and stands, keeping a light mist. It strikes as it did in life: a one-second windup, then a dash through the normal mobs to reach the most valuable targets; its rank aura, an Ace's black edged in silver or an Asset's purple, now dominates its palette, while its grades stay hidden. Whatever ability it grants from a golden slot is yet to be decided.",
+   "example_name": "Ingrid"
+  },
+  {
+   "id": "tank",
+   "type": "Tank",
+   "people": "Bull warrior",
+   "enemy": "A bull warrior, bull head and horns jutting through its helm, in heavy spiked plate of warm steel under a torn red cape and a burnt-orange tabard, a curved tower shield with a red dragon emblem on the left forearm, a sword with glowing red veins in the right hand, and cloven hooves: slow, very tough, and crushing against human flesh. Like all its kind it is strongly resistant to magic, a natural counter to mages, and it cannot be stunned; its rank shows only on its health bar, never on its body. It does not charge ahead; it holds the line and hits hard whatever comes within reach, a wall the cursed arm's spells struggle to break.",
+   "raised": "When the cursed arm flares at its strongest, to its own cello motif, and raises the corpse instead of reaping it, the Tank rises slowly in smoke swirling toward the sky and levitates for two seconds while its spiked plates turn slate, its cape and tabard ashen blue-grey, its hide corpse-pale, the arm's cyan wakes in its eyes and in the cracks of its armour, and its summon aura appears; then it drops onto its hooves and stands, keeping a light mist. It still holds the line, slow and unbreakable, and still cannot be stunned; its rank aura, a General's deep red outlined in black or a Shadow's pale green, now dominates its palette, while its grades stay hidden. Placed in a golden slot, it lends the player Taunt, which forces every nearby enemy to focus the Tank, Rogues included, so the player can stand still and commit to a cast.",
+   "example_name": "Bogdan"
+  },
+  {
+   "id": "blademaster",
+   "type": "Blademaster",
+   "people": "Human",
+   "enemy": "An elite human swordsman of Cel'ardor in dark ornate plate, closed helm, white fur collar and tattered cloak, wielding a two-handed greatsword: sturdy, hard-hitting and fairly fast. His gear grants him a sliver of magic, and he has trained that sliver to its full potential; his rank shows only on his health bar, never on his body. Every so often, after a visible windup, he parries: the blow is sent back and the attacker is stunned, the cursed arm's cast broken with it.",
+   "raised": "When the cursed arm flares at its strongest, to its own cello motif, and raises his corpse instead of reaping it, the Blademaster rises slowly in smoke swirling toward the sky and levitates for two seconds while his dark plate dims to slate, his cloak to ashen blue-grey, his skin corpse-pale, the arm's cyan wakes behind his closed helm and in the cracks of his armour, and his summon aura appears; then he drops to the ground and stands, keeping a light mist. He fights as he did in life, heavy and quick, and still parries after the same telling windup, sending damage back and stunning the attacker; his rank aura, an Ace's black edged in silver or a General's deep red, now dominates his palette, while his grades stay hidden. Placed in a golden slot, he lends the player Parry, which sends an attack back at twice the damage.",
+   "example_name": "Alessandro"
+  },
+  {
+   "id": "berserker",
+   "type": "Berserker",
+   "people": "Bull warrior",
+   "enemy": "A frenzied bull warrior who throws itself into melee and cannot be stunned. It leaps onto its target from a distance, then lashes out with a Whirlwind, a quick, brutal spin that hits everything around it. Like all bull warriors, it resists magic and is very dangerous to humans; its rank shows only on its health bar, and once it falls its horned corpse is the first the cursed arm weighs: raise or reap.",
+   "raised": "When the cursed arm flares at its strongest, to its own cello motif, and raises the corpse instead of reaping it, the Berserker rises slowly in smoke swirling toward the sky and levitates for two seconds while its hide and gear drain to corpse-pale and ashen grey, the arm's cyan wakes in its eyes and veins, and its summon aura appears; then it drops onto its hooves and stands, keeping a light mist. It fights with the same frenzy, leaping onto a target, spinning its quick Whirlwind, impossible to stun; its rank aura, a General's deep red or an Asset's purple, now dominates its palette, while its grades stay hidden. Whatever ability it grants from a golden slot is yet to be decided.",
+   "example_name": "Torvald"
+  }
+ ],
+ "changes": [
+  {"item": "guard", "rule": "SPL-06", "what": "Raised sentence 1 now has the slow rise in swirling smoke, 2 s levitation with material change and aura, the drop, the light mist and the raise's cello motif."},
+  {"item": "mage", "rule": "SPL-06", "what": "Raised sentence 1 now has the full raise sequence (smoke, 2 s levitation, aura, drop, light mist, cello motif)."},
+  {"item": "rogue", "rule": "SPL-06", "what": "Raised sentence 1 now has the full raise sequence (smoke, 2 s levitation, aura, drop, light mist, cello motif)."},
+  {"item": "tank", "rule": "SPL-06", "what": "Raised sentence 1 now has the full raise sequence, ending on its hooves with a light mist."},
+  {"item": "blademaster", "rule": "SPL-06", "what": "Raised sentence 1 now has the full raise sequence (smoke, 2 s levitation, aura, drop, light mist, cello motif)."},
+  {"item": "berserker", "rule": "SPL-06", "what": "Raised sentence 1 now has the full raise sequence, ending on its hooves with a light mist."},
+  {"item": "guard", "rule": "CHR-04", "what": "The arm flares at its strongest in the raise, and the living Guard turns its shield against the arm's cyan glow."},
+  {"item": "mage", "rule": "CHR-04", "what": "The arm flares at its strongest in the raise, and the living Mage's stun can break the arm's cast."},
+  {"item": "rogue", "rule": "CHR-04", "what": "The arm flares at its strongest in the raise, and the living Rogue punishes the player while the arm casts."},
+  {"item": "tank", "rule": "CHR-04", "what": "The arm flares at its strongest in the raise, and the living Tank is a wall the arm's spells struggle to break."},
+  {"item": "blademaster", "rule": "CHR-04", "what": "The arm flares at its strongest in the raise, and the living Blademaster's parry stun breaks the arm's cast."},
+  {"item": "berserker", "rule": "CHR-04", "what": "The arm flares at its strongest in the raise, and the living entry ends on the arm weighing its corpse."},
+  {"item": "guard", "rule": "PAL-07", "what": "The living rank shows only on the health bar; the summon's rank aura now dominates its palette."},
+  {"item": "mage", "rule": "PAL-07", "what": "The living rank shows only on the health bar; the summon's rank aura now dominates its palette."},
+  {"item": "rogue", "rule": "PAL-07", "what": "The living rank shows only on the health bar; the summon's rank aura now dominates its palette."},
+  {"item": "tank", "rule": "PAL-07", "what": "The living rank shows only on the health bar; the summon's rank aura now dominates its palette."},
+  {"item": "blademaster", "rule": "PAL-07", "what": "The living rank shows only on the health bar; the summon's rank aura now dominates its palette."},
+  {"item": "berserker", "rule": "PAL-07", "what": "The living rank shows only on the health bar; the summon's rank aura now dominates its palette."},
+  {"item": "guard", "rule": "TON-03", "what": "Added rank names from canon (Asset, General) and the arm's cyan to the living text."},
+  {"item": "mage", "rule": "TON-03", "what": "Added rank names from canon (Shadow, Ace) and the arm's cast to the living text."},
+  {"item": "rogue", "rule": "TON-03", "what": "The living Rogue is now 'of Cel'ardor' and tied to the cursed arm's cast; rank names (Ace, Asset) added."},
+  {"item": "tank", "rule": "TON-03", "what": "Added rank names from canon (General, Shadow) and the cursed arm to the living text."},
+  {"item": "blademaster", "rule": "TON-03", "what": "Added rank names from canon (Ace, General) and the arm's cast to the living text."},
+  {"item": "berserker", "rule": "TON-03", "what": "Added rank names from canon (General, Asset) and the Raise-or-Reap choice to the living text."},
+  {"item": "tank", "rule": "CHR-08", "what": "Living look now has the bull head and horns through the helm, spiked plate, torn red cape, tabard, curved tower shield with red dragon emblem, red-veined sword and hooves."},
+  {"item": "tank", "rule": "PAL-02", "what": "Plate is now warm steel and the tabard burnt orange, so the orange sits on cloth and not on armour."},
+  {"item": "guard", "rule": "TON-02", "what": "The arm-is-the-star pillar is carried by the arm's strongest flare and cello motif in the raise."},
+  {"item": "mage", "rule": "TON-02", "what": "The arm-is-the-star pillar is carried by the raise flare and the living Mage's threat to the arm's cast."},
+  {"item": "rogue", "rule": "TON-02", "what": "The arm-is-the-star pillar is carried by the raise flare and the Rogue punishing the arm's cast."},
+  {"item": "tank", "rule": "TON-02", "what": "The arm-is-the-star pillar is carried by the raise flare and the Tank resisting the arm's spells."},
+  {"item": "blademaster", "rule": "TON-02", "what": "The arm-is-the-star pillar is carried by the raise flare and the parry breaking the arm's cast."},
+  {"item": "berserker", "rule": "TON-02", "what": "The arm-is-the-star pillar is carried by the raise flare and the arm weighing the Berserker's corpse."}
+ ]
+}
+```

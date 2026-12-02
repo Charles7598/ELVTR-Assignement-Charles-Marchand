@@ -1,0 +1,14 @@
+```json
+{"items": [
+  {"id": "tip_01", "text": "Casting is a commitment: most spells cannot be cast while moving. Only a few, like Splinters, let you cast on the move."},
+  {"id": "tip_02", "text": "A hit does not break your cast. It pushes the cast back by 1.5 seconds, and only a stun can interrupt it."},
+  {"id": "tip_03", "text": "There is no dodge. When a foe winds up a heavy attack, stop your cast and step away."},
+  {"id": "tip_04", "text": "Every corpse is a choice. Raise it to grow your army, or Reap it to fuel your power."},
+  {"id": "tip_05", "text": "After pressing Reap, left click to Reap for Spirit instantly. Right click to Reap for HP: a 2-second cast that heals 20% of your max HP."},
+  {"id": "tip_06", "text": "Neither Spirit nor HP regenerates over time. You gain 50 Spirit on entering each section, 5 more with each Reap for Spirit, and you heal with Hunger or by reaping for HP."},
+  {"id": "tip_07", "text": "Souls cap at 6, and each spender costs 3. Spend at the cap, because Souls above 6 are lost."},
+  {"id": "tip_08", "text": "A raised soldier's cost depends on its corpse: a higher rank costs more Spirit, S grades add to the price, and B grades lower it. Check the grades before you Raise."},
+  {"id": "tip_09", "text": "A fallen soldier can be revived for 60% of its raise cost. If you leave the section without reviving it, it is lost, and you cannot go back."},
+  {"id": "tip_10", "text": "Raised soldiers join your collection only if you win the run. If you fall, this run's raises are lost, but your Chosen stay in the collection."}
+]}
+```

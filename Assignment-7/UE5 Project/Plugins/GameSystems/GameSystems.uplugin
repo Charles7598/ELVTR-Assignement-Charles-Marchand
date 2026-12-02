@@ -1,0 +1,36 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1",
+	"FriendlyName": "Game Systems",
+	"Description": "Reusable gameplay systems (casting, aiming, camera rig, health, classic movement, layered character animation) and their UI kit. Data-driven, no game-specific code.",
+	"Category": "Gameplay",
+	"CreatedBy": "",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"Installed": false,
+	"Modules": [
+		{ "Name": "Casting", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "Aiming", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "CameraRig", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "Health", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "Resources", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "UIKit", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "CastingUI", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "ClassicMovement", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "CharacterAnimation", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "Engagement", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "Army", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "StatGrades", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "Variants", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "EffectWarmUp", "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "ClothTools", "Type": "Editor", "LoadingPhase": "Default" },
+		{ "Name": "VfxTweaker", "Type": "Editor", "LoadingPhase": "Default" },
+		{ "Name": "DataTweaker", "Type": "Editor", "LoadingPhase": "Default" }
+	],
+	"Plugins": [
+		{ "Name": "EnhancedInput", "Enabled": true },
+		{ "Name": "IKRig", "Enabled": true },
+		{ "Name": "Niagara", "Enabled": true }
+	]
+}

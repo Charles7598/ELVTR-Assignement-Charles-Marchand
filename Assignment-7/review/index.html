@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Touch Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column of review cards grouped by week, a filter bar on top, a sticky footer that copies the answers. */
+:root{
+  --bg:#f2f4f3; --surface:#ffffff; --ink:#1a1f1e; --muted:#5f6b68; --line:#d9dfdd;
+  --arm:#0b8f84; --arm-soft:#d8f1ee; --warn:#9a5b12; --warn-soft:#f6e9d6; --done:#4b6b3c; --done-soft:#e3eedb;
+  --display:"Cinzel",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#101413; --surface:#181e1d; --ink:#e4ebe9; --muted:#93a19d; --line:#29322f;
+  --arm:#46e0d1; --arm-soft:#15322f; --warn:#e8ad62; --warn-soft:#352816; --done:#9fd18a; --done-soft:#1e2b19; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);padding:28px 16px 120px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.6rem,4vw,2.2rem)}
+h2{font-size:1.1rem;color:var(--muted)}
+h3{font-size:1.05rem}
+.lede{margin:6px 0 0;color:var(--muted);max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar button{font:600 13px var(--body);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--arm);border-color:var(--arm);color:var(--surface)}
+.bar .sp{flex:1}
+.bar select{font:13px var(--body);padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.card.answered{opacity:.75}
+.card.ready{border-color:var(--arm);box-shadow:0 0 0 3px var(--arm-soft)}
+.top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.id{font:600 12px ui-monospace,Consolas,monospace;color:var(--muted)}
+.chip{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.kind{color:var(--arm);border-color:var(--arm)}
+.st-answered{color:var(--done);background:var(--done-soft);border-color:transparent}
+.body{white-space:pre-wrap;margin:0}
+.note{margin:0;padding:8px 10px;border-radius:8px;font-size:14px}
+.note b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.reco{background:var(--arm-soft)}
+.reco b{color:var(--arm)}
+.canon{background:var(--warn-soft)}
+.canon b{color:var(--warn)}
+.blocks{font-size:13px;color:var(--muted);margin:0}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{font-size:13px;color:var(--arm)}
+.embed{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#000}
+.embed iframe{display:block;width:100%;height:560px;border:0;background:#fff}
+.toggle{align-self:flex-start;font:600 12px var(--body);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 10px;color:var(--muted);cursor:pointer}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts label{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.opts label:has(input:checked){border-color:var(--arm);background:var(--arm-soft)}
+.opts input{margin-top:4px}
+.opts .rec{font-size:11px;font-weight:600;color:var(--arm);margin-left:auto;white-space:nowrap}
+textarea{width:100%;min-height:64px;font:14px/1.45 var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.answer-done{margin:0;padding:8px 10px;border-radius:8px;background:var(--done-soft)}
+.answer-done b{color:var(--done)}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px 16px}
+footer .in{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+footer .count{font-weight:600}
+footer .msg{color:var(--muted);font-size:13px}
+footer .sp{flex:1}
+footer button{font:600 14px var(--body);padding:9px 16px;border-radius:8px;border:0;background:var(--arm);color:var(--surface);cursor:pointer}
+footer button.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+#out{display:none;width:100%;min-height:140px;margin-top:8px;font:13px ui-monospace,Consolas,monospace}
+button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--arm);outline-offset:2px}
+.err{background:var(--warn-soft);border:1px solid var(--warn);border-radius:10px;padding:14px 16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Dark Touch Review</h1>
+    <p class="lede">Tout ce que les agents attendent de toi, au même endroit. Réponds dans les cartes, puis « Copier mes réponses » et colle le texte dans Claude Code : le Review Desk distribue chaque réponse au bon agent.</p>
+  </header>
+  <div class="bar" role="toolbar" aria-label="Filtres">
+    <button type="button" data-f="pending" aria-pressed="true">À traiter <span id="n-pending"></span></button>
+    <button type="button" data-f="answered" aria-pressed="false">Répondu <span id="n-answered"></span></button>
+    <button type="button" data-f="all" aria-pressed="false">Tout</button>
+    <span class="sp"></span>
+    <label for="agent" class="msg">Agent</label>
+    <select id="agent"><option value="">Tous</option></select>
+  </div>
+  <main id="list"></main>
+</div>
+<footer>
+  <div class="in">
+    <span class="count" id="ready">0 réponse prête</span>
+    <span class="msg" id="msg">Tes brouillons restent dans ce navigateur jusqu'à l'envoi.</span>
+    <span class="sp"></span>
+    <button type="button" class="ghost" id="clear">Effacer les brouillons envoyés</button>
+    <button type="button" id="copy">Copier mes réponses</button>
+    <textarea id="out" readonly aria-label="Texte à coller dans Claude Code"></textarea>
+  </div>
+</footer>
+<script src="inbox.js"></script>
+<script>
+(function(){
+  var data = window.REVIEW_INBOX;
+  var list = document.getElementById('list');
+  if(!data || !Array.isArray(data.items)){
+    list.innerHTML = '<div class="err"><b>inbox.js introuvable ou invalide.</b><br>Demande au Review Desk de le régénérer : « Review Desk, reconstruis review/inbox.js ».</div>';
+    return;
+  }
+  var KEY = 'dt-review:';
+  var KIND = {choice:'Choix', question:'Question', proposal:'Proposition', validation:'Validation', feedback:'Retour', mockup:'Maquettes'};
+  var filter = 'pending', agentF = '';
+  function load(id){ try{ return JSON.parse(localStorage.getItem(KEY+id)||'null') || {opt:[],text:''}; }catch(e){ return {opt:[],text:''}; } }
+  function save(id,v){ try{ localStorage.setItem(KEY+id, JSON.stringify(v)); }catch(e){} }
+  function drop(id){ try{ localStorage.removeItem(KEY+id); }catch(e){} }
+  function hasDraft(d){ return d && ((d.opt && d.opt.length) || (d.text && d.text.trim())); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function href(p){ return encodeURI(p); }
+
+  var agents = {};
+  data.items.forEach(function(it){ agents[it.agent]=1; });
+  var sel = document.getElementById('agent');
+  Object.keys(agents).sort().forEach(function(a){ var o=document.createElement('option'); o.value=a; o.textContent=a; sel.appendChild(o); });
+  sel.addEventListener('change', function(){ agentF = sel.value; render(); });
+  Array.prototype.forEach.call(document.querySelectorAll('.bar button[data-f]'), function(b){
+    b.addEventListener('click', function(){
+      filter = b.getAttribute('data-f');
+      Array.prototype.forEach.call(document.querySelectorAll('.bar button[data-f]'), function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+      render();
+    });
+  });
+
+  function card(it){
+    var d = load(it.id), answered = it.status === 'answered';
+    var el = document.createElement('article');
+    el.className = 'card' + (answered ? ' answered' : '') + (!answered && hasDraft(d) ? ' ready' : '');
+    var h = '<div class="top"><span class="id">'+esc(it.id)+'</span><span class="chip">'+esc(it.agent)+'</span><span class="chip kind">'+esc(KIND[it.kind]||it.kind)+'</span>'+(answered?'<span class="chip st-answered">Répondu</span>':'')+'</div>';
+    h += '<h3>'+esc(it.title)+'</h3>';
+    if(it.body) h += '<p class="body">'+esc(it.body)+'</p>';
+    if(it.steps) h += '<p class="body"><b>À tester : </b>'+esc(it.steps)+'</p>';
+    if(it.canon) h += '<p class="note canon"><b>Ce que dit le canon</b>'+esc(it.canon)+'</p>';
+    if(it.recommended) h += '<p class="note reco"><b>Recommandation de l\'agent</b>'+esc(it.recommended)+'</p>';
+    if(it.blocks) h += '<p class="blocks">Bloque : '+esc(it.blocks)+'</p>';
+    if(it.links && it.links.length){
+      h += '<div class="links">' + it.links.map(function(l){ return '<a href="'+esc(href(l[1]))+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'; }).join('') + '</div>';
+    }
+    if(it.embed){
+      h += '<button type="button" class="toggle" data-embed>'+(answered?'Afficher':'Masquer')+' la maquette</button>';
+      h += '<div class="embed"'+(answered?' hidden':'')+'><iframe title="'+esc(it.title)+'" src="'+esc(href(it.embed))+'" loading="lazy"></iframe></div>';
+    }
+    if(answered){
+      h += '<p class="answer-done"><b>Ta réponse'+(it.answeredAt?' ('+esc(it.answeredAt)+')':'')+' :</b> '+esc(it.answer)+'</p>';
+    } else {
+      if(it.options && it.options.length){
+        var type = it.multi ? 'checkbox' : 'radio';
+        h += '<div class="opts">' + it.options.map(function(o,i){
+          var isRec = it.recommendedOption === o;
+          var checked = d.opt && d.opt.indexOf(o) >= 0 ? ' checked' : '';
+          return '<label><input type="'+type+'" name="o-'+esc(it.id)+'" id="o-'+esc(it.id)+'-'+i+'" value="'+esc(o)+'"'+checked+'><span>'+esc(o)+'</span>'+(isRec?'<span class="rec">recommandé</span>':'')+'</label>';
+        }).join('') + '</div>';
+      }
+      h += '<textarea id="t-'+esc(it.id)+'" placeholder="'+(it.options&&it.options.length?'Précision ou autre réponse (facultatif)':'Ta réponse')+'">'+esc(d.text||'')+'</textarea>';
+    }
+    el.innerHTML = h;
+    var tg = el.querySelector('[data-embed]');
+    if(tg){ tg.addEventListener('click', function(){ var e=el.querySelector('.embed'); e.hidden=!e.hidden; tg.textContent=(e.hidden?'Afficher':'Masquer')+' la maquette'; }); }
+    if(!answered){
+      function upd(){
+        var opts = Array.prototype.map.call(el.querySelectorAll('.opts input:checked'), function(x){ return x.value; });
+        var v = {opt:opts, text:el.querySelector('textarea').value};
+        save(it.id, v);
+        el.classList.toggle('ready', !!hasDraft(v));
+        counts();
+      }
+      el.addEventListener('change', upd);
+      el.querySelector('textarea').addEventListener('input', upd);
+    }
+    return el;
+  }
+
+  function render(){
+    list.innerHTML = '';
+    var items = data.items.filter(function(it){
+      if(agentF && it.agent !== agentF) return false;
+      if(filter === 'pending') return it.status !== 'answered';
+      if(filter === 'answered') return it.status === 'answered';
+      return true;
+    });
+    if(!items.length){ list.innerHTML = '<p class="empty">'+(filter==='pending'?'Rien à traiter. Les agents n\'attendent rien de toi.':'Aucun élément.')+'</p>'; counts(); return; }
+    var groups = {};
+    items.forEach(function(it){ var g = it.group || ('Semaine '+(it.week||'?')); (groups[g]=groups[g]||[]).push(it); });
+    Object.keys(groups).forEach(function(g){
+      var sec = document.createElement('section'); sec.style.display='flex'; sec.style.flexDirection='column'; sec.style.gap='12px'; sec.style.marginBottom='18px';
+      var h = document.createElement('h2'); h.textContent = g; sec.appendChild(h);
+      groups[g].forEach(function(it){ sec.appendChild(card(it)); });
+      list.appendChild(sec);
+    });
+    counts();
+  }
+
+  function pendingWithDraft(){
+    return data.items.filter(function(it){ return it.status !== 'answered' && hasDraft(load(it.id)); });
+  }
+  function counts(){
+    var p = data.items.filter(function(it){ return it.status !== 'answered'; }).length;
+    document.getElementById('n-pending').textContent = '('+p+')';
+    document.getElementById('n-answered').textContent = '('+(data.items.length-p)+')';
+    var r = pendingWithDraft().length;
+    document.getElementById('ready').textContent = r + (r>1?' réponses prêtes':' réponse prête');
+  }
+
+  function buildText(){
+    var items = pendingWithDraft();
+    var today = new Date().toISOString().slice(0,10);
+    var lines = ['RÉPONSES REVIEW ('+today+', '+items.length+' réponse'+(items.length>1?'s':'')+')', 'Review Desk : enregistre et distribue ces réponses.', ''];
+    items.forEach(function(it){
+      var d = load(it.id), parts = [];
+      if(d.opt && d.opt.length) parts.push('Choix : ' + d.opt.join(' + '));
+      if(d.text && d.text.trim()) parts.push((parts.length?'Note : ':'') + d.text.trim().replace(/\n+/g,' / '));
+      lines.push('['+it.id+'] '+it.title+' → '+parts.join(' ; '));
+    });
+    return lines.join('\n');
+  }
+  var out = document.getElementById('out'), msg = document.getElementById('msg');
+  document.getElementById('copy').addEventListener('click', function(){
+    if(!pendingWithDraft().length){ msg.textContent = 'Aucune réponse à copier : réponds d\'abord dans une carte.'; return; }
+    var t = buildText();
+    out.value = t;
+    function fallback(){ out.style.display='block'; out.focus(); out.select(); try{ document.execCommand('copy'); msg.textContent='Copié. Colle-le dans Claude Code.'; }catch(e){ msg.textContent='Sélectionne le texte ci-dessous et copie-le (Ctrl+C).'; } }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ msg.textContent='Copié. Colle-le dans Claude Code.'; out.style.display='none'; }, fallback);
+    } else { fallback(); }
+  });
+  document.getElementById('clear').addEventListener('click', function(){
+    data.items.forEach(function(it){ if(it.status === 'answered') drop(it.id); });
+    msg.textContent = 'Brouillons des éléments déjà traités effacés.';
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

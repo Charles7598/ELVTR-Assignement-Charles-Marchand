@@ -1,0 +1,79 @@
+```json
+{
+ "items": [
+  {
+   "id": "guard",
+   "type": "Guard",
+   "people": "Human",
+   "enemy": "A human footman with a sword in the right hand and a round shield on the left forearm, the steady backbone of the line. Living Guards wear warm steel plates over tan leather, with burnt-orange and ivory cloth. From time to time a Guard plants its feet and raises its shield, standing still and turning slowly to keep the blow in front of it. Every sword blow that lands on you pushes your cast back 1.5 s, because a cast is a commitment and you cannot move while casting.",
+   "raised": "Its corpse is a choice: spend Spirit to raise it, or reap it to fuel your spells. To raise it, the cyan arm flares with its strongest light as its own cello motif swells, and its translucent clawed fingers hold the body while spectral wisps stream off them. The Guard rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes and the summon aura appears, then drops to the ground and stands as a soldier, wrapped in a light mist. Raised, the Guard keeps its sword, shield and footman's silhouette, but its colours drain to slate, ashen blue-grey and corpse pale, lit with cyan like the arm. Its rank shows in its aura, but its grades stay hidden: part of the hunt for the perfect soldier. It fights as it did in life, raising its shield to hold its ground, and from a golden slot it lends the player Guard: damage reduction for 1.5 s.",
+   "example_name": "Konrad"
+  },
+  {
+   "id": "mage",
+   "type": "Mage",
+   "people": "Dragonkin",
+   "enemy": "A dragonkin, one of the born wielders of magic, with a blue-and-white scaled dragon head and hands, casting from the back of the line in a robe of burnt orange and ivory with geometric trims, a staff topped with a blue crystal in hand. It fires arcane bolts at whatever it judges its biggest threat. Now and then it holds a long charged spell that deals massive damage and stuns, and since you cannot move while casting, each bolt that hits you pushes your own cast back 1.5 s.",
+   "raised": "You spend Spirit on a corpse you could have reaped instead, and the cyan arm takes the moment: under its own cello motif it blazes at its brightest, a translucent limb of swirling spectral energy whose long clawed fingers grab the Mage while wisps and particles drift off them. The body rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes and the summon aura appears, then drops to the ground and stands, keeping a light mist. Raised, the robe, staff and caster's shape stay, but the scales turn corpse pale and the robe ashen blue-grey, with the arm's cyan glowing in its eyes, veins and cracks. Its rank shows in its aura, but its grades stay hidden: part of the hunt for the perfect soldier. It still picks the biggest threat, fires arcane bolts at it, and now and then holds its long charged spell that stuns.",
+   "example_name": "Lucien"
+  },
+  {
+   "id": "rogue",
+   "type": "Rogue",
+   "people": "Human",
+   "enemy": "A human with two blades, fast and deadly but squishier than a Guard, in light tan leather and burnt-orange cloth. A Rogue goes after the player and elites first. It telegraphs its attack with a 1 s windup, then dashes straight through normal mobs to reach its mark, so stop your cast and move away when the windup starts.",
+   "raised": "Raise or Reap: if you pay the Spirit, the cyan arm becomes the focus of the scene, its translucent, glowing claws closing on the Rogue's corpse as spectral wisps peel away and the raise's cello motif plays. The Rogue rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes and the summon aura appears, then drops to the ground and stands, keeping a light mist. Raised, the Rogue keeps its lean, dual-sabre silhouette, its body slate and its cloth ashen blue-grey, with the arm's cyan glowing in its eyes, veins and cracks. Its rank shows in its aura, but its grades stay hidden: part of the hunt for the perfect soldier. It still winds up for 1 s and dashes through the crowd, now hunting the enemy's elites first.",
+   "example_name": "Dante"
+  },
+  {
+   "id": "tank",
+   "type": "Tank",
+   "people": "Bull warrior",
+   "enemy": "A bull warrior with bull head and horns through the helm, in heavy spiked grey plate under a torn burnt-orange cape and tabard, standing on hooves behind a curved tower shield with a red dragon emblem, a sword with glowing red veins in hand. It is slow, very tough and hits hard. It cannot be stunned, and its strength crushes the humans in front of it, every blow pushing back the cast you committed to.",
+   "raised": "You spend Spirit to raise its corpse rather than reap it for your spells, and the cyan arm surges to its strongest glow over its own cello motif, translucent clawed fingers holding the massive body while wisps drift off them. The Tank rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes and the summon aura appears, then drops to the ground and stands, keeping a light mist. Raised, the Tank keeps its massive horned bull frame and tower shield, but its plate goes slate and its cape and tabard ashen blue-grey, with the arm's cyan glowing in its eyes, veins and cracks. Its rank shows in its aura, but its grades stay hidden: part of the hunt for the perfect soldier. It still holds the line, unstunnable, and from a golden slot it gives the player Taunt: all nearby enemies focus the Tank, Rogues included.",
+   "example_name": "Bjorn"
+  },
+  {
+   "id": "blademaster",
+   "type": "Blademaster",
+   "people": "Human",
+   "enemy": "An elite human class in dark ornate plate, closed helm, white fur collar and tattered cloak, wielding a two-handed greatsword: sturdy, hard-hitting and fairly fast. Its gear grants it a little magic, trained to its full potential. With a visible windup it readies a parry that sends the damage back and stuns the attacker, so watch for the stance before you strike.",
+   "raised": "Its corpse is worth a hard look: spend Spirit to raise it, or reap it to fuel your spells. To raise it, the cyan arm flares with its strongest light as its own cello motif swells, its translucent clawed fingers holding the body while spectral wisps stream off them. The Blademaster rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes and the summon aura appears, then drops to the ground and stands, keeping a light mist. Raised, the Blademaster keeps its greatsword, closed helm and proud stance, its plate now slate and its cloak ashen blue-grey, with the arm's cyan glowing in its eyes, veins and cracks. Its rank shows in its aura, but its grades stay hidden: part of the hunt for the perfect soldier. It still parries with the same visible windup, and from a golden slot it gives the player Parry: an attack sent back at 2x damage.",
+   "example_name": "Siegfried"
+  },
+  {
+   "id": "berserker",
+   "type": "Berserker",
+   "people": "Bull warrior",
+   "enemy": "A frenzied bull warrior, a massive black bull-headed brute with huge horns, glowing red runes, a bull skull at the belt, a torn burnt-orange loincloth and hooves, swinging a double-bladed axe. Like all its race it resists magic and cannot be stunned. It leaps onto its target and tears into anything nearby with Whirlwind, a quick spin that strikes everything around it.",
+   "raised": "When you choose to raise rather than reap, you spend Spirit and the cyan arm takes centre stage: not flesh but swirling, translucent dark magic, it blazes at its brightest under its own cello motif, its long clawed fingers grabbing the Berserker while wisps and particles drift away. The brute rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes and the summon aura appears, then drops to the ground and stands, keeping a light mist. Raised, it keeps its hulking horned silhouette and double-bladed axe, its body slate and its loincloth ashen blue-grey, with the arm's cyan glowing in its eyes, veins and cracks. Its rank shows in its aura, but its grades stay hidden: part of the hunt for the perfect soldier. It still leaps into the enemy ranks and spins its quick Whirlwind, and it still cannot be stunned.",
+   "example_name": "Ragnar"
+  }
+ ],
+ "changes": [
+  {"item": "guard", "rule": "SPL-06", "what": "Replaced the bare raise verb with the full sequence: cello motif, slow rise in swirling smoke, 2 s levitation with material change and summon aura, drop, light mist (canon.md:73, 104; GDD-full.md:192)"},
+  {"item": "mage", "rule": "SPL-06", "what": "Added the full raise sequence with its cello motif and the strongest arm effect"},
+  {"item": "rogue", "rule": "SPL-06", "what": "Replaced 'pulls the Rogue back up' with the full raise sequence, cello motif and light mist"},
+  {"item": "tank", "rule": "SPL-06", "what": "Added the full raise sequence with its cello motif and the strongest arm effect"},
+  {"item": "blademaster", "rule": "SPL-06", "what": "Added the full raise sequence with its cello motif and the strongest arm effect"},
+  {"item": "berserker", "rule": "SPL-06", "what": "Replaced 'drags the Berserker up' with the full raise sequence, cello motif and light mist"},
+  {"item": "guard", "rule": "CHR-04", "what": "Put the arm in visual focus during the raise (its strongest flare, clawed fingers holding the body, wisps)"},
+  {"item": "mage", "rule": "CHR-04", "what": "Made the arm the focus of the raise instead of a label"},
+  {"item": "rogue", "rule": "CHR-04", "what": "Made the arm the explicit focus of the raise scene"},
+  {"item": "tank", "rule": "CHR-04", "what": "Made the arm the focus of the raise (strongest glow, claws holding the body)"},
+  {"item": "blademaster", "rule": "CHR-04", "what": "Made the arm the focus of the raise (strongest flare, claws, wisps)"},
+  {"item": "berserker", "rule": "CHR-04", "what": "Made the arm take centre stage in the raise"},
+  {"item": "mage", "rule": "CHR-03", "what": "Showed the arm as translucent swirling spectral energy with clawed fingers and drifting wisps (art-direction.md:50)"},
+  {"item": "rogue", "rule": "CHR-03", "what": "Showed the arm as translucent and glowing, with clawed fingers and spectral wisps"},
+  {"item": "berserker", "rule": "CHR-03", "what": "Showed the arm as non-physical translucent dark magic with long clawed fingers, wisps and particles"},
+  {"item": "guard", "rule": "TON-03", "what": "Replaced the stock rank/grades line with one tied to the hunt for the perfect soldier (GDD-full.md:70)"},
+  {"item": "mage", "rule": "TON-03", "what": "Replaced the stock rank/grades line with the game-specific one"},
+  {"item": "rogue", "rule": "TON-03", "what": "Replaced the stock rank/grades line with the game-specific one"},
+  {"item": "tank", "rule": "TON-03", "what": "Replaced the stock rank/grades line with the game-specific one"},
+  {"item": "blademaster", "rule": "TON-03", "what": "Replaced the stock rank/grades line with the game-specific one"},
+  {"item": "berserker", "rule": "TON-03", "what": "Replaced the stock rank/grades line with the game-specific one"},
+  {"item": "guard", "rule": "CHR-08", "what": "Living Guard now holds a sword in the right hand and a round shield on the left forearm (canon.md:122)"},
+  {"item": "blademaster", "rule": "PAL-03", "what": "Raised colours set to slate plate and ashen blue-grey cloak, with cyan in eyes, veins and cracks instead of 'along the gear' (art-direction.md:68-71)"}
+ ]
+}
+```

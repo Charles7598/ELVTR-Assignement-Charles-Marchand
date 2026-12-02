@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cast Bar A, Le Fil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Barlow+Semi+Condensed:wght@400;500;600&family=Cinzel:wght@600;800&family=Marcellus+SC&display=swap">
+<style>
+/*@INCLUDE shared.css*/
+/* ---------- Mockup A: the thread under the reticle ---------- */
+.fil { position: absolute; left: 1015px; top: 500px; width: 320px; opacity: 0; }
+.fil .row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; font: 500 17px var(--f-num); letter-spacing: .04em; color: var(--text); text-shadow: 0 1px 3px #000, 0 0 8px rgba(0,0,0,.8); }
+.fil .name { text-transform: uppercase; letter-spacing: .14em; font-size: 15px; opacity: .85; }
+.fil .time { font-variant-numeric: tabular-nums; }
+.fil .track { position: relative; height: 4px; background: rgba(232,226,210,.14); box-shadow: 0 0 0 1px rgba(0,0,0,.6); transform-origin: 50% 50%; }
+.fil .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+.fil .fill::after { content: ""; position: absolute; right: -2px; top: -4px; width: 4px; height: 12px; background: var(--cyan-hi); border-radius: 2px; box-shadow: 0 0 10px var(--cyan-hi); }
+.fil .lost { position: absolute; top: -1px; bottom: -1px; background: var(--push); box-shadow: 0 0 12px var(--push); opacity: 0; }
+.fil .delta { position: absolute; right: -64px; top: 14px; font: 600 20px var(--f-num); color: var(--push); text-shadow: 0 1px 3px #000; opacity: 0; }
+.fil[data-state="interrupted"] .fill { background: var(--ash); box-shadow: none; }
+.fil[data-state="interrupted"] .fill::after { background: var(--stop); box-shadow: 0 0 8px var(--stop); }
+.fil[data-state="interrupted"] .time { color: #ff8a74; }
+.fil[data-state="cancelled"] .fill { background: var(--ash); box-shadow: none; }
+.fil[data-state="cancelled"] .fill::after { display: none; }
+.fil[data-state="cancelled"] .time { color: #c9cdd0; }
+.fil[data-state="success"] .fill { background: var(--cyan-hi); box-shadow: 0 0 18px var(--cyan); }
+.ret-pulse { position: absolute; left: 1159px; top: 452px; width: 28px; height: 28px; border: 3px solid var(--push); border-radius: 50%; opacity: 0; }
+.ret-done { position: absolute; left: 1165px; top: 458px; width: 16px; height: 16px; border-radius: 50%; background: var(--cyan-hi); box-shadow: 0 0 18px var(--cyan); opacity: 0; }
+/* minimal action bar */
+.mbar { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); display: flex; gap: 6px; align-items: flex-end; opacity: .9; }
+.mbar .slot { width: 60px; height: 60px; }
+.mbar .slot.is-empty { width: 46px; height: 46px; opacity: .35; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <h1>A · Le Fil <small>Minimal et immersif : un fil sous le réticule, là où l'œil vise déjà.</small></h1>
+    <nav class="nav"><a href="index.html">Les 4</a><a href="a-fil.html" aria-current="page">A · Le Fil</a><a href="b-cadre.html">B · Le Cadre</a><a href="c-bras.html">C · Le Bras</a><a href="d-sceau.html">D · Le Sceau</a></nav>
+  </header>
+  <div class="stage-wrap" id="stageWrap"><div class="frame" id="frame">
+<!--@INCLUDE scene.html-->
+    <div class="hud">
+      <div class="ret-pulse" id="retPulse"></div>
+      <div class="ret-done" id="retDone"></div>
+      <div class="fil" id="fil" data-state="idle">
+        <div class="row"><span class="name" id="name">Deathbolt</span><span class="time" id="time">1.8</span></div>
+        <div class="track" id="track"><div class="lost" id="lost"></div><div class="fill" id="fill"></div></div>
+        <div class="delta" id="delta">−1.5 s</div>
+      </div>
+      <div class="ph" style="left:810px;top:930px;width:300px;height:14px">HP (placeholder)</div>
+      <div class="mbar">
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot" id="slotDb"><div class="icon"></div><div class="swipe"></div><div class="hand"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+      </div>
+    </div>
+  </div></div>
+<!--@INCLUDE controls.html-->
+  <div class="notes">
+    <section>
+      <h2>Intention</h2>
+      <p>Le moins d'interface possible. Le joueur vise au réticule, donc le temps d'incantation s'affiche juste dessous, en un fil de 320 px sans cadre, qui n'existe que pendant le cast.</p>
+      <p><span class="tag g">Inspiration</span>les indicateurs de rechargement collés au viseur des jeux de tir à la troisième personne. L'idée reprise : l'information de timing va là où le regard est déjà, pas en bas de l'écran.</p>
+    </section>
+    <section>
+      <h2>Les états</h2>
+      <ul>
+        <li><span class="tag c">Incantation</span>fil cyan qui avance, nom en petites capitales à gauche, temps restant à droite (1.8 → 0.0).</li>
+        <li><span class="tag p">Recul</span>le fil recule de 1.5 s ; le morceau perdu s'allume en ambre puis s'efface, « −1.5 s » apparaît, le réticule pulse en ambre.</li>
+        <li><span class="tag i">Interrompu</span>le fil se fige et devient gris, sa tête passe au rouge, « Interrupted » remplace le temps, puis tout s'efface.</li>
+        <li><span class="tag s">Réussi</span>le fil blanchit puis se replie vers le centre et finit en point lumineux sur le réticule, au moment où le bolt part.</li>
+        <li><span class="tag x">Annulé</span>(mouvement) gris neutre, « Cancelled », sans rouge.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Lien avec le GCD</h2>
+      <p>Aucun lien visuel direct : le GCD (1 s) reste sur le bouton Deathbolt, en bas, avec le balayage horaire. Le bouton s'entoure de cyan pendant le cast. L'œil lit le cast au réticule, le GCD en vision périphérique.</p>
+    </section>
+    <section>
+      <h2>Forces et sacrifices</h2>
+      <p><b>Forces :</b> zéro déplacement du regard, écran dégagé, très bon marché en UMG (une ProgressBar et deux TextBlocks).</p>
+      <p><b>Sacrifices :</b> petit, donc fragile dans un combat chargé (testez « Combat chargé ») ; collé à la cible, il peut être masqué par les effets d'impact ; peu de place pour une information de plus plus tard (sorts canalisés, file d'attente).</p>
+    </section>
+  </div>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const fil = $("fil"), fill = $("fill"), lost = $("lost"), time = $("time"), delta = $("delta"), track = $("track"), retPulse = $("retPulse"), retDone = $("retDone"), slot = $("slotDb");
+  window.DT_RENDER = function (v) {
+    const D = window.DT, casting = v.state === "casting", ended = !casting && v.state !== "idle";
+    fil.dataset.state = v.state;
+    let op = 0, sx = 1;
+    if (casting) op = 1;
+    else if (v.state === "success") { op = 1 - D.clamp((v.sinceEnd - 0.25) / 0.2, 0, 1); sx = 1 - D.ease(v.sinceEnd / 0.3); }
+    else if (ended) op = 1 - D.clamp((v.sinceEnd - 0.9) / 0.4, 0, 1);
+    fil.style.opacity = op;
+    track.style.transform = "scaleX(" + Math.max(0.001, sx) + ")";
+    fill.style.width = ((casting ? v.progress : v.endProg) * 100) + "%";
+    time.textContent = casting ? D.fmt(v.remaining) : v.state === "interrupted" ? "Interrupted" : v.state === "cancelled" ? "Cancelled" : "";
+    const pa = casting && v.sincePush < 0.6 ? 1 - v.sincePush / 0.6 : 0;
+    lost.style.left = (v.pushTo * 100) + "%"; lost.style.width = ((v.pushFrom - v.pushTo) * 100) + "%"; lost.style.opacity = pa;
+    delta.textContent = "−" + ((v.pushFrom - v.pushTo) * v.castTime).toFixed(1) + " s";
+    delta.style.opacity = pa; delta.style.transform = "translateY(" + (-(1 - pa) * 14) + "px)";
+    retPulse.style.opacity = pa; retPulse.style.transform = "scale(" + (1 + (1 - pa) * 0.9) + ")";
+    const da = v.state === "success" ? 1 - D.clamp(v.sinceEnd / 0.45, 0, 1) : 0;
+    retDone.style.opacity = da; retDone.style.transform = "scale(" + (0.6 + (1 - da)) + ")";
+    D.swipe(slot, v);
+  };
+})();
+</script>
+<script>
+/*@INCLUDE engine.js*/
+</script>
+</body>
+</html>

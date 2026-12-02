@@ -1,0 +1,112 @@
+```json
+{
+ "items": [
+  {
+   "id": "deathbolt",
+   "name": "Deathbolt",
+   "cast": "1.5 s cast",
+   "text": "Hurl a cyan bolt of dark magic from your cursed arm at an aimed target. Grants 1 Soul."
+  },
+  {
+   "id": "unholy_impale",
+   "name": "Unholy Impale",
+   "cast": "2 s cast",
+   "text": "During the cast, a spear forms in the air to the right of the crosshair, above your casting arm. It flies with Deathbolt's trail, sinks half its length into what it hits, stays there for 10 s, then shrinks away. Spends 3 Souls and deals heavy single-target damage."
+  },
+  {
+   "id": "splinters",
+   "name": "Splinters",
+   "cast": "Instant, 2 charges, 5 s recharge each",
+   "text": "Your cyan arm bursts shards of cut stone, tombstone fragments, from your torso in a 30° cone, 40 m long, hitting every enemy inside it. Grants 1 Soul. Your other hits have a 10% chance to grant a free charge and double the damage of your next Splinters, and that proc grants 2 Souls instead. Castable while moving."
+  },
+  {
+   "id": "raw_nova",
+   "name": "Raw Nova",
+   "cast": "2 s cast",
+   "text": "Choose a circle on the ground that follows your aim, with a thick cyan-turquoise outline and dark-magic runes inside, and detonate it with your arm. Spends 3 Souls and damages every enemy inside."
+  },
+  {
+   "id": "grasp",
+   "name": "Grasp",
+   "cast": "Castable while moving",
+   "text": "Place a circle on the ground, as with Raw Nova. Your cursed arm calls ghostly hands out of it: 3 pairs of arms around each enemy inside, dark bodies with glowing outlines, scaled to the size of the mob, holding it in place."
+  },
+  {
+   "id": "swap",
+   "name": "Swap",
+   "cast": "Aimed",
+   "text": "Aim at one of your soldiers: a cyan thread runs from your arm to it, you both sink into dark smoke, and you trade places instantly. Range 30 m."
+  },
+  {
+   "id": "frenzy",
+   "name": "Frenzy",
+   "cast": "Castable while moving",
+   "text": "A cyan wave leaves your feet, and each standing soldier lights up under its red rune circle when it reaches him. For 10 s, every soldier's swings deal +30 % damage and come 30 % faster."
+  },
+  {
+   "id": "hunger",
+   "name": "Hunger",
+   "cast": "Instant, 10 s cooldown",
+   "text": "Aim at one of your own soldiers: a detailed cyan jaw of fangs snaps shut on it, and its smoke, in its rank's aura colours, flies in 3 wisps to you and is absorbed in your chest, healing you by its remaining HP. Healing is capped at 30% of your max HP for a Shadow, 40% for an Asset, 50% for an Ace and 60% for a General. The soldier falls as a corpse and can be revived for 60% of its raise cost, so every soldier you eat becomes a new decision: revive it or reap it. Chosen cannot be eaten. Castable while moving."
+  },
+  {
+   "id": "rot",
+   "name": "Rot",
+   "cast": "Instant",
+   "text": "Aim at an enemy: a thread from your cursed arm curses it instantly, and cyan veins grow over its whole body, flashing at each tick. The curse deals 12 damage every 1 s for 10 s, range 40 m. It can be on several enemies at once, and recasting on a cursed enemy refreshes it to 10 s without stacking. Grants no Souls. Castable while moving."
+  },
+  {
+   "id": "power_of_below",
+   "name": "Power of Below",
+   "cast": "120 s cooldown",
+   "text": "Call on the dark below for 15 s. The global cooldown drops to 0.75 s, cast times are halved (Deathbolt 0.75 s), Splinters charges recharge in 3 s instead of 5, and your Soul spenders, Unholy Impale and Raw Nova, become instant, so you can cast them while moving."
+  },
+  {
+   "id": "raise",
+   "name": "Raise",
+   "cast": "2 s cast, range 8 m, 20-180 Spirit",
+   "text": "Stand within 8 m of a corpse and your cursed arm drags it back as a soldier of your army. Every corpse is a decision: raise it, or reap it for power. It takes one army slot, and each soldier has a random name, hidden grades and a visible rank, so keep hunting for the perfect one. The Spirit cost depends on its rank and grades: Shadow 50, Asset 75, Ace 110, General 150, +10 per S grade and -10 per B grade."
+  },
+  {
+   "id": "reap",
+   "name": "Reap",
+   "cast": "No global cooldown. Left click: instant. Right click: 2 s cast",
+   "text": "Your cursed arm consumes a corpse to give you and your army a 10 s buff. Every corpse is a decision: raise it into a soldier, or reap it for power. By default, the buff heals every soldier for 1% of its HP per second. Left click restores 5 Spirit instantly. Right click heals you for 20% of your max HP after a 2 s cast, and you must stand close and still. Grants no Souls."
+  }
+ ],
+ "changes": [
+  {"item": "deathbolt", "rule": "SPL-12", "what": "Cast time corrected from 1.75 s to canon 1.5 s."},
+  {"item": "power_of_below", "rule": "SPL-12", "what": "Deathbolt halved cast corrected from 0.875 s to 0.75 s (1.5 s halved); removed the wrong figure."},
+  {"item": "unholy_impale", "rule": "SPL-03", "what": "Replaced 'spectral claws' with the canon spear: forms in the air right of the crosshair above the arm, flies with Deathbolt's trail, sinks half its length, stays 10 s, shrinks away."},
+  {"item": "deathbolt", "rule": "TON-03", "what": "Added cyan and cursed arm anchors."},
+  {"item": "frenzy", "rule": "TON-03", "what": "Replaced generic text with cyan wave, red rune circle, +30 % damage and 30 % faster for 10 s."},
+  {"item": "grasp", "rule": "TON-03", "what": "Added Raw Nova reference and cursed arm anchors."},
+  {"item": "power_of_below", "rule": "TON-03", "what": "Named Souls spenders Unholy Impale and Raw Nova."},
+  {"item": "raw_nova", "rule": "TON-03", "what": "Replaced 'raw dark energy' with the cyan-turquoise outline and dark-magic runes."},
+  {"item": "rot", "rule": "TON-03", "what": "Added cursed arm thread, cyan veins, 12 damage per tick and 40 m range."},
+  {"item": "swap", "rule": "TON-03", "what": "Added cyan thread from the arm, smoke and 30 m range."},
+  {"item": "unholy_impale", "rule": "TON-03", "what": "Specific canon look adds Deathbolt, Souls and arm anchors."},
+  {"item": "raise", "rule": "CHR-04", "what": "The cursed arm now drags the corpse back."},
+  {"item": "reap", "rule": "CHR-04", "what": "The cursed arm now consumes the corpse."},
+  {"item": "splinters", "rule": "CHR-04", "what": "The cyan arm now bursts the shards."},
+  {"item": "raw_nova", "rule": "CHR-04", "what": "The arm now detonates the circle."},
+  {"item": "grasp", "rule": "CHR-04", "what": "The cursed arm now calls the hands."},
+  {"item": "unholy_impale", "rule": "CHR-04", "what": "Spear forms above the casting arm."},
+  {"item": "deathbolt", "rule": "SPL-02", "what": "Bolt is now cyan and leaves the cursed arm."},
+  {"item": "splinters", "rule": "SPL-02", "what": "Shards now come from the cyan arm."},
+  {"item": "raw_nova", "rule": "SPL-02", "what": "Circle drawn in cyan-turquoise and detonated by the arm."},
+  {"item": "unholy_impale", "rule": "SPL-02", "what": "Spear now forms above the casting arm instead of claws."},
+  {"item": "raise", "rule": "TON-02", "what": "Added the corpse decision and the hunt for the perfect soldier."},
+  {"item": "reap", "rule": "TON-02", "what": "Added the corpse decision pillar."},
+  {"item": "hunger", "rule": "TON-02", "what": "Added the revive-or-reap decision for the eaten soldier."},
+  {"item": "splinters", "rule": "SPL-04", "what": "Replaced 'spray of splinters' with cut-stone tombstone shards wrapped in the arm's effect, bursting from the torso."},
+  {"item": "hunger", "rule": "SPL-07", "what": "Replaced 'arm grabs it' with the cyan 3D jaw bite and 3 rank-coloured smoke wisps absorbed in the chest."},
+  {"item": "raise", "rule": "SET-07", "what": "Added random names, hidden grades, visible rank and the hunt."},
+  {"item": "raise", "rule": "SET-06", "what": "Framed raise or reap as one choice per corpse."},
+  {"item": "reap", "rule": "SET-06", "what": "Framed raise or reap as one choice per corpse."},
+  {"item": "raw_nova", "rule": "SPL-09", "what": "Added cyan-turquoise outline and runes."},
+  {"item": "grasp", "rule": "SPL-09", "what": "Added 3 pairs of arms, dark bodies with glowing outlines, scaled to the mob."},
+  {"item": "raise", "rule": "SPL-12", "what": "Cast line now 2 s cast, range 8 m per canon; text range changed to 8 m."}
+ ]
+}
+```

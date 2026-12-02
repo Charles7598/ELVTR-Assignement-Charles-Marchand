@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cast Bar B, Le Cadre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Barlow+Semi+Condensed:wght@400;500;600&family=Cinzel:wght@600;800&family=Marcellus+SC&display=swap">
+<style>
+/*@INCLUDE shared.css*/
+/* ---------- Mockup B: classic framed bar above the action bar ---------- */
+.cb { position: absolute; left: 660px; top: 800px; width: 600px; height: 44px; display: flex; gap: 6px; opacity: 0; }
+.cb .ic { position: relative; width: 44px; height: 44px; flex: none; border: 2px solid var(--gold-dim); border-radius: 3px; background: #0d1215; overflow: hidden; }
+.cb .ic::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 60%, #1b5c58 0%, #0b2023 60%, #050b0d 100%); }
+.cb .ic::after { content: ""; position: absolute; left: 20%; top: 14%; width: 60%; height: 72%; background: linear-gradient(160deg, var(--cyan-hi), var(--cyan) 45%, #0f7f76); clip-path: polygon(55% 0, 22% 52%, 46% 52%, 30% 100%, 80% 40%, 54% 40%, 72% 0); }
+.cb .bar { position: relative; flex: 1; border: 2px solid var(--gold-dim); border-radius: 3px; background: linear-gradient(#0a0e10, #141a1e); box-shadow: 0 0 0 1px #000, 0 4px 14px rgba(0,0,0,.6); overflow: hidden; transition: border-color .08s; }
+.cb .fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(#5ff0e0, #22b3a6 55%, #138078); }
+.cb .spark { position: absolute; top: -6px; bottom: -6px; width: 14px; margin-left: -7px; background: radial-gradient(ellipse at center, #fff 0%, rgba(200,255,248,.8) 30%, transparent 70%); }
+.cb .lost { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, var(--push) 0 8px, var(--push-deep) 8px 16px); opacity: 0; }
+.cb .flash { position: absolute; inset: 0; background: var(--cyan-hi); opacity: 0; }
+.cb .txt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.9); }
+.cb .name { font: 22px var(--f-display); letter-spacing: .03em; }
+.cb .time { font: 600 20px var(--f-num); font-variant-numeric: tabular-nums; }
+.cb .delta { position: absolute; right: -70px; top: 6px; font: 600 24px var(--f-num); color: var(--push); text-shadow: 0 1px 3px #000; opacity: 0; }
+.cb[data-state="interrupted"] .fill { background: linear-gradient(#e2634c, var(--stop) 55%, #8c2618); }
+.cb[data-state="interrupted"] .bar { border-color: var(--stop); }
+.cb[data-state="cancelled"] .fill { background: linear-gradient(#8a8f93, var(--ash)); }
+.cb[data-state="interrupted"] .txt, .cb[data-state="cancelled"] .txt { justify-content: center; }
+.cb.is-push .bar { border-color: var(--push); }
+/* classic action bar: 12 slots, Deathbolt in the first */
+.abar { position: absolute; left: 50%; top: 862px; transform: translateX(-50%); display: flex; gap: 6px; padding: 8px; background: linear-gradient(#151b1f, #0c1013); border: 2px solid var(--gold-dim); border-radius: 4px; box-shadow: 0 6px 20px rgba(0,0,0,.6); }
+.abar .slot { width: 64px; height: 64px; }
+.abar .slot.is-empty { opacity: .45; }
+.pframe { position: absolute; left: 40px; top: 40px; width: 330px; height: 92px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <h1>B · Le Cadre <small>Densité MMO classique : une barre encadrée, nom, icône, chrono précis, posée sur la barre d'action.</small></h1>
+    <nav class="nav"><a href="index.html">Les 4</a><a href="a-fil.html">A · Le Fil</a><a href="b-cadre.html" aria-current="page">B · Le Cadre</a><a href="c-bras.html">C · Le Bras</a><a href="d-sceau.html">D · Le Sceau</a></nav>
+  </header>
+  <div class="stage-wrap" id="stageWrap"><div class="frame" id="frame">
+<!--@INCLUDE scene.html-->
+    <div class="hud">
+      <div class="ph pframe">Cadre joueur / HP (placeholder)</div>
+      <div class="cb" id="cb" data-state="idle">
+        <div class="ic"></div>
+        <div class="bar">
+          <div class="fill" id="fill"></div>
+          <div class="lost" id="lost"></div>
+          <div class="spark" id="spark"></div>
+          <div class="flash" id="flash"></div>
+          <div class="txt"><span class="name" id="name">Deathbolt</span><span class="time" id="time">0.0 / 1.75</span></div>
+        </div>
+        <div class="delta" id="delta">−1.5 s</div>
+      </div>
+      <div class="abar">
+        <div class="slot" id="slotDb"><div class="icon"></div><div class="swipe"></div><div class="hand"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+        <div class="slot is-empty"><div class="icon"></div><div class="ring"></div></div>
+      </div>
+    </div>
+  </div></div>
+<!--@INCLUDE controls.html-->
+  <div class="notes">
+    <section>
+      <h2>Intention</h2>
+      <p>Tout est visible et précis, comme dans un MMO : icône du sort, nom, temps écoulé sur temps total, dans une barre encadrée d'or sombre, centrée juste au-dessus de la barre d'action.</p>
+      <p><span class="tag g">Inspiration</span>la barre d'incantation par défaut de WoW. L'idée reprise : la hiérarchie icône + nom + chrono, et la place au-dessus des sorts. Le cadre, l'or et l'icône sont propres à Dark Touch (l'or vient du masque et des liserés du personnage).</p>
+    </section>
+    <section>
+      <h2>Les états</h2>
+      <ul>
+        <li><span class="tag c">Incantation</span>remplissage cyan avec une étincelle à la tête, « Deathbolt » à gauche, « 0.6 / 1.75 » à droite.</li>
+        <li><span class="tag p">Recul</span>la barre recule ; la part perdue reste visible 0.7 s en hachures ambre, le cadre passe ambre, « −1.5 s » sort à droite de la barre.</li>
+        <li><span class="tag i">Interrompu</span>la barre se fige, devient rouge sur toute sa longueur remplie, cadre rouge, « Interrupted » centré ; tenue 1 s puis fondu.</li>
+        <li><span class="tag s">Réussi</span>la barre se remplit, flash blanc-cyan sur toute la barre, puis fondu rapide (0.3 s).</li>
+        <li><span class="tag x">Annulé</span>(mouvement) gris, « Cancelled » centré.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Lien avec le GCD</h2>
+      <p>Alignés verticalement : la barre de cast est centrée sur la barre d'action, le bouton Deathbolt (case 1) montre le balayage du GCD et un liseré cyan tant qu'il incante. Le GCD (1 s) finit avant le cast (1.75 s) : on voit le bouton se libérer pendant que la barre continue. Les touches ne sont pas affichées, l'assignation par défaut n'est pas décidée.</p>
+    </section>
+    <section>
+      <h2>Forces et sacrifices</h2>
+      <p><b>Forces :</b> lisible pour tout joueur de WoW, chrono exact (utile pour juger un recul), le plus simple à construire en UMG, extensible (sorts canalisés, file d'attente).</p>
+      <p><b>Sacrifices :</b> peu d'identité, ressemble à tous les MMO ; le regard doit descendre du réticule au bas de l'écran pendant chaque cast.</p>
+    </section>
+  </div>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const cb = $("cb"), fill = $("fill"), lost = $("lost"), spark = $("spark"), flash = $("flash"), name = $("name"), time = $("time"), delta = $("delta"), slot = $("slotDb");
+  window.DT_RENDER = function (v) {
+    const D = window.DT, casting = v.state === "casting";
+    cb.dataset.state = v.state;
+    let op = 0;
+    if (casting) op = 1;
+    else if (v.state === "success") op = 1 - D.clamp((v.sinceEnd - 0.12) / 0.3, 0, 1);
+    else if (v.state !== "idle") op = 1 - D.clamp((v.sinceEnd - 1.0) / 0.35, 0, 1);
+    cb.style.opacity = op;
+    const p = casting ? v.progress : v.endProg;
+    fill.style.width = (p * 100) + "%";
+    spark.style.left = (p * 100) + "%"; spark.style.opacity = casting ? 1 : 0;
+    if (casting) { name.textContent = v.spell; time.textContent = v.elapsed.toFixed(1) + " / " + v.castTime.toFixed(2); }
+    else if (v.state === "interrupted") { name.textContent = "Interrupted"; time.textContent = ""; }
+    else if (v.state === "cancelled") { name.textContent = "Cancelled"; time.textContent = ""; }
+    else { name.textContent = v.spell; time.textContent = v.castTime.toFixed(2) + " / " + v.castTime.toFixed(2); }
+    const pa = casting && v.sincePush < 0.7 ? 1 - v.sincePush / 0.7 : 0;
+    cb.classList.toggle("is-push", pa > 0.35);
+    lost.style.left = (v.pushTo * 100) + "%"; lost.style.width = ((v.pushFrom - v.pushTo) * 100) + "%"; lost.style.opacity = pa;
+    delta.textContent = "−" + ((v.pushFrom - v.pushTo) * v.castTime).toFixed(1) + " s";
+    delta.style.opacity = pa; delta.style.transform = "translateY(" + (-(1 - pa) * 16) + "px)";
+    flash.style.opacity = v.state === "success" ? 0.85 * (1 - D.clamp(v.sinceEnd / 0.25, 0, 1)) : 0;
+    D.swipe(slot, v);
+  };
+})();
+</script>
+<script>
+/*@INCLUDE engine.js*/
+</script>
+</body>
+</html>

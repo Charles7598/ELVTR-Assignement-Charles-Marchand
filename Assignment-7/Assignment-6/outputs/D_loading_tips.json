@@ -1,0 +1,44 @@
+{
+ "items": [
+  {
+   "id": "tip_01",
+   "text": "Every corpse is a choice. Raise it to grow your army, or Reap it with your cyan arm for Spirit, the price of every Raise and every revive."
+  },
+  {
+   "id": "tip_02",
+   "text": "Casting is a commitment: while your cyan arm channels a spell with a cast time, you cannot move. Instants like Splinters, Grasp and Rot fire from the arm on the move."
+  },
+  {
+   "id": "tip_03",
+   "text": "A hit does not break a cast from your cyan arm: it pushes the cast back by 1.5 seconds, and only a stun can interrupt it. A 2-second Reap for HP can still land under fire, and instants like Splinters have nothing to push back."
+  },
+  {
+   "id": "tip_04",
+   "text": "There is no dodge. When an enemy winds up a heavy blow, stop casting and step away, keeping your cyan arm busy with instants like Rot and Grasp as you move."
+  },
+  {
+   "id": "tip_05",
+   "text": "Your cyan arm holds up to 6 Souls, and any Soul above the cap is lost. When the arm is full, spend them on Unholy Impale or Raw Nova."
+  },
+  {
+   "id": "tip_06",
+   "text": "Spirit and HP never regenerate on their own. Entering a section grants 50 Spirit, and each Reap for Spirit with your cyan arm grants 5, so weigh every Raise against a Reap."
+  },
+  {
+   "id": "tip_07",
+   "text": "After pressing Reap, aim your cyan arm at the corpse: left click to Reap for Spirit, which is instant. Right click to Reap for HP, a 2-second cast that heals 20% of your max HP."
+  },
+  {
+   "id": "tip_08",
+   "text": "Every soldier your cyan arm raises has a random name, hidden grades and a visible rank. A Raise costs 10 more Spirit for each S grade and 10 less for each B grade, so its price hints at the grades you cannot see."
+  },
+  {
+   "id": "tip_09",
+   "text": "A fallen soldier can be revived for 60% of its raise cost in Spirit by casting Raise on its body with your cyan arm. If you leave the section without reviving it, it is lost for the run."
+  },
+  {
+   "id": "tip_10",
+   "text": "Win the run and every soldier your cyan arm brought back with Raise joins your collection. Fall, and this run's raised soldiers and captured elites are lost, but your Chosen stay with you."
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+```json
+{
+ "items": [
+  {
+   "id": "guard",
+   "type": "Guard",
+   "people": "Human",
+   "enemy": "The Guard is the human footman of the enemy army, with a sword in his right hand and a round shield on his left forearm, in warm steel and burnt-orange cloth over tan leather. He trades blows steadily and sometimes raises his shield, standing still and turning only slowly behind it, which makes him easy to flank for a player who plants his feet and aims the arm's glowing cyan spells past the shield, each cast a commitment.",
+   "raised": "Every fallen Guard is a decision: Raise him to add a steady shield to the line, or Reap him to fuel your spells. If you Raise him, the arm's translucent clawed fingers, trailing cyan wisps, grab his corpse, and to the arm's own cello motif the body rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes to slate armour, ashen blue-grey cloth, corpse-pale skin and cyan eyes and veins, and the summon aura appears, all dominated by the strong colour of his rank aura; then he drops and stands as a soldier, keeping a light mist, while his hidden stat grades decide if he is worth keeping. He fights exactly as he did in life, shield raised at times, slow to turn, and in a golden slot he lends the arm his Guard, damage reduction for 1.5 s, drawn from the arm in its cyan-turquoise.",
+   "example_name": "Friedrich"
+  },
+  {
+   "id": "mage",
+   "type": "Mage",
+   "people": "Dragonkin",
+   "enemy": "Mages are dragonkin, the only people who can wield magic, with blue-and-white scaled dragon heads and hands, navy and cream robes, and a staff topped with a blue crystal. They keep their distance, fire arcane bolts at whoever threatens them most, and sometimes charge a long spell that deals massive damage and stuns, so when the charge begins the player must stop his own cast and move out of its reach before it lands, then plant his feet again and aim the arm's glowing cyan spells through the crosshair.",
+   "raised": "Every fallen Mage is a decision: Raise it to keep a dragonkin caster at your back, or Reap it to fuel your spells. If you Raise it, the arm's translucent clawed fingers, trailing cyan wisps, grab its corpse, and to the arm's own cello motif the body rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes to slate and ashen blue-grey with corpse-pale scales and cyan eyes and veins, and the summon aura appears, all dominated by the strong colour of its rank aura; then it drops and stands as a soldier, keeping a light mist, while its hidden stat grades decide if it is worth keeping. Death has not changed how it fights: it still picks out the biggest threat, rains arcane bolts on it, and charges its stunning spell, now aimed at the player's foes.",
+   "example_name": "Matteo"
+  },
+  {
+   "id": "rogue",
+   "type": "Rogue",
+   "people": "Human",
+   "enemy": "Rogues are humans who fight with two sabres, lighter and squishier than Guards but faster and far more dangerous, in tan leather and burnt-orange wraps. After a one-second windup they dash straight through the normal mobs in their way, going for the player and elites first, often before the player can finish a cast with the arm.",
+   "raised": "Every fallen Rogue is a decision: Raise it to turn its sabres on the enemy's elites, or Reap it to fuel your spells. If you Raise it, the arm's translucent clawed fingers, trailing cyan wisps, grab its corpse, and to the arm's own cello motif the body rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes to slate body and armour, ashen blue-grey cloth, corpse-pale skin and cyan eyes and veins, and the summon aura appears, all dominated by the strong colour of its rank aura; then it drops and stands as a soldier, keeping a light mist, while its hidden stat grades decide if it is worth keeping. It keeps its speed, its one-second windup and its dash through the ranks, and still hunts the most valuable targets first.",
+   "example_name": "Lorenzo"
+  },
+  {
+   "id": "tank",
+   "type": "Tank",
+   "people": "Bull warrior",
+   "enemy": "Tanks are bull warriors, a race strongly resistant to magic, whose sheer strength is deadly to humans. Bull-headed and horned, on cloven hooves, they wear heavy spiked grey plate with a torn red cape and tabard, carry a curved tower shield with a red dragon emblem and a sword with glowing red veins, and move slow and very tough, hitting hard while holding the line. They can never be stunned, so when one winds up a heavy blow the player must stop his cast and step out of reach, then plant his feet again and keep the arm's glowing cyan spells aimed at it, cast after committed cast.",
+   "raised": "Every fallen Tank is a decision: Raise it to anchor your front line with bull-warrior strength, or Reap it to fuel your spells. If you Raise it, the arm's translucent clawed fingers, trailing cyan wisps, grab its corpse, and to the arm's own cello motif the body rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes to slate plate, ashen blue-grey cloth, corpse-pale hide and cyan eyes and veins, and the summon aura appears, all dominated by the strong colour of its rank aura; then it drops and stands as a soldier, keeping a light mist, while its hidden stat grades decide if it is worth keeping. It holds the line for the player just as it held it against him, slow, tough and unstunnable, and in a golden slot it lends the arm its Taunt, cast from the arm in its cyan-turquoise: every nearby enemy, Rogues included, turns on it.",
+   "example_name": "Gunnar"
+  },
+  {
+   "id": "blademaster",
+   "type": "Blademaster",
+   "people": "Human",
+   "enemy": "The Blademaster is an elite human swordsman in dark, ornate dark-bronze plate with bigger trims and a closed helm, a white fur collar, a tattered cloak of darker, more saturated orange and a long two-handed greatsword, sturdy, hard-hitting and fairly fast, and a gold frame marks his health bar and, once he falls, his corpse widget. His gear grants him a little magic, and he has trained it to its full potential. With a visible windup he sometimes parries, sending the damage back and stunning his attacker, a trap for any cast the player commits the arm to at the wrong moment.",
+   "raised": "Every fallen Blademaster is a decision: Raise him to keep an elite blade and his parry, or Reap him to fuel your spells. If you Raise him, the arm's translucent clawed fingers, trailing cyan wisps, grab his corpse, and to the arm's own cello motif the body rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes to slate armour, ashen blue-grey cloth and cyan eyes and veins, and the summon aura appears, all dominated by the strong colour of his rank aura; then he drops and stands as a soldier, keeping a light mist, while his hidden stat grades decide if he is worth keeping. His fighting is unchanged, heavy quick strikes and the same telegraphed parry, and in a golden slot he lends the arm his Parry, drawn from the arm in its cyan-turquoise, which sends an attack back at 2x damage.",
+   "example_name": "Aldric"
+  },
+  {
+   "id": "berserker",
+   "type": "Berserker",
+   "people": "Bull warrior",
+   "enemy": "Berserkers are bull warriors gone into frenzy: massive black bull-headed brutes with huge horns, glowing red runes, a bull skull on a tan leather belt, a torn red loincloth, cloven hooves and a warm-steel double-bladed axe. Resistant to magic, impossible to stun and brutally strong against humans, they can infuse their gear or bodies with magic but never cast spells. They leap onto their target and tear into the crowd with Whirlwind, a quick spin that strikes everything around them, often before the player can finish a cast with the arm.",
+   "raised": "Every fallen Berserker is a decision: Raise it to unleash its Whirlwind on the enemy, or Reap it to fuel your spells. If you Raise it, the arm's translucent clawed fingers, trailing cyan wisps, grab its corpse, and to the arm's own cello motif the body rises slowly in smoke swirling toward the sky and levitates for 2 s while its material changes to corpse-pale hide, slate gear, ashen blue-grey cloth and cyan eyes and veins, and the summon aura appears, all dominated by the strong colour of its rank aura; then it drops and stands as a soldier, keeping a light mist, while its hidden stat grades decide if it is worth keeping. It fights for the player with the same frenzy, leaping into enemy ranks and spinning through them, and still cannot be stunned.",
+   "example_name": "Brann"
+  }
+ ],
+ "changes": [
+  {"item": "mage", "rule": "CHR-08", "what": "Robes changed from burnt-orange and ivory to navy and cream (art-direction.md:42)."},
+  {"item": "tank", "rule": "CHR-08", "what": "Plate made grey, cape and tabard made red, shield emblem made a red dragon, warm-steel shield wording dropped (art-direction.md:44)."},
+  {"item": "blademaster", "rule": "CHR-08", "what": "Warm-steel plate replaced by dark ornate plate; ivory fur collar made white (art-direction.md:43)."},
+  {"item": "berserker", "rule": "CHR-08", "what": "Brutes made black and the loincloth made red (art-direction.md:41)."},
+  {"item": "blademaster", "rule": "PAL-09", "what": "Elite palette applied (dark-bronze plate, bigger trims, darker saturated orange cloak) and gold frame on health bar and corpse widget added (art-direction.md:75, canon.md:153/157)."},
+  {"item": "rogue", "rule": "SET-07", "what": "Example name changed from the repeated Matteo to Lorenzo."},
+  {"item": "tank", "rule": "SET-07", "what": "Example name changed from the repeated Friedrich to Gunnar."},
+  {"item": "blademaster", "rule": "SET-07", "what": "Example name changed from the repeated Friedrich to Aldric."},
+  {"item": "berserker", "rule": "SET-07", "what": "Example name changed from the repeated Matteo to Brann."}
+ ]
+}
+```

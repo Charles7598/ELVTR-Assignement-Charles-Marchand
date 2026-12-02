@@ -1,0 +1,21 @@
+{
+ "items": [
+  {
+   "id": "tooltip_nova",
+   "text": "Raw Nova (2 s cast, 3 Souls): your spectral arm marks a circle on the ground that follows your aim. Its thick cyan-turquoise edge is filled with dark runes, and the arm strikes everything inside. A cast is a commitment: stand still until it lands."
+  },
+  {
+   "id": "tooltip_bolt",
+   "text": "Deathbolt (1.5 s cast): your cyan arm hurls a bolt of dark magic from its clawed hand toward the point under your crosshair. A hit builds 1 Soul; a miss builds none. There is no roll to save you: when a foe winds up, stop the cast and step away."
+  },
+  {
+   "id": "beast_guard",
+   "text": "The Guard is a sword-and-shield footman, sword in the right hand and round shield on the left forearm, with a burnt-orange tabard over warm steel armour. Sometimes he raises his shield and turns slowly. When he falls, his corpse stays, and your cyan arm makes the choice: Raise it into a soldier, or Reap it for power. While he lives, his rank, from Shadow to General, shows only on his health bar; once he lies still, a faint aura in the rank's colour rims his corpse. His grades stay hidden.",
+   "example_name": "Godric"
+  },
+  {
+   "id": "tip_shop",
+   "text": "Your power in Cel'ardor is the cyan arm and the Souls it spends on spells. Talismans are your only gear. Find them in hidden chests or take them from fallen foes, then equip 2 at the base before a run."
+  }
+ ]
+}

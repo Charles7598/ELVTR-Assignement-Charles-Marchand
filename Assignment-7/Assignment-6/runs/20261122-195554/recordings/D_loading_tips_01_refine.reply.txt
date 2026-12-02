@@ -1,0 +1,58 @@
+```json
+{
+  "items": [
+    {
+      "id": "tip_01",
+      "text": "Every corpse is a choice. Raise it to grow your army, or Reap it for Spirit to fuel your cyan arm's spells."
+    },
+    {
+      "id": "tip_02",
+      "text": "You cannot cast while moving. Every instant, Swap included, can be cast on the move: Splinters, Grasp, Frenzy, Hunger, Rot, Swap and the rest."
+    },
+    {
+      "id": "tip_03",
+      "text": "A hit does not break a cast from your cyan arm: it pushes the cast back by 1.5 seconds, and only a stun can interrupt it. A 2-second Reap for HP can still land under fire, and instants like Splinters have nothing to push back."
+    },
+    {
+      "id": "tip_04",
+      "text": "There is no dodge. When an enemy winds up a heavy blow, stop casting and step away, keeping your cyan arm busy with instants like Rot and Grasp as you move."
+    },
+    {
+      "id": "tip_05",
+      "text": "Souls cap at 6, and any Soul above the cap is lost. When you are full, spend them on Unholy Impale or Raw Nova."
+    },
+    {
+      "id": "tip_06",
+      "text": "Spirit and HP never regenerate on their own. Entering a section grants 50 Spirit, and each Reap for Spirit grants 5, so weigh every Raise against a Reap."
+    },
+    {
+      "id": "tip_07",
+      "text": "After pressing Reap, aim your cyan arm at the corpse: left click to Reap for Spirit, which is instant. Right click to Reap for HP, a 2-second cast that heals 20% of your max HP."
+    },
+    {
+      "id": "tip_08",
+      "text": "Every soldier has a random name, hidden grades and a visible rank. A Raise costs 10 more Spirit for each S grade and 10 less for each B grade, so its price hints at the grades you cannot see."
+    },
+    {
+      "id": "tip_09",
+      "text": "A fallen soldier can be revived for 60% of its raise cost in Spirit by casting Raise on its body with your cyan arm. If you leave the section without reviving it, it is lost for the run."
+    },
+    {
+      "id": "tip_10",
+      "text": "Win the run and every soldier your cyan arm brought back with Raise joins your collection. Fall, and this run's raised soldiers and captured elites are lost, but your Chosen stay with you."
+    }
+  ],
+  "changes": [
+    {"item": "tip_01", "rule": "TON-03", "what": "Added Spirit and the cyan arm (4 anchors). This also covers the arm pillar for TON-02."},
+    {"item": "tip_02", "rule": "TON-02", "what": "Fixed the misstated rule: all instants, Swap included, can be cast on the move. The list is no longer closed."},
+    {"item": "tip_03", "rule": "TON-03", "what": "Anchored the push-back rule to the cyan arm, Reap for HP and Splinters. The 1.5 s and stun facts are unchanged."},
+    {"item": "tip_04", "rule": "TON-03", "what": "Kept the first sentence. Extended the second with the cyan arm and the on-the-move instants Rot and Grasp."},
+    {"item": "tip_06", "rule": "TON-03", "what": "Added a Raise-vs-Reap closing clause for a third anchor, tied to the corpse pillar."},
+    {"item": "tip_07", "rule": "TON-03", "what": "Added aiming the cyan arm at the corpse for a third anchor. The numbers are unchanged."},
+    {"item": "tip_08", "rule": "SET-07", "what": "Added random names, hidden grades and visible rank. Removed 'read grades', which contradicted hidden grades. The S/B costs are unchanged."},
+    {"item": "tip_08", "rule": "TON-03", "what": "Raise, Spirit and rank give the entry 3 anchors."},
+    {"item": "tip_09", "rule": "TON-03", "what": "Added Spirit as the cost and the cyan arm to the revive sentence. The second sentence is unchanged."},
+    {"item": "tip_10", "rule": "TON-03", "what": "Named the cyan arm and Raise in the first sentence. The second sentence with Chosen is unchanged."}
+  ]
+}
+```

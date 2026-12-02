@@ -1,0 +1,64 @@
+```json
+{
+ "items": [
+  {
+   "id": "tip_01",
+   "text": "Casting is a commitment: most spells cannot be cast while moving. Your cyan arm can still cast Splinters and Hunger on the move."
+  },
+  {
+   "id": "tip_02",
+   "text": "Taking a hit does not break the cyan arm's cast. It pushes it back by 1.5 seconds. Only a stun, like a Mage's long charged spell or a Blademaster's parry, can interrupt you."
+  },
+  {
+   "id": "tip_03",
+   "text": "There is no dodge. When a Rogue winds up its dash, or a Blademaster winds up a parry that sends damage back and stuns, stop the cyan arm's cast and step away."
+  },
+  {
+   "id": "tip_04",
+   "text": "Every corpse is a choice. Raise it with the cyan arm to grow your army, or Reap it with the same arm to fuel yourself."
+  },
+  {
+   "id": "tip_05",
+   "text": "After pressing Reap, left click and the cyan arm reaps the corpse for Spirit instantly. Right click to Reap for HP, a 2-second cast that heals 20% of your max HP."
+  },
+  {
+   "id": "tip_06",
+   "text": "Spirit never returns on its own: you gain 50 on entering each section and 5 with every left-click Reap. Spend it on the soldiers worth the hunt, each with a random name, hidden grades and a visible rank from Shadow to General."
+  },
+  {
+   "id": "tip_07",
+   "text": "Souls cap at 6, and any Souls above the cap are lost. When you reach the cap, unleash Unholy Impale or Raw Nova through the cyan arm, each for 3 Souls."
+  },
+  {
+   "id": "tip_08",
+   "text": "Your HP does not regenerate. Heal with Hunger, which costs a soldier, or have the cyan arm Reap a corpse for HP instead of Spirit."
+  },
+  {
+   "id": "tip_09",
+   "text": "A fallen soldier can be revived with Spirit for 60% of its raise cost: a Shadow raised for 50 returns for 30, an Ace raised for 110 for 66. If you leave the section before reviving it, it is lost, and there is no going back."
+  },
+  {
+   "id": "tip_10",
+   "text": "Your raised soldiers, from Shadow to General, join your collection only if you win the run. If you die, they are lost, but your Chosen always return home."
+  }
+ ],
+ "changes": [
+  {"item": "tip_01", "rule": "TON-03", "what": "Added the cyan arm as a third anchor beside Splinters and Hunger."},
+  {"item": "tip_01", "rule": "CHR-04", "what": "Tied casting on the move to the arm so it is in focus."},
+  {"item": "tip_02", "rule": "TON-03", "what": "Added the cyan arm, the Mage's charged spell and the Blademaster's parry as stun examples (canon.md:123/126)."},
+  {"item": "tip_03", "rule": "CHR-09", "what": "Reframed the Blademaster windup as a parry that sends damage back and stuns, not a heavy attack (GDD-full.md:248)."},
+  {"item": "tip_03", "rule": "TON-03", "what": "Added the Rogue's 1 s windup dash and the cyan arm to reach 3 anchors."},
+  {"item": "tip_04", "rule": "CHR-04", "what": "Tied Reap to the arm as well as Raise, and named the arm cyan."},
+  {"item": "tip_05", "rule": "CHR-04", "what": "The left-click Reap is now done by the cyan arm."},
+  {"item": "tip_05", "rule": "TON-03", "what": "The cyan arm adds a third anchor."},
+  {"item": "tip_06", "rule": "SPL-13", "what": "Only the left-click Reap gives 5 Spirit, not every Reap."},
+  {"item": "tip_06", "rule": "SET-07", "what": "Named the hunt: random names, hidden grades and visible ranks (GDD-full.md:70)."},
+  {"item": "tip_06", "rule": "TON-02", "what": "The hunt for the perfect soldier pillar is now explicit."},
+  {"item": "tip_06", "rule": "TON-03", "what": "Added the Shadow and General ranks as anchors."},
+  {"item": "tip_07", "rule": "CHR-04", "what": "Unholy Impale and Raw Nova are now cast through the cyan arm."},
+  {"item": "tip_08", "rule": "TON-03", "what": "Added the cyan arm, Reap and Spirit to reach 3 anchors."},
+  {"item": "tip_09", "rule": "TON-03", "what": "Added Spirit and the Shadow and Ace revive costs (60% of 50 and 110, rounded down, canon.md:52-53)."},
+  {"item": "tip_10", "rule": "TON-03", "what": "Added the Shadow and General ranks beside Chosen."}
+ ]
+}
+```

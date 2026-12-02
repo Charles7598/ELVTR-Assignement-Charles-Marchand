@@ -1,0 +1,994 @@
+{
+ "audit": {
+  "target": "audit of review/sons.csv",
+  "rows": 29,
+  "rule_failures": [
+   "SND-004: the spear forms in the air (canon), nothing comes from the 'ground'",
+   "SND-005: the spear forms in the air (canon), nothing comes from the 'ground'",
+   "SND-030: duration 0.4 is outside ElevenLabs' 0.5-30 s",
+   "SND-043: prompt must end with 'No music, no voice.'"
+  ],
+  "critic": {
+   "verdict": "APPROVED WITH NOTES",
+   "tone_score": 4,
+   "tone_comment": "The prompts mostly respect the dark, grounded, weighty brief through bone, ash, leather and chains, but abstract wording such as 'dark energy' and 'dark power' drifts toward generic dark fantasy, and the designer must judge the actual sounds by ear.",
+   "issues": [
+    {
+     "where": "SND-011.description_fr",
+     "what": "The description places the Raw Nova explosion around the hero, while the zone is a ground circle that follows the aim.",
+     "why": "canon.md, Abilities: 'Raw Nova: AoE spender; a circle on the ground shows the zone during the cast and follows the aim'; the prompt itself ('from the ground') is compatible, so only the description needs correcting.",
+     "severity": "should_fix",
+     "kind": "contradiction"
+    },
+    {
+     "where": "SND-010",
+     "what": "The charge-up gathers energy around the caster, which is not strictly forbidden but may reflect the same outdated idea of a nova centred on the hero.",
+     "why": "canon.md places the Raw Nova zone at the aim and does not say where the energy gathers during the cast, so the designer should decide.",
+     "severity": "note",
+     "kind": "preference"
+    },
+    {
+     "where": "SND-009.prompt",
+     "what": "The prompt calls the proc a 'free empowered attack', but this proc only removes the Soul cost.",
+     "why": "canon.md, Abilities: the free spender proc makes 'the next spender cost no Souls'; empowerment belongs to the Splinters proc.",
+     "severity": "note",
+     "kind": "contradiction"
+    },
+    {
+     "where": "SND-002, SND-006, SND-007",
+     "what": "The prompts make Deathbolt and Splinters projectiles of bone, a material the documents never assign to them.",
+     "why": "canon.md and art-direction.md are silent on the material of these spells, so the designer should confirm whether bone is the intended identity.",
+     "severity": "note",
+     "kind": "preference"
+    },
+    {
+     "where": "SND-004, SND-010, SND-016",
+     "what": "These fixed 2-second build-ups will end early when a hit pushes the cast back, and SND-016 will overrun if Power of Below halves Reap's cast.",
+     "why": "canon.md, Combat rules: each hit pushes the cast back by 1.5 s; Abilities: Power of Below halves cast times; a loop or a separate release could be considered at wiring.",
+     "severity": "note",
+     "kind": "preference"
+    },
+    {
+     "where": "SND-034",
+     "what": "One sound covers both a cancelled cast and a stun interruption, although the two states are visually distinct.",
+     "why": "canon.md, Combat rules: Cancelled is 'a discreet grey Cancelled state, distinct from a stun interruption'; the rule covers display only, so sharing a sound is not a contradiction.",
+     "severity": "note",
+     "kind": "preference"
+    },
+    {
+     "where": "SND-017, SND-019",
+     "what": "Both prompts rely on a low swell or surge with a heartbeat, which may make Reap's buff and Hunger's heal hard to tell apart.",
+     "why": "GDD.md, section 3, Sound Designer: 'Every ability and hit gets a distinct sound effect, so the player can read the fight by ear'; the prompts differ enough that this needs checking by ear.",
+     "severity": "note",
+     "kind": "preference"
+    },
+    {
+     "where": "SND-018, SND-019, SND-027, SND-029",
+     "what": "The inhale, breath and exhale cues may lead the generator to produce a human-sounding voice despite 'No voice'.",
+     "why": "The tracker's prompts consistently exclude voice; the designer should check these results by ear.",
+     "severity": "note",
+     "kind": "preference"
+    },
+    {
+     "where": "SND-030.prompt",
+     "what": "'Chains jingle lightly' risks a bright, chime-like result on a very frequent sound.",
+     "why": "audio-and-music.md, Sound effects: dark, grounded and weighty, with no sparkles or chimes; art-direction.md also keeps the belt chains short and tight.",
+     "severity": "note",
+     "kind": "tone"
+    },
+    {
+     "where": "SND-010, SND-016, SND-027, SND-034",
+     "what": "'Dark energy', 'life energy', 'dark power' and 'dark spell fizzling' are the least physical descriptions in the batch and could use more concrete sources.",
+     "why": "audio-and-music.md, Sound effects: the tone must be 'necromantic and physical', with nothing 'too fantasy'; the concrete details already in these prompts keep this from being a failure.",
+     "severity": "note",
+     "kind": "tone"
+    },
+    {
+     "where": "SND-037, SND-043",
+     "what": "These two prompts describe nearly the same bone-on-stone click, so one generated sound could serve both.",
+     "why": "No document requires separate menu clicks, and sharing one would keep the interface consistent and save a generation.",
+     "severity": "note",
+     "kind": "preference"
+    }
+   ]
+  }
+ },
+ "targets": [
+  {
+   "target": "sounds",
+   "agent": ".claude/agents/sound-designer.md",
+   "generator_model": "haiku",
+   "critic_model": "opus",
+   "rounds": [
+    {
+     "round": 1,
+     "rule_failures": [
+      "SND-004: the spear forms in the air (canon), nothing comes from the 'ground'",
+      "SND-037: duration 0.2 is outside ElevenLabs' 0.5-30 s",
+      "SND-038: duration 0.2 is outside ElevenLabs' 0.5-30 s",
+      "SND-040: duration 0.3 is outside ElevenLabs' 0.5-30 s",
+      "SND-043: duration 0.3 is outside ElevenLabs' 0.5-30 s"
+     ],
+     "critic": {
+      "verdict": "APPROVED WITH NOTES",
+      "tone_score": 4,
+      "tone_comment": "Dry, physical and free of sparkles or chimes, so it fits the written 'dark, grounded, weighty' rule, though the 'dry bone' motif recurs so often that it is closer to a generic necromancy default than to something specific to Dark Touch.",
+      "issues": [
+       {
+        "where": "SND-011.description_fr",
+        "what": "The description has the Raw Nova ring bursting around the hero, but the spell lands on an aimed ground zone that can be away from him.",
+        "why": "canon.md, Abilities: 'Ground circle: Raw Nova' and 'a circle on the ground shows the zone during the cast and follows the aim'.",
+        "severity": "should_fix",
+        "kind": "contradiction"
+       },
+       {
+        "where": "SND-018.prompt",
+        "what": "The prompt tears apart a 'skeletal body', but soldiers are not skeletons and an eaten soldier must remain as a corpse.",
+        "why": "art-direction.md, Readability palettes: each type keeps one mesh and a Raised parameter gives it corpse-pale skin; canon.md, Hunger: 'the eaten soldier becomes a corpse again'.",
+        "severity": "should_fix",
+        "kind": "contradiction"
+       },
+       {
+        "where": "SND-007.prompt and description_fr",
+        "what": "'Multiple dry heavy thuds' and 'chocs secs et lourds' give a heavy impact to a weak Soul-building spell.",
+        "why": "canon.md, Abilities: Splinters is 'weak, builds Souls'; GDD.md section 3, Game Feel Director: 'fillers stay light, spenders hit hard'.",
+        "severity": "should_fix",
+        "kind": "contradiction"
+       },
+       {
+        "where": "SND-004.prompt",
+        "what": "A fixed 2 s build 'ending in a dull crack' bakes the end of the cast into the sound, so it will fall out of sync whenever a hit changes the cast timing.",
+        "why": "canon.md, Combat rules: each hit pushes the current cast back by 1.5 s, with no cap on pushbacks per cast.",
+        "severity": "should_fix",
+        "kind": "contradiction"
+       },
+       {
+        "where": "SND-009, SND-040",
+        "what": "The free-spender proc and the spell-refused sound use almost the same prompt, a low knock of dry bone against stone, so a reward and an error may be confused.",
+        "why": "GDD.md section 3, Sound Designer: distinct sounds 'so the player can read the fight by ear'; the designer must confirm by ear.",
+        "severity": "should_fix",
+        "kind": "contradiction"
+       },
+       {
+        "where": "SND-006.description_fr",
+        "what": "'Sèche et brutale' pushes the launch of a weak spell toward spender weight, although the prompt itself stays reasonably light.",
+        "why": "canon.md, Abilities: Splinters is 'weak'; GDD.md section 3, Game Feel Director: 'fillers stay light'.",
+        "severity": "note",
+        "kind": "tone"
+       },
+       {
+        "where": "SND-010, SND-016",
+        "what": "Both sounds rise over exactly 2 s, so they will need to loop, stretch or fade if pushback changes the cast timing.",
+        "why": "canon.md, Combat rules: pushback applies to cast-time spells, and Reap for HP explicitly has 'pushback applies'.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "SND-002, SND-004, SND-006, SND-007",
+        "what": "These sounds assume Deathbolt, the Impale spear and Splinters are made of bone, which the documents never state, so the designer should confirm this assumption.",
+        "why": "canon.md, Abilities describes the Impale only as 'a spear' and gives no material for Deathbolt or Splinters; the documents are silent.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "SND-035, SND-036",
+        "what": "The training dummy is assumed to be straw and wood, and the SND-036 description mentions it reappearing while the prompt contains only the break.",
+        "why": "canon.md, Resources says only that the dummy 'dies and respawns' after 3 s and gives no material.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "SND-002.prompt",
+        "what": "'Short tail' sits oddly with 'Seamless loop' and may produce a clip that does not loop cleanly.",
+        "why": "No document rule; this is a generation-quality suggestion to check by ear.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "all items",
+        "what": "The audio itself cannot be judged from this text, so only the prompts and descriptions were reviewed and the designer must validate the results by ear.",
+        "why": "Game Director limits: audio is checked through prompts and metadata only.",
+        "severity": "note",
+        "kind": "preference"
+       }
+      ]
+     }
+    },
+    {
+     "round": 2,
+     "rule_failures": [],
+     "critic": {
+      "verdict": "APPROVED WITH NOTES",
+      "tone_score": 4,
+      "tone_comment": "On paper the set fits Dark Touch's dark, grounded, physical sound brief, with no sparkles, chimes or cartoon whooshes and a clear subterranean identity for Power of Below, but the frequent 'cold, dry, close' phrasing is partly generic and the designer must judge the actual result by ear.",
+      "issues": [
+       {
+        "where": "SND-018 (description_fr, prompt)",
+        "what": "The description says 'soldats tombés' and the prompt says 'a pale fallen body', but Hunger consumes a living summon and only then leaves a corpse.",
+        "why": "canon.md, Abilities, Hunger: 'hitting one of your summons consumes it, healing the player by its remaining HP; the eaten soldier becomes a corpse again'; raising or reviving is what acts on the fallen.",
+        "severity": "should_fix",
+        "kind": "contradiction"
+       },
+       {
+        "where": "SND-004 (description_fr)",
+        "what": "The description places the forming spear 'devant le héros', while the decided position is to the right of the crosshair and above the casting arm; the prompt's 'mid-air' is fine.",
+        "why": "canon.md, Abilities, Unholy Impale look: 'a spear that forms to the right of the crosshair, above the casting arm' (FormOffset 35, 85, 75).",
+        "severity": "note",
+        "kind": "contradiction"
+       },
+       {
+        "where": "SND-004, SND-010, SND-016 (duration, prompt)",
+        "what": "These fixed 2.0 s one-shots build over exactly two seconds, so they will end early when pushback lengthens a cast, and SND-016 will overrun if Power of Below halves the 2 s Reap cast; a sustain loop or a stop-on-release setup may be safer.",
+        "why": "canon.md, Combat rules: each hit pushes the cast back by 1.5 s; Power of Below: cast times halved; Reap for HP: pushback applies. No document specifies how cast sounds must handle this.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "SND-002, SND-004, SND-006, SND-007",
+        "what": "The prompts make Deathbolt, the Impale spear and the Splinters shards out of bone, a material the provided documents never state, so it should be checked against the VFX of these spells.",
+        "why": "canon.md describes the spear only as 'a spear' and gives no material for Deathbolt or Splinters; the Game Director must check that ability visuals and sounds match.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "SND-002 (prompt)",
+        "what": "The prompt asks for both a 'short tail' and a 'Seamless loop', which pull against each other and could make the loop point audible.",
+        "why": "No document rule is broken; this is a prompt-quality remark.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "SND-011 (description_fr, prompt)",
+        "what": "'Loin du héros' and 'heard from a distance' bake distance into the sound, although a Raw Nova can be aimed close to the player and in-engine attenuation could handle distance instead.",
+        "why": "canon.md, Abilities: Raw Nova's ground circle follows the aim, with no minimum distance stated.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "SND-035, SND-036",
+        "what": "The straw-and-wood dummy material is not stated in the documents, and SND-036's description promises a reappearance that its prompt does not cover and that happens 3 s later, beyond its 1.2 s duration.",
+        "why": "canon.md, Resources: the training dummy 'dies and respawns', dummy respawn 3 s, with no material given.",
+        "severity": "note",
+        "kind": "preference"
+       }
+      ]
+     }
+    },
+    {
+     "round": 3,
+     "rule_failures": [],
+     "critic": {
+      "verdict": "APPROVED WITH NOTES",
+      "tone_score": 4,
+      "tone_comment": "Bone, breath, leather and dirt keep the batch dark, grounded and free of sparkle, with a Dark Touch physicality, though the abstract wording of 'dark energy' and 'necrotic force' drifts toward generic dark fantasy, and the designer must judge the actual result by ear.",
+      "issues": [
+       {
+        "where": "SND-002, SND-004, SND-006, SND-007",
+        "what": "The batch makes Deathbolt and the Unholy Impale spear explicitly bone, and treats the Splinters as bone shards.",
+        "why": "canon.md and art-direction.md do not state what these spells are made of, so the material should be confirmed before the sounds set the expectation for the VFX.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "SND-004.description_fr",
+        "what": "The description forms the spear 'devant le héros', while the canon places it to the right of the crosshair, above the casting arm.",
+        "why": "canon.md, Abilities, Unholy Impale look (FormOffset 35, 85, 75); the prompt itself only says 'in mid-air' and is unaffected.",
+        "severity": "note",
+        "kind": "contradiction"
+       },
+       {
+        "where": "SND-004, SND-010, SND-016",
+        "what": "These 2.0 s cast sounds match the base cast time but can end early when a pushback lengthens the cast, and SND-010 and SND-016 have no held state to extend.",
+        "why": "canon.md, Combat rules: each hit pushes the cast back by 1.5 s, and pushback applies to Reap for HP; wiring should loop, hold or stretch these sounds and also handle Power of Below's halved or instant casts.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "SND-010, SND-011",
+        "what": "'Cold dark energy' and 'necrotic force' are abstract phrases that may steer the generator toward a generic fantasy sound, although bone and ash details anchor both prompts.",
+        "why": "audio-and-music.md, Sound effects: dark, grounded, weighty, nothing 'too fantasy' or cheap; the designer must judge the result by ear.",
+        "severity": "note",
+        "kind": "tone"
+       },
+       {
+        "where": "SND-011",
+        "what": "The distance is baked in with 'heard from a distance' and 'loin du héros', yet the aimed circle can be placed close to the player.",
+        "why": "canon.md, Abilities: the Raw Nova circle follows the aim and no minimum distance is documented; spatial attenuation could handle distance instead.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "SND-009, SND-041",
+        "what": "Both are short cold breaths ending on a small brittle tick, so the free spender proc may be hard to tell from an ordinary Soul gain.",
+        "why": "GDD.md section 3, Sound Designer, asks that the player can read the fight by ear; this rule names abilities and hits, so it is flagged only as a risk for the designer to check by ear.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "SND-040, SND-043",
+        "what": "The cast refusal and the pause menu click both use a heavy dry wooden latch, so the two may sound alike.",
+        "why": "No document rule is broken; this is a distinctness concern between two UI feedback sounds.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "SND-029, SND-030, SND-031",
+        "what": "The hero collapses on stone, lands on dirt and stone, and steps on packed earth, so the ground surface is inconsistent across the batch.",
+        "why": "canon.md only says the level is outdoors, and level layout remains in open-questions.md; no surface is decided, so these should be treated as placeholders or matched to the final ground.",
+        "severity": "note",
+        "kind": "open_question"
+       },
+       {
+        "where": "SND-035, SND-036",
+        "what": "The dummy is assumed to be straw and wood and to splinter apart, and SND-036's description includes a reappearance that its prompt does not cover.",
+        "why": "canon.md only says the training dummy dies and respawns after 3 s, without defining its material or a respawn sound; these should match the actual dummy asset.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "SND-002.prompt",
+        "what": "The prompt asks for both a 'Seamless loop' and a 'short tail', which pull against each other for a looping projectile sound.",
+        "why": "No document rule is broken; removing the tail wording should make a clean loop more likely.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "SND-018.prompt",
+        "what": "'Living undead soldier' is a contradictory phrase that may confuse the generator, and 'still standing' would state the intent more clearly.",
+        "why": "No document rule is broken; the Hunger behaviour described, including the return to a corpse, matches canon.md.",
+        "severity": "note",
+        "kind": "preference"
+       }
+      ]
+     }
+    }
+   ],
+   "status": "APPROVED",
+   "output": {
+    "sounds": [
+     {
+      "id": "SND-002",
+      "description_fr": "Le projectile d'os file en ligne droite avec un souffle froid et sec qui accompagne sa trajectoire.",
+      "prompt": "A small bone projectile flying through cold air, a dry low hiss of wind around it and faint dark smoke trailing behind. Steady, close and dry, short tail, no reverb. Seamless loop. No music, no voice.",
+      "duration": 3.0,
+      "influence": 0.4,
+      "variants": 1
+     },
+     {
+      "id": "SND-004",
+      "description_fr": "Une lance d'os se forme dans l'air devant le héros pendant l'incantation, avec une tension froide qui monte sans coup final.",
+      "prompt": "A cold dark tension building in the air, bone creaking and cold ash hissing as a spear of bone slowly takes shape in mid-air, a sustained low rising pressure over two seconds that holds at its peak with no final hit and no ending crack, close and dry. No music, no voice.",
+      "duration": 2.0,
+      "influence": 0.35,
+      "variants": 2
+     },
+     {
+      "id": "SND-006",
+      "description_fr": "Une gerbe d'éclats d'os part en éventail, sèche et brutale, sans traîne.",
+      "prompt": "A burst of many small bone shards released in a fan, dry rattling clatter and a short sharp crack of brittle bone, a cold air push, very short tail, close and dry. No music, no voice.",
+      "duration": 0.8,
+      "influence": 0.4,
+      "variants": 3
+     },
+     {
+      "id": "SND-007",
+      "description_fr": "Les éclats frappent plusieurs ennemis à la fois, avec des claquements légers et rapides qui se mêlent.",
+      "prompt": "Several small bone shards hitting flesh and armour at once, light quick ticks and brittle snaps overlapping, airy and not heavy, very short tail, close and dry. No music, no voice.",
+      "duration": 1.0,
+      "influence": 0.4,
+      "variants": 3
+     },
+     {
+      "id": "SND-009",
+      "description_fr": "Un souffle bref qui monte puis se referme sur un petit claquement d'os, pour dire que la prochaine dépense est gratuite.",
+      "prompt": "A short soft breath drawn in and swelling gently, closing on a single small dry bone tick, cold and airy, no impact and no thud, very short tail, close and dry. No music, no voice.",
+      "duration": 0.6,
+      "influence": 0.4,
+      "variants": 1
+     },
+     {
+      "id": "SND-010",
+      "description_fr": "L'énergie sombre est aspirée vers le héros pendant deux secondes, comme une inspiration glaciale qui se resserre.",
+      "prompt": "A cold dark energy being drawn inward, a low airy vacuum pull and dry bone creaking as the air tightens around a point, rising slowly over two seconds, close and dry. No music, no voice.",
+      "duration": 2.0,
+      "influence": 0.35,
+      "variants": 2
+     },
+     {
+      "id": "SND-011",
+      "description_fr": "Un anneau de force nécrotique éclate depuis la zone visée au sol, loin du héros, grave et compact.",
+      "prompt": "A heavy ring of necrotic force bursting outward from a point on the ground, a deep low thump with cold ash and bone shards scattering, a dense short shockwave with a brief dark tail, heard from a distance. No music, no voice.",
+      "duration": 1.2,
+      "influence": 0.4,
+      "variants": 3
+     },
+     {
+      "id": "SND-016",
+      "description_fr": "La vie s'écoule lentement vers le héros pendant deux secondes, avec un souffle humide et intime.",
+      "prompt": "A slow wet exhale and soft dripping of fluid into a hollow body, a faint breath rising gently in pitch over two seconds, intimate and close, dry tail. No music, no voice.",
+      "duration": 2.0,
+      "influence": 0.35,
+      "variants": 2
+     },
+     {
+      "id": "SND-017",
+      "description_fr": "Un souffle froid parcourt l'armée et s'installe pour dix secondes, lourd et discret.",
+      "prompt": "A cold low breath rolling across a group of undead, a soft dry rustle of cloth and bone and a faint sustained low tone that settles and fades, dark and grounded, short tail. No music, no voice.",
+      "duration": 1.5,
+      "influence": 0.4,
+      "variants": 1
+     },
+     {
+      "id": "SND-018",
+      "description_fr": "La griffe spectrale saisit un de ses soldats encore debout et le dévore dans un claquement sec et une déchirure humide, avant qu'il ne retombe en dépouille.",
+      "prompt": "A spectral clawed hand seizing a living undead soldier and drawing it in, a wet tearing rip and a dry snap, a short dark gulp, then the body dropping limp to the ground as a corpse, close and grounded, short tail. No music, no voice.",
+      "duration": 1.0,
+      "influence": 0.4,
+      "variants": 2
+     },
+     {
+      "id": "SND-019",
+      "description_fr": "Le héros récupère des PV d'un coup, bref et charnu, avec un frisson qui s'éteint vite.",
+      "prompt": "A short wet swallow and a sharp breath drawn in, a fleshy absorbing sound with a faint cold shiver fading quickly, close and dry. No music, no voice.",
+      "duration": 0.8,
+      "influence": 0.4,
+      "variants": 2
+     },
+     {
+      "id": "SND-022",
+      "description_fr": "L'armée entre en frénésie, avec des chaînes qui s'agitent et des coups secs et lourds.",
+      "prompt": "Rattling chains shaking hard, heavy dry knocks repeating and bone clattering, a sudden aggressive rush of tension with a short dark tail. No music, no voice.",
+      "duration": 1.5,
+      "influence": 0.4,
+      "variants": 1
+     },
+     {
+      "id": "SND-024",
+      "description_fr": "Petit craquement discret à chaque seconde de malédiction, à peine perceptible.",
+      "prompt": "A tiny dry crackle with a faint wet pop, like a small rot bubble breaking under dark cloth, very quiet and short, close and dry. No music, no voice.",
+      "duration": 0.5,
+      "influence": 0.4,
+      "variants": 3
+     },
+     {
+      "id": "SND-025",
+      "description_fr": "La puissance des profondeurs se déchaîne d'un coup, avec un grondement de terre et d'os qui remonte.",
+      "prompt": "A deep subterranean rumble erupting from the ground, earth cracking and bone dust blasting upward, a heavy low surge with cold dark air and a short powerful tail. No music, no voice.",
+      "duration": 2.0,
+      "influence": 0.4,
+      "variants": 2
+     },
+     {
+      "id": "SND-026",
+      "description_fr": "Fond sonore grave et discret tant que le buff est actif, qui inquiète sans gêner.",
+      "prompt": "A low sub rumble of deep earth with faint dry cracking and cold air moving slowly, quiet and steady, unsettling but unobtrusive. Seamless loop. No music, no voice.",
+      "duration": 4.0,
+      "influence": 0.35,
+      "variants": 1
+     },
+     {
+      "id": "SND-027",
+      "description_fr": "La puissance retombe : le grondement s'éteint lentement dans la poussière.",
+      "prompt": "The deep subterranean rumble dying away, cracking and dust settling, a slow cold fade into silence over about one and a half seconds. No music, no voice.",
+      "duration": 1.5,
+      "influence": 0.4,
+      "variants": 1
+     },
+     {
+      "id": "SND-028",
+      "description_fr": "Le héros encaisse un coup : un choc mat sur cuir et chair, sans recul visible.",
+      "prompt": "A heavy dull impact on leather armour and flesh, a short muffled thud with a faint cloth rustle, body absorbing a hit, dark and grounded, very short tail. No music, no voice.",
+      "duration": 0.7,
+      "influence": 0.4,
+      "variants": 3
+     },
+     {
+      "id": "SND-029",
+      "description_fr": "Le héros s'effondre : un corps lourd qui tombe, des chaînes qui glissent, puis le silence.",
+      "prompt": "A heavy body collapsing onto stone, leather and chains sliding and clattering, a final dull thud followed by a short silence, dark and grounded. No music, no voice.",
+      "duration": 2.0,
+      "influence": 0.4,
+      "variants": 1
+     },
+     {
+      "id": "SND-030",
+      "description_fr": "Le héros retombe au sol avec une réception lourde et étouffée.",
+      "prompt": "A heavy leather-booted landing on packed dirt and stone, a muffled dull thud with a brief dust puff and cloth settling, dry and short tail. No music, no voice.",
+      "duration": 0.8,
+      "influence": 0.4,
+      "variants": 3
+     },
+     {
+      "id": "SND-031",
+      "description_fr": "Un pas de botte en cuir sur la terre, sec et discret.",
+      "prompt": "A single leather boot step on packed earth, a soft dry crunch of grit and a faint leather creak, close and quiet, short dry tail. No music, no voice.",
+      "duration": 0.5,
+      "influence": 0.4,
+      "variants": 3
+     },
+     {
+      "id": "SND-034",
+      "description_fr": "Le sort s'éteint avant la fin, par un souffle froid qui retombe, sans aucun choc.",
+      "prompt": "A thin cold breath of air escaping and fading out, a faint dying ember hiss with dry dust settling, muted and short, no impact. No music, no voice.",
+      "duration": 0.6,
+      "influence": 0.4,
+      "variants": 1
+     },
+     {
+      "id": "SND-035",
+      "description_fr": "Le mannequin d'entraînement est touché, avec un impact mat sur la paille et le bois.",
+      "prompt": "A dull hit on a straw and wooden training dummy, a short muffled thud with dry straw rustle and a faint creak of wood, close and grounded, short tail. No music, no voice.",
+      "duration": 0.6,
+      "influence": 0.4,
+      "variants": 2
+     },
+     {
+      "id": "SND-036",
+      "description_fr": "Le mannequin se brise puis réapparaît, avec du bois éclaté et de la paille qui s'échappe.",
+      "prompt": "A straw and wooden training dummy splintering apart, dry wood cracking and straw bursting out, a heavy collapse onto dirt, dark and dry, short tail. No music, no voice.",
+      "duration": 1.2,
+      "influence": 0.4,
+      "variants": 2
+     },
+     {
+      "id": "SND-037",
+      "description_fr": "Clic de menu sobre, sec et court, sans fioriture.",
+      "prompt": "A short dry click of a wooden or bone key pressed, tiny and crisp, almost no tail, grounded and understated. No music, no voice.",
+      "duration": 0.5,
+      "influence": 0.5,
+      "variants": 1
+     },
+     {
+      "id": "SND-038",
+      "description_fr": "Survol d'un bouton, presque inaudible, comme un frottement de tissu.",
+      "prompt": "A very soft brush of cloth against leather, barely audible, a faint dry whisper with no tail. No music, no voice.",
+      "duration": 0.5,
+      "influence": 0.4,
+      "variants": 1
+     },
+     {
+      "id": "SND-040",
+      "description_fr": "Le sort ne peut pas être lancé : un bruit fermé et plat, comme un loquet qui tombe, sans souffle.",
+      "prompt": "A dull closed thud like a heavy wooden latch dropping into its socket, flat and blocked, no breath and no airy tail, a short refusal sound, grounded and dark. No music, no voice.",
+      "duration": 0.5,
+      "influence": 0.4,
+      "variants": 1
+     },
+     {
+      "id": "SND-041",
+      "description_fr": "Une âme est gagnée : un petit souffle froid capturé, bref et sec, sans carillon.",
+      "prompt": "A small cold wisp of breath being captured, a faint soft whisper with a brittle shard-like tick, dark and dry, very short tail, no chime. No music, no voice.",
+      "duration": 0.6,
+      "influence": 0.4,
+      "variants": 2
+     },
+     {
+      "id": "SND-043",
+      "description_fr": "Un bouton du menu pause est cliqué, avec un clic un peu plus lourd que celui des menus.",
+      "prompt": "A heavier dry click of a wooden latch engaging, short and grounded with a faint leather rustle, understated and dark. No music, no voice.",
+      "duration": 0.5,
+      "influence": 0.45,
+      "variants": 1
+     }
+    ]
+   }
+  },
+  {
+   "target": "music",
+   "agent": ".claude/agents/music-director.md",
+   "generator_model": "sonnet",
+   "critic_model": "opus",
+   "rounds": [
+    {
+     "round": 1,
+     "rule_failures": [],
+     "critic": {
+      "verdict": "APPROVED WITH NOTES",
+      "tone_score": 4,
+      "tone_comment": "On paper the cello-led D minor set and the raise motif as a soul pulled back from death fit Dark Touch, though the three layer prompts lean on generic dark-fantasy wording, and only the designer can judge the audio by ear.",
+      "issues": [
+       {
+        "where": "exploration.use / boss.use",
+        "what": "Exploration says combat and boss crossfade from it, while boss says it crossfades from combat, so the transition into the boss layer is unclear.",
+        "why": "Internal inconsistency in the proposal; audio-and-music.md only requires layers that change with the situation and does not define the transition order.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "raise_motif.final_trim_s / raise_motif.listen_for",
+        "what": "The cue sets a 5 s final trim, but its listening question allows any statement from 2 to 8 seconds.",
+        "why": "Internal inconsistency in the proposal; no document sets a length for the motif, so the designer should choose the final length by ear.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "raise_motif.use",
+        "what": "Reusing the motif for captures fits the current rule, but it should stay provisional until the special capture is designed.",
+        "why": "canon.md says capture works like a normal raise for now, and open-questions.md leaves the later special capture mechanic undecided.",
+        "severity": "note",
+        "kind": "open_question"
+       },
+       {
+        "where": "combat.bpm",
+        "what": "Keeping combat at 72 BPM serves the crossfade but may limit the urgency the prompt asks for, so the designer should check its energy by ear.",
+        "why": "No document sets a tempo; this is a preference, not a rule conflict.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "all cues",
+        "what": "Each cue names its tool, but the licence or plan still has to be recorded when the tracks are generated.",
+        "why": "canon.md Production rules require music under licences that allow reuse, with source and licence recorded; nothing has been generated yet, so this is a reminder.",
+        "severity": "note",
+        "kind": "preference"
+       }
+      ]
+     }
+    }
+   ],
+   "status": "APPROVED",
+   "output": {
+    "cues": [
+     {
+      "id": "exploration",
+      "use": "Plays while the player travels between fights inside a section of the outdoor level, with no enemies engaged. Base layer of the adaptive set; combat and boss crossfade from it.",
+      "tool": "ElevenLabs Music",
+      "prompt": "Dark neoclassical instrumental for a dark-fantasy roguelike, exploration layer. A solo cello plays the lead melody throughout: slow, legato, mournful, in D minor, with long sustained notes and gentle vibrato. Sparse arrangement: a low string drone underneath, soft sustained piano chords played very quietly, subtle low sub-pad. Large cathedral-like reverb, wide and empty atmosphere, a sense of walking through a ruined land during a war. Dark, grounded, weighty mood, restrained and melancholic. Slow steady pulse at 72 BPM with no drums and no percussion. No vocals, no choir, no electronic beats. Cello always stays in front of the mix. Ends in a way that can loop seamlessly back to the start.",
+      "key": "D minor",
+      "bpm": 72,
+      "duration_s": 120,
+      "loop": true,
+      "final_trim_s": null,
+      "listen_for": "Does the solo cello clearly carry a legato, mournful melody over a very sparse bed, and does the end flow back into the start without a audible seam?"
+     },
+     {
+      "id": "combat",
+      "use": "Plays during fights against enemy groups; crossfades from and back to exploration. Same key and tempo as exploration so the game can crossfade.",
+      "tool": "ElevenLabs Music",
+      "prompt": "Dark neoclassical instrumental for a dark-fantasy roguelike, combat layer. A solo cello plays the lead melody: more driving and rhythmic phrasing than a calm piece, but still mostly legato with strong bowed accents, in D minor. Underneath, low string ostinato in steady eighth notes, deep staccato cellos and basses, a low dark drone, and a restrained dramatic low drum pulse with timpani-style hits on the beat. Tense, urgent, heavy and grounded, not heroic and not cheerful. Reverb on the cello, drier low strings. Tempo 72 BPM, same harmonic centre and feel as a calm exploration piece so the two can be blended. No vocals, no choir, no electronic dance beats, no synth leads. Cello always remains the lead melody and sits in front of the mix. Loops seamlessly.",
+      "key": "D minor",
+      "bpm": 72,
+      "duration_s": 120,
+      "loop": true,
+      "final_trim_s": null,
+      "listen_for": "Is the energy clearly higher than exploration while the cello stays the lead voice, and does it feel like the same piece in the same key and tempo?"
+     },
+     {
+      "id": "boss",
+      "use": "Plays during the boss fight at the end of the level; crossfades from combat. Same key and tempo as the other layers of the level.",
+      "tool": "ElevenLabs Music",
+      "prompt": "Dark neoclassical instrumental for a dark-fantasy roguelike, boss layer. A solo cello plays the lead melody with intensity: wide, dramatic, expressive lines with powerful bowed attacks and long, aching held notes, in D minor. Full but controlled dark orchestration beneath it: layered low strings, deep sustained brass-like drones, heavy timpani and low taiko-style drum hits, tremolo strings rising in tension, dark piano in the low register. Massive reverb, imposing and ominous, a sense of facing an overwhelming power. Dark, weighty and grounded, nothing cheap or overly fantasy. Tempo 72 BPM, matching the calmer layers of the same level. No vocals, no choir, no electronic beats, no synth leads. The cello stays the lead melody and is never covered by the rest of the orchestra. Loops seamlessly.",
+      "key": "D minor",
+      "bpm": 72,
+      "duration_s": 120,
+      "loop": true,
+      "final_trim_s": null,
+      "listen_for": "Does it feel larger and more threatening than combat while the cello still clearly leads, and does it stay compatible in key and tempo with the other two layers?"
+     },
+     {
+      "id": "raise_motif",
+      "use": "Audio signature of the game: plays each time the player raises a soldier from a corpse (also reusable for captures).",
+      "tool": "ElevenLabs Music",
+      "prompt": "Dark neoclassical instrumental cue for a dark-fantasy roguelike, the signature motif of raising the dead. A solo cello plays a short, iconic, memorable theme: a rising minor phrase of four to six notes that climbs and resolves on a long, resonant held note, legato, in D minor, with deep expressive vibrato. Very sparse accompaniment: a single low drone and a faint dark swell beneath, a hint of low string pulse at the start, then silence around the final note. Large reverb with a long tail, solemn and eerie, powerful and ritualistic, a soul being pulled back from death. No drums, no vocals, no choir, no electronic elements. The cello is the only melodic voice. Tempo around 72 BPM. Repeat the theme once or twice with small variations so the strongest statement can be selected.",
+      "key": "D minor",
+      "bpm": 72,
+      "duration_s": 30,
+      "loop": false,
+      "final_trim_s": 5,
+      "listen_for": "Is the cello phrase short, instantly recognisable and haunting enough to be the game's signature, and which 2-8 second statement is the strongest to keep after trimming?"
+     }
+    ]
+   }
+  },
+  {
+   "target": "section1",
+   "agent": ".claude/agents/level-designer.md",
+   "generator_model": "opus",
+   "critic_model": "opus",
+   "rounds": [
+    {
+     "round": 1,
+     "rule_failures": [],
+     "critic": {
+      "verdict": "APPROVED WITH NOTES",
+      "tone_score": 3,
+      "tone_comment": "Eating your own soldier to survive and treating every corpse as a choice are distinctly Dark Touch, but the area names and war-camp staging could belong to any dark-fantasy game.",
+      "issues": [
+       {
+        "where": "fights[0].teaches",
+        "what": "'Each A-grade Guard' implies that grades change a living Guard's stats, so it should read 'each Guard'; the 120 HP figure does not change.",
+        "why": "canon.md, Names and grades: 'Alive, all mobs of a type share the same stats'; GDD.md uses grades only on the corpse widget and for soldiers.",
+        "severity": "should_fix",
+        "kind": "contradiction"
+       },
+       {
+        "where": "fights[1].placement / layout_areas B",
+        "what": "The third Guard stands about 60 m from the entry bank (40 m + 20 m), outside an orchard about 45 m across and beyond the 50 m HP bar range from the firing spot.",
+        "why": "The output's own layout for area B conflicts with this placement, and canon.md sets enemy HP bars to show within 50 m.",
+        "severity": "should_fix",
+        "kind": "contradiction"
+       },
+       {
+        "where": "fights[4].placement / layout_areas E",
+        "what": "Guards just behind the gap cannot be about 25 m from the back of a yard about 30 m deep on the player's side; they would be at least 30 m away.",
+        "why": "The output's own layout for area E conflicts with this placement, and the placement cannot be built as written.",
+        "severity": "should_fix",
+        "kind": "contradiction"
+       },
+       {
+        "where": "assumptions (Spirit check)",
+        "what": "With 50 starting Spirit, the section gives about 1-2 raises, below the target, and the second needs 10 reaps, which a 10-corpse section cannot supply after one raise (9 corpses remain); the designer needs to set starting Spirit.",
+        "why": "canon.md, Resources: 'about 2-3 raises per section at tier 1'; the documents do not state starting Spirit, and the output correctly flags the gap.",
+        "severity": "note",
+        "kind": "open_question"
+       },
+       {
+        "where": "assumptions (roster) / fights",
+        "what": "The Guard and Rogue mix and the absence of elites are a roster choice, clearly marked for the designer to confirm.",
+        "why": "open-questions.md, Enemies and level: 'Enemy roster for the level: which types appear, how often, how many elites'.",
+        "severity": "note",
+        "kind": "open_question"
+       },
+       {
+        "where": "exit / layout_areas F / chests",
+        "what": "The 3 m drop as the section exit and the two chest spots decide open points; they are marked as assumptions in the exit, chests and assumptions fields, although layout area F states the drop without that label.",
+        "why": "open-questions.md, Enemies and level: 'what marks the exit of a section, hidden chest placement'.",
+        "severity": "note",
+        "kind": "open_question"
+       },
+       {
+        "where": "assumptions (pushback)",
+        "what": "The reading that a hit returns Deathbolt to the start of its cast underpins the separation in fights 1-2 and the fight 3 lesson, so the designer should confirm it because the canon wording '0 s remaining' is ambiguous.",
+        "why": "canon.md, Combat rules: 'a cast can be pushed back down to 0 s remaining and no further'.",
+        "severity": "note",
+        "kind": "open_question"
+       },
+       {
+        "where": "fights[1].placement",
+        "what": "The fight 1 corpses will lie where each Guard dies, spread along the road, so they will not all be just before the orchard and only the last may be within Raise range there.",
+        "why": "canon.md: Raise 'must be close', and the Guard's corpse stays after death; fight 1 spaces its posts about 45 m from successive vantage points.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "fights[1].teaches",
+        "what": "Fight 2 introduces Raise, Unholy Impale and Reap together; the before, during and after sequence helps, but spreading them out would follow the onboarding aim more closely.",
+        "why": "GDD.md, section 3, Level Designer: 'the first section teaches the kit one piece at a time'.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "fights[2].placement / fights[4].placement",
+        "what": "A 12 m lane and an 8 m gap are probably too wide to force three Guards into a column or a bunch, so the blockout should test or narrow them, especially for the Raw Nova lesson.",
+        "why": "The placements rely on this funnelling, and Raw Nova's radius is not yet defined.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "fights[4].placement",
+        "what": "'A soldier sent ahead' relies on command groups and orders that this section never teaches, while the default soldier simply attacks the first enemy it sees.",
+        "why": "canon.md, Army: 'No orders: soldiers attack the first enemy they see'; orders require command groups set up in the army tab.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "layout_areas C / fights[2]",
+        "what": "Placing burnt-orange Guards in front of a campfire may weaken their silhouettes, so the fire should sit off the firing line or stay subdued.",
+        "why": "art-direction.md: environment assets are slightly desaturated so characters pop, and the enemy palette is warm.",
+        "severity": "note",
+        "kind": "preference"
+       }
+      ]
+     }
+    },
+    {
+     "round": 2,
+     "rule_failures": [],
+     "critic": {
+      "verdict": "APPROVED WITH NOTES",
+      "tone_score": 3,
+      "tone_comment": "The war-front places and the raise-or-reap corpse decisions avoid generic dark-fantasy cliché, but the area names are plain working labels and little yet ties the space to Cel'ardor or the pact.",
+      "issues": [
+       {
+        "where": "fights[].enemies, assumptions[1]",
+        "what": "The Guard and Rogue roster with no elites partly answers the open enemy-roster question, and it is correctly marked for the designer to confirm.",
+        "why": "open-questions.md, Enemies and level: enemy roster, how often types appear and how many elites.",
+        "severity": "note",
+        "kind": "open_question"
+       },
+       {
+        "where": "layout_areas[5], exit, chests",
+        "what": "The 3 m drop exit and both chest spots are proposed answers to open layout questions; they are marked as assumptions in exit and chests, but area F states the drop without that mark.",
+        "why": "open-questions.md, Enemies and level: what marks the exit of a section and hidden chest placement.",
+        "severity": "note",
+        "kind": "open_question"
+       },
+       {
+        "where": "assumptions[5]",
+        "what": "The fight 1 cost of about 120 HP per Guard and the reason for separating Guards both rest on reading pushback as lost cast progress, while canon's wording is '0 s remaining', so the designer should confirm the reading.",
+        "why": "canon.md, Combat rules: pushback of 1.5 s, down to 0 s remaining and no further; GDD.md also still gives Deathbolt 1.75 s against canon's 1.5 s.",
+        "severity": "note",
+        "kind": "open_question"
+       },
+       {
+        "where": "assumptions[7], assumptions[8]",
+        "what": "A start of 50 Spirit gives about one raise and a late second one, below the target of 2-3 raises per section, and the proposed 100 start reaches 3 only if about 10 corpses are also reaped, which low enemy rolls do not leave after 3 raises.",
+        "why": "canon.md, Resources: 50 on entering each section, 5 per Reap, target of about 2-3 raises per section at tier 1; starting Spirit is not defined, and the 6.1% figure cannot be checked because the Rank Odds board is not in this review.",
+        "severity": "note",
+        "kind": "open_question"
+       },
+       {
+        "where": "fights[3], assumptions[2]",
+        "what": "Fight 4's Hunger lesson depends on a Rogue with no combat block yet, and it also relies on a Hunger range that is defined nowhere and is missing from the list of undefined values.",
+        "why": "canon.md, Soldier roster: only the Guard has combat numbers; Abilities: Hunger gives no range.",
+        "severity": "note",
+        "kind": "open_question"
+       },
+       {
+        "where": "fights[4].placement",
+        "what": "'A soldier sent ahead' implies an order that this section never teaches, whereas a soldier given no order simply attacks the first enemy it sees.",
+        "why": "canon.md, Army: no orders means soldiers attack the first enemy they see; Attack, Protect and Move go through command groups.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "fights[1].placement",
+        "what": "The fight 1 corpses are said to lie just before the orchard, but Guards die where they reach the player along the road, so only the last post's corpse is likely to be close.",
+        "why": "Internal consistency with fight 1's spaced posts; canon.md only says the corpse stays where the Guard dies, and Raise requires being close.",
+        "severity": "note",
+        "kind": "preference"
+       },
+       {
+        "where": "layout_areas[2], layout_areas[4], fights[2], fights[4]",
+        "what": "A 12 m lane and an 8 m gap are wide enough for three Guards abreast, so the promised column and bunching are not guaranteed and should be checked in blockout, especially once the Raw Nova radius exists.",
+        "why": "No written rule is broken; this concerns whether the fight 3 and fight 5 lessons read as intended.",
+        "severity": "note",
+        "kind": "preference"
+       }
+      ]
+     }
+    }
+   ],
+   "status": "APPROVED",
+   "output": {
+    "section": 1,
+    "tier": 1,
+    "layout_areas": [
+     "A. Village Road (start): a raised stone terrace looks up a straight road about 12 m wide. Low rock spurs hide the next Guard post until the player walks forward to the next vantage point, and each post is about 45 m from its vantage point.",
+     "B. Burnt Orchard: an open ring about 45 m across with sparse, low stumps. The entry bank gives a clear firing spot.",
+     "C. Picket Yard: a straight sunken lane about 12 m wide and 40 m long, ending at a campfire where the pack stands.",
+     "D. Ravine Bend: a clearing about 35 m wide below a low rock ledge on the right, on the side of the casting arm, with flat, open ground in front of the ledge.",
+     "E. Palisade Gate: a broken palisade with an 8 m gap, and a flat yard about 30 m deep on the player's side.",
+     "F. Section Drop (exit): a road behind the palisade ending at a 3 m drop that the player cannot climb back up."
+    ],
+    "fights": [
+     {
+      "id": 1,
+      "area": "A. Village Road",
+      "enemies": [
+       {
+        "type": "Guard",
+        "count": 3,
+        "rank": "Shadow"
+       }
+      ],
+      "placement": "One Guard per post, each post out of sight of the previous vantage point. The first stands about 45 m from the terrace, beyond the Guard's 20 m notice range. Each later Guard is about 45 m from a vantage point reached only after the previous kill. Roll of 2: drop the last post.",
+      "teaches": "Deathbolt: aim at the crosshair, stand still to cast, and start from range. The first melee hit also shows the cast pushback on one enemy only. At full range, each Guard costs about 120 HP with Deathbolt alone (9 bolts, about 3 swings).",
+      "spells_needed": [
+       "Deathbolt"
+      ],
+      "readability": "Only one Guard is visible at a time, centred on the road against a plain background, with its HP bar inside the 50 m display range. The shield-up stance and the sword swing must read at default zoom."
+     },
+     {
+      "id": 2,
+      "area": "B. Burnt Orchard",
+      "enemies": [
+       {
+        "type": "Guard",
+        "count": 3,
+        "rank": "Shadow"
+       }
+      ],
+      "placement": "Two Guards stand about 28 m from the entry bank and 25 m apart, so the soldier can take one while the player shoots the other. The third stands about 15 m behind them, about 43 m from the entry bank, inside the ring and the 50 m HP bar range. Roll of 2: drop the third. The fight-1 corpses lie on the road just before the orchard, away from any living enemy, so Raise can be cast safely first.",
+      "teaches": "Raise before the fight: a corpse becomes a soldier that attacks on its own. In the fight, Unholy Impale spends 3 Souls on one target. After the fight, the fresh corpses introduce Reap: left click for 5 Spirit, or right click for 20% HP with a 2 s cast.",
+      "spells_needed": [
+       "Raise",
+       "Deathbolt",
+       "Unholy Impale",
+       "Reap"
+      ],
+      "readability": "The corpse widget and the Raise cast are visible with no enemy on screen. The summon's cold palette and aura contrast with the warm enemy palette, so soldier and Guards separate at a glance. Stumps stay below the camera line."
+     },
+     {
+      "id": 3,
+      "area": "C. Picket Yard",
+      "enemies": [
+       {
+        "type": "Guard",
+        "count": 3,
+        "rank": "Shadow"
+       }
+      ],
+      "placement": "Guards stand shoulder to shoulder at the campfire, about 35 m up the lane, so the lane funnels them into a tight column inside the 30 degree, 40 m cone. Roll of 2: drop one flank Guard, keeping the other two adjacent.",
+      "teaches": "Splinters: one instant cone hits the whole pack, and it can be fired on the move when several Guards keep pushing a Deathbolt cast back.",
+      "spells_needed": [
+       "Splinters",
+       "Deathbolt",
+       "Unholy Impale"
+      ],
+      "readability": "The whole pack fits on screen in a column along the crosshair line, with lane walls low enough not to block the camera. The cone visual must clearly reach every Guard."
+     },
+     {
+      "id": 4,
+      "area": "D. Ravine Bend",
+      "enemies": [
+       {
+        "type": "Guard",
+        "count": 2,
+        "rank": "Shadow"
+       },
+       {
+        "type": "Rogue",
+        "count": 1,
+        "rank": "Shadow"
+       }
+      ],
+      "placement": "Guards hold the clearing centre about 30 m from the entry, drawing the soldier forward. The Rogue starts on the low right ledge, with a clear line to the entry spot and none of the fight's cover between them. Roll of 2: drop one Guard and keep the Rogue.",
+      "teaches": "Hunger: the Rogue goes past the soldier to the player, so the player eats the soldier to heal (up to 300 HP at rank Shadow), then pays to revive it from its corpse. It is also the first windup: stop casting and move away from the Rogue's 1 s dash.",
+      "spells_needed": [
+       "Hunger",
+       "Deathbolt",
+       "Splinters",
+       "Unholy Impale",
+       "Raise"
+      ],
+      "readability": "The Rogue's 1 s windup is seen from the entry at default zoom, in the upper right of the frame and not hidden by the Guards. The soldier stays near the centre so it is easy to aim Hunger at it."
+     },
+     {
+      "id": 5,
+      "area": "E. Palisade Gate",
+      "enemies": [
+       {
+        "type": "Guard",
+        "count": 3,
+        "rank": "Shadow"
+       }
+      ],
+      "placement": "Guards start just behind the 8 m gap, about 32 m from the back of the yard, and must bunch up to come through it. A soldier sent ahead pins them in the gap. Roll of 2: drop one Guard.",
+      "teaches": "Raw Nova: build Souls with Splinters, then place the ground circle on the bunched Guards and hold still for the 2 s cast, using the whole rotation learned so far.",
+      "spells_needed": [
+       "Raw Nova",
+       "Splinters",
+       "Deathbolt"
+      ],
+      "readability": "The gap is framed at the screen centre, and the ground circle stays readable on flat, plain ground as it follows the aim. Palisade posts must not cover the Guards from the back of the yard."
+     }
+    ],
+    "exit": "ASSUMPTION: after fight 5, the barricade behind the palisade opens onto a torch-lit road ending at a 3 m one-way drop with the exit trigger. The drop makes 'no going back' physical, and the road gives the player a calm place to revive fallen soldiers before leaving.",
+    "chests": [
+     {
+      "area": "A. Village Road, behind the rock spur at the second vantage point",
+      "why": "ASSUMPTION: a short detour away from any fight rewards a first look around while the player is safe, without interrupting the Deathbolt lesson."
+     },
+     {
+      "area": "D. Ravine Bend, on a side path behind the Rogue's ledge",
+      "why": "ASSUMPTION: it rewards checking the ledge after the fight, and a player who noticed where the Rogue came from will find it. Whether a chest holds a talisman follows the drop rate, still open against the target of 2-3 new talismans per run."
+     }
+    ],
+    "assumptions": [
+     "Board rule: each fight rolls 2-3 enemies, all Shadow. Each enemies list shows the 3-enemy roll, and each placement says which enemy a roll of 2 removes. The one-enemy first fight given as an example in the role text is replaced because the board's minimum is 2.",
+     "Elites: none are placed in section 1, as how many appear is open. Mages, Tanks, Blademasters and Berserkers are held back so that stuns and other new rules are not met during onboarding. The designer should confirm this roster.",
+     "Only the Guard has a combat block. The Rogue in fight 4 needs numbers and its dash range from the Balance Analyst and AI Director. If it is not ready, a Guard replaces it, but Hunger then loses its forcing pressure.",
+     "Enemy wake-up is assumed: a Guard engages at 20 m or when hit, and each enemy wakes individually with no linked pack aggro. The whole of fight 1 depends on this, so the AI Director must confirm it. What the Guard's shield-up does to damage is also undefined.",
+     "Guard speed is assumed to be 640 cm/s, because canon says 'the player's walking speed' but defines only one 640 cm/s run speed for the player.",
+     "Pushback is read as removing 1.5 s of cast progress, stopping at the start of the cast. A hit during Deathbolt (1.5 s, canon value; GDD.md still says 1.75 s) therefore restarts it. Two Guards whose swings interleave about 1.25 s apart can stop Deathbolt from ever finishing, which is why fights 1 and 2 separate them and why fight 3 introduces an instant. The Balance Analyst should check this.",
+     "Enemy targeting between the soldier and the player is assumed to be nearest-first for Guards, because canon gives Guards no targeting priority. The fights 2, 3 and 5 placements rely on it.",
+     "Starting Spirit at the beginning of a run is not specified. The design works with the worst case of 50 from entering the section: one A/A/A Shadow raise at fight 1. About 6.1% of Shadow corpses cost more than 50 at these grade odds, so the player has 2-3 corpses to choose from.",
+     "Spirit check for the Balance Analyst: with 50 total, the 10-15 corpses in the section allow a second raise only near the end, and only if at least 10 are reaped, so the target of 2-3 raises per section is not met. Starting at 100 would allow 3. An A/A/A soldier eaten in fight 4 costs 30 Spirit to revive, which is available after fight 4 if corpses were reaped for Spirit.",
+     "Not defined in canon, and needed for tuning: Splinters, Unholy Impale, Raw Nova and Rot damage; Raise cast time and range; Raw Nova and Grasp radius; whether Souls persist between fights. Fight 3 and fight 5 length cannot be checked until these exist.",
+     "The exit trigger enabling only after fight 5 and the number of chest spots are assumptions. The section is expected to teach a player at level 1 with no Chosen; a Chosen cannot be eaten by Hunger, so the fight 4 lesson still needs a soldier raised in this run."
+    ]
+   }
+  }
+ ]
+}

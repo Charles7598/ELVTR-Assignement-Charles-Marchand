@@ -1,0 +1,85 @@
+```json
+{
+ "items": [
+  {
+   "id": "guard",
+   "type": "Guard",
+   "people": "Human",
+   "enemy": "A human footman of Cel'ardor, sword in the right hand and round shield on the left forearm, in warm steel and tan leather under a burnt-orange tabard trimmed with ivory cloth. It trades steady blows and punishes a player who stands still to cast, because every cast is a commitment. Every so often a Guard raises its shield and stands its ground, turning slowly to keep the shield facing its foe.",
+   "raised": "When the cursed arm raises its corpse instead of reaping it, the Guard's steel turns slate and ashen blue-grey, its skin corpse-pale, and the arm's cyan glows in its eyes and in the cracks of its armour. It fights just as it did in life, sword in hand, shield raised now and then, turning slowly to face the threat; its rank shows, its grades stay hidden. Placed in a golden slot, it lends the player Guard, a brief damage reduction.",
+   "example_name": "Konrad"
+  },
+  {
+   "id": "mage",
+   "type": "Mage",
+   "people": "Dragonkin",
+   "enemy": "A dragonkin caster, of the only people of Cel'ardor able to wield magic: blue-and-white scaled dragon head and hands, a navy-and-cream robe with burnt-orange geometric trims, a staff topped with a blue crystal. Mages hang back from the melee and pelt their biggest threat with arcane bolts. Now and then a Mage stops to charge a long spell that deals massive damage and stuns whatever it hits.",
+   "raised": "When the cursed arm raises its corpse instead of reaping it, the Mage's robe fades to ashen blue-grey, its scales to slate and corpse-pale, and the arm's cyan glows in its eyes and veins. It still holds back and aims its arcane bolts at the biggest threat, still charges its long stunning spell; its rank shows, its grades stay hidden. Whatever ability it grants from a golden slot is yet to be decided.",
+   "example_name": "Leandros"
+  },
+  {
+   "id": "rogue",
+   "type": "Rogue",
+   "people": "Human",
+   "enemy": "A human skirmisher with dual sabres, faster and deadlier than a Guard but far easier to bring down. A Rogue ignores the rank and file and goes straight for the player and the elites, the first to punish a player rooted in a cast. After a one-second windup it dashes clean through the normal mobs in its way.",
+   "raised": "When the cursed arm raises its corpse instead of reaping it, the Rogue's leathers turn ashen blue-grey, its skin corpse-pale, and the arm's cyan glows in its eyes and veins. It strikes as it did in life: a one-second windup, then a dash through the normal mobs to reach the most valuable targets; its rank shows, its grades stay hidden. Whatever ability it grants from a golden slot is yet to be decided.",
+   "example_name": "Ingrid"
+  },
+  {
+   "id": "tank",
+   "type": "Tank",
+   "people": "Bull warrior",
+   "enemy": "A bull warrior in heavy armour: slow, very tough, and crushing against human flesh. Like all its kind it is strongly resistant to magic, a natural counter to mages, and it cannot be stunned. It does not charge ahead; it holds the line and hits hard whatever comes within reach.",
+   "raised": "When the cursed arm raises its corpse instead of reaping it, the Tank's massive plates turn slate and blue-grey, its hide corpse-pale, and the arm's cyan glows in its eyes and in the cracks of its armour. It still holds the line, slow and unbreakable, and still cannot be stunned; its rank shows, its grades stay hidden. Placed in a golden slot, it lends the player Taunt, which forces every nearby enemy to focus the Tank, Rogues included, so the player can stand still and commit to a cast.",
+   "example_name": "Bogdan"
+  },
+  {
+   "id": "blademaster",
+   "type": "Blademaster",
+   "people": "Human",
+   "enemy": "An elite human swordsman of Cel'ardor in dark ornate plate, closed helm, white fur collar and tattered cloak, wielding a two-handed greatsword: sturdy, hard-hitting and fairly fast. His gear grants him a sliver of magic, and he has trained that sliver to its full potential. Every so often, after a visible windup, he parries: the blow is sent back and the attacker is stunned.",
+   "raised": "When the cursed arm raises his corpse instead of reaping it, the Blademaster's dark plate dims to slate, his cloak to ashen blue-grey, his skin corpse-pale, and the arm's cyan glows behind his closed helm and in the cracks of his armour. He fights as he did in life, heavy and quick, and still parries after the same telling windup, sending damage back and stunning the attacker; his rank shows, his grades stay hidden. Placed in a golden slot, he lends the player Parry, which sends an attack back at twice the damage.",
+   "example_name": "Alessandro"
+  },
+  {
+   "id": "berserker",
+   "type": "Berserker",
+   "people": "Bull warrior",
+   "enemy": "A frenzied bull warrior who throws itself into melee and cannot be stunned. It leaps onto its target from a distance, then lashes out with a Whirlwind, a quick, brutal spin that hits everything around it. Like all bull warriors, it resists magic and is very dangerous to humans.",
+   "raised": "When the cursed arm raises its corpse instead of reaping it, the Berserker's hide and gear drain to corpse-pale and ashen grey, and the arm's cyan glows in its eyes and veins. It fights with the same frenzy, leaping onto a target, spinning its quick Whirlwind, impossible to stun; its rank shows, its grades stay hidden. Whatever ability it grants from a golden slot is yet to be decided.",
+   "example_name": "Torvald"
+  }
+ ],
+ "changes": [
+  {"item": "guard", "rule": "CHR-10", "what": "Example name Matthias (not in mob-names.csv) replaced by Konrad"},
+  {"item": "mage", "rule": "CHR-10", "what": "Example name Leander (not in mob-names.csv) replaced by Leandros"},
+  {"item": "guard", "rule": "TON-02", "what": "Added Raise-or-Reap corpse choice and the cursed arm to raised; casting as a commitment to enemy"},
+  {"item": "mage", "rule": "TON-02", "what": "Raised now opens on the cursed arm raising the corpse instead of reaping it"},
+  {"item": "rogue", "rule": "TON-02", "what": "Added the cursed arm and Raise-or-Reap to raised; Rogue punishes a player rooted in a cast"},
+  {"item": "tank", "rule": "TON-02", "what": "Added the cursed arm and Raise-or-Reap to raised; Taunt lets the player commit to a cast"},
+  {"item": "blademaster", "rule": "TON-02", "what": "Raised now opens on the cursed arm raising the corpse instead of reaping it"},
+  {"item": "berserker", "rule": "TON-02", "what": "Raised now opens on the cursed arm raising the corpse instead of reaping it"},
+  {"item": "mage", "rule": "CHR-07", "what": "Dragonkin are now 'the only people of Cel'ardor able to wield magic', not 'one of the few'"},
+  {"item": "guard", "rule": "TON-03", "what": "Generic 'backbone of every formation' removed; Cel'ardor and the cursed arm added as anchors"},
+  {"item": "blademaster", "rule": "TON-03", "what": "Added Cel'ardor and the cursed arm as anchors"},
+  {"item": "guard", "rule": "PAL-02", "what": "Living Guard now wears a burnt-orange tabard trimmed with ivory cloth over warm steel and tan leather"},
+  {"item": "mage", "rule": "PAL-02", "what": "'Warm robes' replaced by the navy-and-cream robe with burnt-orange trims"},
+  {"item": "guard", "rule": "PAL-03", "what": "Cyan now in the eyes and the cracks of the armour"},
+  {"item": "rogue", "rule": "PAL-03", "what": "Cyan wisps on blades replaced by cyan in eyes and veins; leathers ashen blue-grey, skin corpse-pale"},
+  {"item": "tank", "rule": "PAL-03", "what": "Cyan in seams replaced by cyan in eyes and cracks of the armour"},
+  {"item": "blademaster", "rule": "PAL-03", "what": "Cyan-traced greatblade replaced by cyan behind the helm and in the cracks of the armour"},
+  {"item": "berserker", "rule": "PAL-03", "what": "Cyan trailing swings replaced by cyan in eyes and veins"},
+  {"item": "guard", "rule": "CHR-08", "what": "Sword in the right hand, round shield on the left forearm"},
+  {"item": "rogue", "rule": "CHR-08", "what": "Twin blades named as dual sabres"},
+  {"item": "blademaster", "rule": "CHR-08", "what": "Added dark ornate plate, closed helm, white fur collar, tattered cloak, two-handed greatsword"},
+  {"item": "mage", "rule": "CHR-08", "what": "Added blue-and-white scaled dragon head and hands, navy-and-cream robe, staff with blue crystal"},
+  {"item": "tank", "rule": "SET-04", "what": "'Shrugs off much of a mage's magic' replaced by the lore wording: strongly resistant, a natural counter to mages"},
+  {"item": "guard", "rule": "SET-07", "what": "Added visible rank and hidden grades to raised"},
+  {"item": "mage", "rule": "SET-07", "what": "Added visible rank and hidden grades to raised"},
+  {"item": "rogue", "rule": "SET-07", "what": "Added visible rank and hidden grades to raised"},
+  {"item": "tank", "rule": "SET-07", "what": "Added visible rank and hidden grades to raised"},
+  {"item": "blademaster", "rule": "SET-07", "what": "Added visible rank and hidden grades to raised"},
+  {"item": "berserker", "rule": "SET-07", "what": "Added visible rank and hidden grades to raised"}
+ ]
+}
+```

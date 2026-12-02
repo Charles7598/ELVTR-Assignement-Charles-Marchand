@@ -1,0 +1,63 @@
+```json
+{
+  "items": [
+    {
+      "id": "tooltip_nova",
+      "text": "Raw Nova (2 s cast, 3 Souls): your dark-magic arm marks a circle on the ground that follows your aim. Its thick cyan-turquoise outline frames original dark-magic runes, and every enemy inside takes a heavy, grounded blow of necromantic force. You cannot move while casting."
+    },
+    {
+      "id": "tooltip_bolt",
+      "text": "Deathbolt (1.5 s cast): a bolt of cyan-turquoise dark magic leaves the arm's clawed hand toward your crosshair. A hit builds 1 Soul for your spenders; a miss or a wall gives none. You cannot move while casting, and each hit you take pushes the cast back 1.5 s."
+    },
+    {
+      "id": "beast_guard",
+      "text": "Guards are sword-and-shield footmen: a sword in the right hand, a round shield on the left forearm, a burnt-orange tabard over warm steel armour. Sometimes they raise their shields and turn slowly. A fallen Guard is a choice: raise it into a soldier or reap it for power. Aim at the corpse to read its name, its rank (Shadow, Asset, Ace or General) and its grades. A Guard with S grades is worth the Spirit."
+    },
+    {
+      "id": "tip_shop",
+      "text": "Cel'ardor has no gold to spend and no armour to loot. Before each run, at the base, equip 2 talismans, each boosting one spell of the cyan-turquoise arm, and bring up to 3 Chosen from your collection. More talismans wait in hidden chests or drop from foes."
+    }
+  ],
+  "changes": [
+    {"item": "tooltip_nova", "rule": "SPL-01", "what": "Retired name Death Nova replaced by Raw Nova"},
+    {"item": "tooltip_nova", "rule": "SPL-12", "what": "Cast time 1.75 s corrected to 2 s, with the cost of 3 Souls"},
+    {"item": "tooltip_nova", "rule": "NAM-03", "what": "Removed 40 mana and energy; the cost is now 3 Souls"},
+    {"item": "tooltip_nova", "rule": "SPL-13", "what": "The spender now consumes Souls instead of mana"},
+    {"item": "tooltip_nova", "rule": "CHR-03", "what": "Removed the staff; the spell now comes from the arm"},
+    {"item": "tooltip_nova", "rule": "SPL-02", "what": "The spell now comes from the arm in cyan-turquoise"},
+    {"item": "tooltip_nova", "rule": "CHR-05", "what": "Removed the staff and mana so the hero casts only through the pact arm"},
+    {"item": "tooltip_nova", "rule": "PAL-01", "what": "Green necrotic energy replaced by the arm's cyan-turquoise"},
+    {"item": "tooltip_nova", "rule": "SPL-09", "what": "Outward wave replaced by a ground circle that follows the aim, with a thick cyan outline and runes"},
+    {"item": "tooltip_nova", "rule": "TON-01", "what": "Removed sparkles and chimes; the impact is now heavy and grounded"},
+    {"item": "tooltip_nova", "rule": "CHR-04", "what": "The arm is now the focus of the description"},
+    {"item": "tooltip_nova", "rule": "TON-02", "what": "Added the cast commitment (no moving while casting)"},
+    {"item": "tooltip_nova", "rule": "TON-03", "what": "Now uses the anchors Raw Nova, Souls and the cyan arm"},
+    {"item": "tooltip_bolt", "rule": "SPL-01", "what": "Death Bolt respelled Deathbolt"},
+    {"item": "tooltip_bolt", "rule": "SPL-13", "what": "Removed dodge and rage; it builds 1 Soul on hit, and the 1.5 s hit pushback is stated"},
+    {"item": "tooltip_bolt", "rule": "CHR-05", "what": "Removed rage; the bolt now comes from the pact arm"},
+    {"item": "tooltip_bolt", "rule": "CHR-04", "what": "The bolt now leaves the arm's clawed hand toward the crosshair"},
+    {"item": "tooltip_bolt", "rule": "TON-02", "what": "Dodging replaced by the cast commitment"},
+    {"item": "tooltip_bolt", "rule": "TON-03", "what": "Now uses the anchors Deathbolt, Soul and the cyan arm"},
+    {"item": "beast_guard", "rule": "SET-03", "what": "Removed the invented Iron Legion, Lich King Malzahar, Pale Court, war and soul binding"},
+    {"item": "beast_guard", "rule": "CHR-10", "what": "Removed the example name Bob, which is not in mob-names.csv, and the invented proper nouns"},
+    {"item": "beast_guard", "rule": "SET-05", "what": "Removed the armour drops"},
+    {"item": "beast_guard", "rule": "SET-04", "what": "Removed the invented loot economy"},
+    {"item": "beast_guard", "rule": "SET-06", "what": "The corpse is now a raise-or-reap choice instead of loot"},
+    {"item": "beast_guard", "rule": "PAL-02", "what": "Orange moved onto the tabard; the armour is now warm steel"},
+    {"item": "beast_guard", "rule": "CHR-08", "what": "Added the sword in the right hand and the round shield on the left forearm"},
+    {"item": "beast_guard", "rule": "NAM-01", "what": "Level 3 replaced by the rank names Shadow, Asset, Ace and General"},
+    {"item": "beast_guard", "rule": "NAM-02", "what": "Added the hidden grades read from the corpse"},
+    {"item": "beast_guard", "rule": "SET-07", "what": "The hunt now rests on name, rank and grades instead of levels"},
+    {"item": "beast_guard", "rule": "TON-02", "what": "Now carries the corpse-decision and perfect-soldier pillars"},
+    {"item": "beast_guard", "rule": "TON-03", "what": "Now uses the anchors Guard, the rank names and Spirit"},
+    {"item": "tip_shop", "rule": "SET-01", "what": "Celardor respelled Cel'ardor"},
+    {"item": "tip_shop", "rule": "SET-05", "what": "Removed the gold, coins, merchant and armour; the tip now covers talismans"},
+    {"item": "tip_shop", "rule": "NAM-03", "what": "Removed the gold coins currency"},
+    {"item": "tip_shop", "rule": "SET-04", "what": "Removed the invented merchant economy"},
+    {"item": "tip_shop", "rule": "CHR-01", "what": "Removed the armour swaps that contradict the hero's fixed look"},
+    {"item": "tip_shop", "rule": "NAM-04", "what": "The merchant replaced by the base, with Chosen from the collection"},
+    {"item": "tip_shop", "rule": "TON-02", "what": "The arm is now present through the talismans"},
+    {"item": "tip_shop", "rule": "TON-03", "what": "Now uses the anchors Cel'ardor, the cyan arm and Chosen"}
+  ]
+}
+```

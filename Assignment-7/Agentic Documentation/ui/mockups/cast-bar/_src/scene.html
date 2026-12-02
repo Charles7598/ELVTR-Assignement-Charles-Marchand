@@ -1,0 +1,46 @@
+    <div class="scene" aria-hidden="true">
+      <div class="wall"></div>
+      <div class="floor"></div>
+      <div class="dummy"><div class="shadow"></div><div class="post"></div><div class="bar"></div><div class="body"></div><div class="head"></div></div>
+      <div class="busy">
+        <div class="mob e" style="left:1010px;top:400px"></div>
+        <div class="mob e" style="left:1290px;top:420px"></div>
+        <div class="mob e" style="left:1420px;top:470px;transform:scale(1.15)"></div>
+        <div class="mob e" style="left:700px;top:450px;transform:scale(1.1)"></div>
+        <div class="mob s" style="left:1060px;top:500px;transform:scale(1.3)"></div>
+        <div class="mob s" style="left:1240px;top:540px;transform:scale(1.4)"></div>
+        <div class="mob s" style="left:620px;top:560px;transform:scale(1.5)"></div>
+        <div class="fx" style="left:1150px;top:430px;width:120px;height:120px;background:radial-gradient(rgba(240,154,62,.8),transparent 70%)"></div>
+        <div class="fx" style="left:980px;top:620px;width:240px;height:110px;background:radial-gradient(rgba(63,224,208,.55),transparent 70%)"></div>
+        <div class="fx" style="left:1330px;top:600px;width:160px;height:160px;background:radial-gradient(rgba(232,220,192,.45),transparent 70%)"></div>
+      </div>
+      <svg class="player" viewBox="0 0 300 470">
+        <defs>
+          <filter id="armGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <ellipse cx="140" cy="452" rx="92" ry="16" fill="rgba(0,0,0,.4)"/>
+        <!-- legs -->
+        <path d="M108 300 L100 446 L128 446 L138 310 Z" fill="#3a2a1e"/>
+        <path d="M150 310 L158 446 L186 446 L176 300 Z" fill="#33251a"/>
+        <!-- torso (leather) -->
+        <path d="M92 150 L190 150 L182 310 L100 310 Z" fill="#4a3424"/>
+        <path d="M100 292 L182 292" stroke="#C9A24A" stroke-width="5"/>
+        <!-- left arm (gloved, screen left) -->
+        <path d="M94 158 L66 250 L74 300 L92 296 L98 246 L112 176 Z" fill="#2c2018"/>
+        <!-- olive mantle, tattered -->
+        <path d="M74 140 Q140 112 210 140 L200 270 L188 252 L178 284 L164 258 L150 290 L136 260 L120 286 L108 254 L94 276 L84 250 Z" fill="#5a5f2e"/>
+        <path d="M84 150 Q140 128 200 150" stroke="#C9A24A" stroke-width="3" fill="none"/>
+        <!-- hood with small golden horns -->
+        <path d="M108 92 Q141 50 174 92 L178 150 Q141 168 104 150 Z" fill="#4c5128"/>
+        <path d="M114 78 L104 52 L124 70 Z" fill="#C9A24A"/>
+        <path d="M168 78 L178 52 L158 70 Z" fill="#C9A24A"/>
+        <!-- the dark-magic arm, cyan, raised toward the aim (screen right) -->
+        <g class="arm" filter="url(#armGlow)">
+          <path d="M196 150 Q236 120 262 70 L276 76 Q258 132 210 176 Z" fill="rgba(63,224,208,.55)" stroke="#3FE0D0" stroke-width="3"/>
+          <path d="M262 70 L270 40 M268 72 L284 44 M274 78 L294 60 M258 72 L252 46" stroke="#C8FFF8" stroke-width="4" stroke-linecap="round"/>
+          <circle class="arm-core" cx="270" cy="60" r="10" fill="#C8FFF8" opacity=".5"/>
+        </g>
+      </svg>
+      <div class="reticle"></div>
+      <div class="shade"></div>
+    </div>
