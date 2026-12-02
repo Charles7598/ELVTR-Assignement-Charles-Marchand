@@ -4,7 +4,7 @@
 #   powershell -NoProfile -ExecutionPolicy Bypass -File .claude\scripts\export-pipeline.ps1 -OutDir <dir>
 # e.g. -OutDir ..\ELVTR-Assignement-Charles-Marchand\Assignment-7. The folder's own .git (if any) is kept; everything
 # else in it is replaced. Only files git tracks or would track (not ignored) are copied.
-# Layout:  README.md, submission-texts.md, audit/, video/, playable-build/, pipeline/ (the pipeline itself).
+# Layout:  README.md (the whole submission), Assignment-7-submission.pdf (the same as a document), audit/, video/, playable-build/, pipeline/ (the pipeline itself).
 # Checks after the copy (exit 1 if one fails): no Unreal asset, mesh, archive or audio file, no file over 50 MB,
 # no API key or token pattern, no e-mail address, no absolute user path in text files.
 param([string]$OutDir = '')
@@ -16,7 +16,7 @@ if (-not $OutDir) { $OutDir = Join-Path (Split-Path $repo -Parent) 'darktouch-ai
 $map = @(
     @('Assignment-7/assignment-folder/README.md', 'README.md'),
     @('Assignment-7/assignment-folder/gitignore.txt', '.gitignore'),
-    @('Assignment-7/submission-texts.md', 'submission-texts.md'),
+    @('Assignment-7/assignment-folder/Assignment-7-submission.pdf', 'Assignment-7-submission.pdf'),
     @('Assignment-7/audit/pipeline-audit.pdf', 'audit/pipeline-audit.pdf'),
     @('Assignment-7/audit/pipeline-audit.md', 'audit/pipeline-audit.md'),
     @('Assignment-7/audit/data', 'audit/data'),
